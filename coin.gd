@@ -1,0 +1,59 @@
+extends RigidBody3D
+
+@onready var side1: MeshInstance3D = $"Side 1"
+@onready var side2: MeshInstance3D = $"Side 2"
+
+@export var SideOneEq: String = "1"
+@export var SideTwoEq: String = "2"
+
+var stopped = true
+var clicked = false
+var sideOneValue: int = 1
+var sideTwoValue: int = 2
+
+func _ready() -> void:
+	solve_equations()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(_delta: float) -> void:
+	stopped = angular_velocity.length() <= 0.05 && linear_velocity.length() <= 0.05
+	if stopped && clicked: get_side()
+
+func solve_equations():
+	var x: float = global_position.x/5
+	var constant1: float = 1
+	var power1: float = 0
+	var constant2: float = 1
+	var power2: float = 0
+	
+	side1.mesh.text = SideOneEq
+	side2.mesh.text = SideTwoEq
+	
+	if SideOneEq.contains("x"): constant1 = SideOneEq.get_slice("x", 0).to_int()
+	else: constant1 = SideOneEq.to_int()
+	if SideOneEq.contains("^"): power1 = SideOneEq.get_slice("^", 1).to_int()
+	sideOneValue = roundi(constant1*(x**power1))
+	
+	if SideTwoEq.contains("x"): constant2 = SideTwoEq.get_slice("x", 0).to_int()
+	else: constant2 = SideTwoEq.to_int()
+	if SideTwoEq.contains("^"): power2 = SideTwoEq.get_slice("^", 1).to_int()
+	sideTwoValue = (constant2*(x**power2))
+
+func get_side():
+	clicked = false
+	var y1 = side1.global_position.y
+	var y2 = side2.global_position.y
+	
+	solve_equations()
+	
+	if y1 > y2: globals.coins += sideOneValue
+	else: globals.coins += sideTwoValue
+
+func flip():
+	if stopped:
+		var force: Vector3 = Vector3(randf_range(-1, 1), 5, randf_range(-1, 1))
+		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
+		linear_velocity = Vector3(0, 0.06, 0)
+		apply_impulse(force, pos)
+		
+		clicked = true
