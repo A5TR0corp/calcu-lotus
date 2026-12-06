@@ -76,10 +76,14 @@ func handle_shop(state: bool, side: int, value: int):
 	shop_value = value
 
 func _on_body_entered(_body: Node) -> void:
-	audio_players.get_node("Hit").play()
+	var hit_player: AudioStreamPlayer = audio_players.get_node("Hit")
+	var fall_off: float = 1 / (1 + linear_velocity.length() * 0.1)
+	hit_player.pitch_scale = randf_range(0.0, 0.05) + fall_off
+	hit_player.volume_linear = 1 - fall_off + db_to_linear(-15)
+	hit_player.play()
 
 
-func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if (event as InputEventMouseButton).button_index == MouseButton.MOUSE_BUTTON_LEFT:
 			pass
