@@ -8,14 +8,12 @@ const COIN = preload("uid://dl6kji5jonvvm")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	coins_label.text = "Coins: " + str(Globals.coins)
-
+	coins_label.text = "Coins: " + str(Globals.get_coins())
 
 func _on_buy_coin_pressed() -> void:
 	var root = get_tree().root
 	var cost: int = ceili(0.1*(Globals.boughtCoins**3) + 10)
-	if Globals.coins >= cost:
-		Globals.coins -= cost
+	if Globals.try_buy(cost):
 		Globals.boughtCoins += 1
 		cost = ceili(0.1*(Globals.boughtCoins**3) + 10)
 		buy_coin.tooltip_text = "Buy a Coin: " + str(cost) + " gold"

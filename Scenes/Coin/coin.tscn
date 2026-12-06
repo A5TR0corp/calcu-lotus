@@ -42,15 +42,16 @@ depth = 0.1
 [node name="Coin" type="RigidBody3D" unique_id=944493620 groups=["coins"]]
 physics_material_override = SubResource("PhysicsMaterial_v5i0k")
 script = ExtResource("1_peex2")
-SideTwoEq = "1x"
+side_eq_2 = "x 3 ^ 2 *"
+side_eq_written_2 = "2x³"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=72323203]
 shape = SubResource("CylinderShape3D_g4v7s")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1759634731]
+[node name="Cyl" type="MeshInstance3D" parent="." unique_id=1759634731]
 mesh = SubResource("CylinderMesh_g4v7s")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=907753293]
+[node name="Rim" type="MeshInstance3D" parent="." unique_id=907753293]
 mesh = SubResource("TorusMesh_yf5fn")
 
 [node name="Side 1" type="MeshInstance3D" parent="." unique_id=1483065236]

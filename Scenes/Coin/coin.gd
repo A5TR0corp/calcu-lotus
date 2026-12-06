@@ -2,56 +2,47 @@ extends RigidBody3D
 
 @onready var side1: MeshInstance3D = $"Side 1"
 @onready var side2: MeshInstance3D = $"Side 2"
+@onready var cylinder: CylinderMesh = $Cyl.mesh
 
-@export var SideOneEq: String = "1"
-@export var SideTwoEq: String = "2"
+@export var side_eq_1: String = "1"
+@export var side_eq_written_1: String = "1"
+@export var side_eq_2: String = "1"
+@export var side_eq_written_2: String = "1"
+#⅟ ¼ ⅓ ⅖ ⅙ ⅛ ⅞ ½ ⅔ ⅗ ⅚ ⅜ ⅑ ¾ ⅕ ⅘ ⅐ ⅝
+#∙⨉πτ
+#⁻ ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ∕ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ÷
 
-var stopped = true
-var clicked = false
-var sideOneValue: int = 1
-var sideTwoValue: int = 2
+var stopped: bool = true
+var clicked: bool = false
 
-func _ready() -> void:
-	solve_equations()
+func fit_mesh(v: MeshInstance3D, to_width: float):
+	var bounds: AABB = v.get_aabb()
+	v.scale.x *= to_width / bounds.get_longest_axis_size()
+	v.scale.y *= to_width / bounds.get_longest_axis_size()
+
+func _ready():
+	(side1.mesh as TextMesh).text = side_eq_written_1
+	fit_mesh(side1, cylinder.top_radius * sqrt(2))
+	(side2.mesh as TextMesh).text = side_eq_written_2
+	fit_mesh(side2, cylinder.bottom_radius * sqrt(2))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
 	stopped = angular_velocity.length() <= 0.05 && linear_velocity.length() <= 0.05
 	if stopped && clicked: get_side()
 
-func solve_equations():
-	var x: float = global_position.x/5
-	var constant1: float = 1
-	var power1: float = 0
-	var constant2: float = 1
-	var power2: float = 0
-	
-	side1.mesh.text = SideOneEq
-	side2.mesh.text = SideTwoEq
-	
-	if SideOneEq.contains("x"): constant1 = SideOneEq.get_slice("x", 0).to_int()
-	else: constant1 = SideOneEq.to_int()
-	if SideOneEq.contains("^"): power1 = SideOneEq.get_slice("^", 1).to_int()
-	var value1: float = constant1*(x**power1)
-	if value1 >= 0: sideOneValue = ceil(value1)
-	if value1 < 0: sideOneValue = floor(value1)
-	
-	if SideTwoEq.contains("x"): constant2 = SideTwoEq.get_slice("x", 0).to_int()
-	else: constant2 = SideTwoEq.to_int()
-	if SideTwoEq.contains("^"): power2 = SideTwoEq.get_slice("^", 1).to_int()
-	var value2: float = constant2*(x**power2)
-	if value2 >= 0: sideTwoValue = ceil(value2)
-	if value2 < 0: sideTwoValue = floor(value2)
-
 func get_side():
 	clicked = false
 	var y1 = side1.global_position.y
 	var y2 = side2.global_position.y
 	
-	solve_equations()
+	var v: float
 	
-	if y1 > y2: Globals.coins += sideOneValue
-	else: Globals.coins += sideTwoValue
+	if y1 > y2:
+		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5])
+	else:
+		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5])
+	Globals.coins += v
 
 func flip():
 	if stopped:
