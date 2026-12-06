@@ -6,6 +6,32 @@
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 43
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de23q"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7mb3"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
 [sub_resource type="Theme" id="Theme_m6e0p"]
 default_font_size = 32
 
@@ -18,13 +44,50 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fyqef")
 
-[node name="Coins Label" type="Label" parent="." unique_id=447562789]
+[node name="CoinsZone" type="VBoxContainer" parent="." unique_id=1793858111]
 layout_mode = 0
-anchor_right = 0.16666667
-anchor_bottom = 0.05925926
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CoinsLabel" type="Label" parent="CoinsZone" unique_id=447562789]
+layout_mode = 2
 text = "Coins: 0"
 label_settings = SubResource("LabelSettings_g4v7s")
 metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="CoinsZone" unique_id=1043972929]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_de23q")
+
+[node name="MarginContainer" type="MarginContainer" parent="CoinsZone/PanelContainer" unique_id=180925534]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="GoodProgress" type="ProgressBar" parent="CoinsZone/PanelContainer/MarginContainer" unique_id=1307556962]
+self_modulate = Color(1, 0.95686275, 0.58431375, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
+max_value = 1.0
+value = 0.28
+show_percentage = false
+
+[node name="BadProgress" type="ProgressBar" parent="CoinsZone/PanelContainer/MarginContainer" unique_id=499417175]
+self_modulate = Color(0.61960787, 0, 0.21568628, 1)
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
+max_value = 1.0
+value = 0.26
+show_percentage = false
 
 [node name="Shop" type="Control" parent="." unique_id=956760530]
 layout_mode = 1

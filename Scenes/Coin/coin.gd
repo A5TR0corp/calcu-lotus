@@ -51,7 +51,7 @@ func get_side():
 		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5])
 	else:
 		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5])
-	Globals.coins += v
+	Globals.add_money(v)
 
 func flip():
 	if stopped:
