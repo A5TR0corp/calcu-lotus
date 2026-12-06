@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://r55be5une15l"]
 
 [ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="1_jd0nb"]
-[ext_resource type="Script" uid="uid://di7dnv4vxq6pr" path="res://table.gd" id="1_kl0hw"]
-[ext_resource type="PackedScene" uid="uid://dl6kji5jonvvm" path="res://coin.tscn" id="2_v5i0k"]
-[ext_resource type="PackedScene" uid="uid://cymlwkh4tygou" path="res://ui.tscn" id="4_vjl2i"]
+[ext_resource type="Script" uid="uid://di7dnv4vxq6pr" path="res://Scenes/Table/table.gd" id="1_kl0hw"]
+[ext_resource type="PackedScene" uid="uid://dl6kji5jonvvm" path="res://Scenes/Coin/coin.tscn" id="2_v5i0k"]
+[ext_resource type="PackedScene" uid="uid://cymlwkh4tygou" path="res://Scenes/UI/ui.tscn" id="4_vjl2i"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
@@ -16,7 +16,7 @@ script = ExtResource("1_kl0hw")
 
 [node name="TableSprite" type="Sprite3D" parent="." unique_id=1246290358]
 transform = Transform3D(20, 0, 0, 0, -8.742278e-07, 20, 0, -20, -8.742278e-07, 0, 0, 0)
-modulate = Color(0.6089695, 0.40321186, 0.10829834, 1)
+modulate = Color(0.39758328, 0.2389763, 0.05668237, 1)
 texture = ExtResource("1_jd0nb")
 
 [node name="Floor" type="CollisionShape3D" parent="." unique_id=31645985]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dl6kji5jonvvm"]
 
-[ext_resource type="Script" uid="uid://bahayuey16jje" path="res://coin.gd" id="1_0t63x"]
-[ext_resource type="Material" uid="uid://q52e4prkidyn" path="res://gold.tres" id="1_d5gmh"]
+[ext_resource type="Script" uid="uid://bahayuey16jje" path="res://Scenes/Coin/coin.gd" id="1_peex2"]
+[ext_resource type="Material" uid="uid://q52e4prkidyn" path="res://Scenes/Coin/gold.tres" id="2_ld3c2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v5i0k"]
 friction = 0.42
@@ -22,26 +22,26 @@ bottom_radius = 0.44
 height = 0.1
 
 [sub_resource type="TorusMesh" id="TorusMesh_yf5fn"]
-material = ExtResource("1_d5gmh")
+material = ExtResource("2_ld3c2")
 inner_radius = 0.378
 outer_radius = 0.497
 rings = 10
 
 [sub_resource type="TextMesh" id="TextMesh_0t63x"]
-material = ExtResource("1_d5gmh")
+material = ExtResource("2_ld3c2")
 text = "1"
 font_size = 24
 depth = 0.1
 
 [sub_resource type="TextMesh" id="TextMesh_v7riw"]
-material = ExtResource("1_d5gmh")
+material = ExtResource("2_ld3c2")
 text = "2"
 font_size = 24
 depth = 0.1
 
 [node name="Coin" type="RigidBody3D" unique_id=944493620 groups=["coins"]]
 physics_material_override = SubResource("PhysicsMaterial_v5i0k")
-script = ExtResource("1_0t63x")
+script = ExtResource("1_peex2")
 SideTwoEq = "1x"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=72323203]
