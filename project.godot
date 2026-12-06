@@ -15,6 +15,10 @@ run/main_scene="uid://r55be5une15l"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout=""
+
 [display]
 
 window/size/viewport_width=1920
@@ -30,7 +34,8 @@ folder_colors={
 "res://Scenes/Coin/": "yellow",
 "res://Scenes/Table/": "red",
 "res://Scenes/UI/": "green",
-"res://Scripts/": "gray"
+"res://Scripts/": "gray",
+"res://Sounds/": "purple"
 }
 
 [global_group]

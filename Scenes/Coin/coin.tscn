@@ -39,8 +39,12 @@ text = "2"
 font_size = 24
 depth = 0.1
 
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_qm4lv"]
+
 [node name="Coin" type="RigidBody3D" unique_id=944493620 groups=["coins"]]
 physics_material_override = SubResource("PhysicsMaterial_v5i0k")
+contact_monitor = true
+max_contacts_reported = 13
 script = ExtResource("1_peex2")
 SideTwoEq = "1x"
 
@@ -60,3 +64,6 @@ mesh = SubResource("TextMesh_0t63x")
 [node name="Side 2" type="MeshInstance3D" parent="." unique_id=1316790194]
 transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106855e-15, 0, -0.01, 0)
 mesh = SubResource("TextMesh_v7riw")
+
+[node name="AudioPlayer" type="AudioStreamPlayer3D" parent="." unique_id=927308463]
+stream = SubResource("AudioStreamPolyphonic_qm4lv")

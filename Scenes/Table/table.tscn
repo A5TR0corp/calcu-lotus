@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="1_jd0nb"]
 [ext_resource type="Script" uid="uid://di7dnv4vxq6pr" path="res://Scenes/Table/table.gd" id="1_kl0hw"]
+[ext_resource type="AudioStream" uid="uid://14mo5o8kopia" path="res://Sounds/casino music.mp3" id="2_n4dhq"]
 [ext_resource type="PackedScene" uid="uid://dl6kji5jonvvm" path="res://Scenes/Coin/coin.tscn" id="2_v5i0k"]
 [ext_resource type="PackedScene" uid="uid://cymlwkh4tygou" path="res://Scenes/UI/ui.tscn" id="4_vjl2i"]
 
@@ -13,6 +14,11 @@ size = Vector3(1, 20, 25)
 [node name="Table" type="StaticBody3D" unique_id=1085554442]
 disable_mode = 1
 script = ExtResource("1_kl0hw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=919930470]
+stream = ExtResource("2_n4dhq")
+volume_db = -30.388
+autoplay = true
 
 [node name="TableSprite" type="Sprite3D" parent="." unique_id=1246290358]
 transform = Transform3D(20, 0, 0, 0, -8.742278e-07, 20, 0, -20, -8.742278e-07, 0, 0, 0)
