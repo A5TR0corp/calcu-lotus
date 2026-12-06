@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cymlwkh4tygou"]
 
 [ext_resource type="Script" uid="uid://dwlvkqones3xg" path="res://Scenes/UI/ui.gd" id="1_fyqef"]
+[ext_resource type="Theme" uid="uid://dgtycjynfuabr" path="res://Scenes/UI/ButtonTheme.tres" id="2_c7mb3"]
 [ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="2_m6e0p"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
@@ -31,9 +32,6 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 6
-
-[sub_resource type="Theme" id="Theme_m6e0p"]
-default_font_size = 32
 
 [node name="UI" type="Control" unique_id=1184527352]
 layout_mode = 3
@@ -100,7 +98,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.14478481, 0.14478481, 0.14478481, 0.90588236)
+color = Color(0.14509805, 0.14509805, 0.14509805, 0.39215687)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect2" type="ColorRect" parent="Shop" unique_id=219093194]
@@ -109,7 +107,7 @@ anchors_preset = -1
 anchor_left = 0.017857088
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.2281501, 0.2281501, 0.2281501, 0.90588236)
+color = Color(0.22745098, 0.22745098, 0.22745098, 0.3137255)
 metadata/_edit_use_anchors_ = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Shop" unique_id=427982027]
@@ -119,7 +117,6 @@ anchor_left = 0.035714287
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_transform_enabled = true
-offset_transform_position = Vector2(152, 0)
 offset_transform_visual_only = false
 metadata/_edit_use_anchors_ = true
 
@@ -130,8 +127,15 @@ metadata/_edit_use_anchors_ = true
 [node name="BuyCoin" type="TextureButton" parent="Shop/ScrollContainer/VBoxContainer" unique_id=167365899]
 layout_mode = 2
 tooltip_text = "Buy a Coin: 10 gold"
-theme = SubResource("Theme_m6e0p")
+theme = ExtResource("2_c7mb3")
 texture_normal = ExtResource("2_m6e0p")
 stretch_mode = 3
 
+[node name="AddOneValue" type="TextureButton" parent="Shop/ScrollContainer/VBoxContainer" unique_id=959552773]
+layout_mode = 2
+tooltip_text = "Add 1 value to a choice of three coins"
+theme = ExtResource("2_c7mb3")
+texture_normal = ExtResource("2_m6e0p")
+
 [connection signal="pressed" from="Shop/ScrollContainer/VBoxContainer/BuyCoin" to="." method="_on_buy_coin_pressed"]
+[connection signal="pressed" from="Shop/ScrollContainer/VBoxContainer/AddOneValue" to="." method="_on_add_one_value_pressed"]

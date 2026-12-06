@@ -1,68 +1,166 @@
 [gd_scene format=3 uid="uid://r55be5une15l"]
 
-[ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="1_jd0nb"]
 [ext_resource type="Script" uid="uid://di7dnv4vxq6pr" path="res://Scenes/Table/table.gd" id="1_kl0hw"]
 [ext_resource type="AudioStream" uid="uid://14mo5o8kopia" path="res://Sounds/casino music.mp3" id="2_n4dhq"]
 [ext_resource type="PackedScene" uid="uid://dl6kji5jonvvm" path="res://Scenes/Coin/coin.tscn" id="2_v5i0k"]
 [ext_resource type="PackedScene" uid="uid://cymlwkh4tygou" path="res://Scenes/UI/ui.tscn" id="4_vjl2i"]
+[ext_resource type="AudioStream" uid="uid://dwcaqkan8q813" path="res://Sounds/Bad.wav" id="6_vq1v8"]
+[ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
+[ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
+[ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
+
+[sub_resource type="Gradient" id="Gradient_q1js6"]
+offsets = PackedFloat32Array(0, 0.22859116, 1)
+colors = PackedColorArray(0.34830204, 0.24778521, 0.09742954, 1, 0.82217526, 0.6233287, 0.3369487, 1, 0.9508831, 0.7926821, 0.6830124, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d0u6y"]
+noise_type = 0
+frequency = 0.0041
+fractal_type = 3
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_amplitude = 15.515
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q1js6"]
+width = 2048
+height = 256
+noise = SubResource("FastNoiseLite_d0u6y")
+color_ramp = SubResource("Gradient_q1js6")
+seamless = true
+bump_strength = 2.5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_57qmd"]
+width = 2048
+height = 256
+noise = SubResource("FastNoiseLite_d0u6y")
+seamless = true
+as_normal_map = true
+bump_strength = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(0.19585535, 0.1302627, 0.04646673, 1)
+albedo_texture = SubResource("NoiseTexture2D_q1js6")
+metallic_specular = 0.15
+roughness_texture = SubResource("NoiseTexture2D_57qmd")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_57qmd")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_yf5fn")
+size = Vector2(55, 28)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(1, 20, 25)
-
-[node name="Table" type="StaticBody3D" unique_id=1085554442]
-disable_mode = 1
+[node name="Table" type="Node3D" unique_id=1620163427]
 script = ExtResource("1_kl0hw")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=919930470]
-stream = ExtResource("2_n4dhq")
-volume_db = -30.388
-autoplay = true
-
-[node name="TableSprite" type="Sprite3D" parent="." unique_id=1246290358]
-transform = Transform3D(20, 0, 0, 0, -8.742278e-07, 20, 0, -20, -8.742278e-07, 0, 0, 0)
-modulate = Color(0.39758328, 0.2389763, 0.05668237, 1)
-texture = ExtResource("1_jd0nb")
-
-[node name="Floor" type="CollisionShape3D" parent="." unique_id=31645985]
-transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
-shape = SubResource("WorldBoundaryShape3D_g4v7s")
-
-[node name="Coin" parent="." unique_id=944493620 instance=ExtResource("2_v5i0k")]
-transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
-side_eq_2 = "0.5"
-side_eq_written_2 = "½"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1544787403]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 17.29221, 0)
+current = true
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1541640964]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.670876, 8.486675, -7.443902)
-light_energy = 16.0
-omni_range = 18.0
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1491189527]
+mesh = SubResource("PlaneMesh_g4v7s")
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1558229444]
+[node name="Coins" type="Node3D" parent="." unique_id=791931203]
+
+[node name="Coin" parent="Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
+transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
+
+[node name="Coin2" parent="Coins" unique_id=1329445110 instance=ExtResource("2_v5i0k")]
+transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
+
+[node name="Coin3" parent="Coins" unique_id=717922234 instance=ExtResource("2_v5i0k")]
+transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
+
+[node name="Lights" type="Node3D" parent="." unique_id=1816422927]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=1541640964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.298185, 8.486675, -9.120357)
+light_energy = 4.0
+omni_range = 27.898
+omni_attenuation = 0.3
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=1558229444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.207565, 4.272896, 2.7815533)
-light_energy = 16.0
-omni_range = 18.0
+light_energy = 4.0
+omni_range = 35.382
+omni_attenuation = 0.3
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=661683276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.691326, 13.711317, 8.194752)
+light_energy = 4.0
+omni_range = 35.382
+omni_attenuation = 0.3
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=1388799446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.083626, 12.512264, 0.17040157)
+light_energy = 4.0
+omni_range = 35.382
+omni_attenuation = 0.3
 
 [node name="UI" parent="." unique_id=1184527352 instance=ExtResource("4_vjl2i")]
 
-[node name="Walls" type="StaticBody3D" parent="." unique_id=1183337211]
+[node name="ShopMarkers" type="Node3D" parent="." unique_id=950292719]
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls" unique_id=561535429]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 10, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="Marker3D" type="Marker3D" parent="ShopMarkers" unique_id=2045420315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 12, 0)
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls" unique_id=2085466273]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 10, 0)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="Marker3D2" type="Marker3D" parent="ShopMarkers" unique_id=1737269244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls" unique_id=1344646366]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 10, -12.5)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="Marker3D3" type="Marker3D" parent="ShopMarkers" unique_id=66313229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 12, 0)
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="Walls" unique_id=1851400412]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 10, 12.5)
-shape = SubResource("BoxShape3D_g4v7s")
+[node name="Bounds" type="StaticBody3D" parent="." unique_id=1183337211]
+
+[node name="Floor" type="CollisionShape3D" parent="Bounds" unique_id=31645985]
+transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="Wall1" type="CollisionShape3D" parent="Bounds" unique_id=1258277303]
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -14)
+shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="Wall2" type="CollisionShape3D" parent="Bounds" unique_id=969578376]
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 14)
+shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="Wall3" type="CollisionShape3D" parent="Bounds" unique_id=146899484]
+transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 27.5, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="Wall4" type="CollisionShape3D" parent="Bounds" unique_id=260297566]
+transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -27.5, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="AudioPlayers" type="Node3D" parent="." unique_id=1449626382]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=919930470]
+stream = ExtResource("2_n4dhq")
+volume_db = -30.388
+autoplay = true
+bus = &"Music"
+
+[node name="Bad" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1044074827]
+stream = ExtResource("6_vq1v8")
+volume_db = -6.0
+max_polyphony = 128
+bus = &"SoundFX"
+
+[node name="CoinDrop" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1714663030]
+stream = ExtResource("7_cv3oe")
+volume_db = -9.0
+max_polyphony = 128
+bus = &"SoundFX"
+
+[node name="CoinFlip" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=42951041]
+stream = ExtResource("8_bpp0a")
+volume_db = -9.0
+max_polyphony = 128
+bus = &"SoundFX"
+
+[node name="Hit" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=448731322]
+stream = ExtResource("8_vq1v8")
+volume_db = -15.0
+max_polyphony = 128
+bus = &"SoundFX"

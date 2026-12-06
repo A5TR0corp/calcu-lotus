@@ -1,4 +1,4 @@
-extends StaticBody3D
+extends Node3D
 
 var mouse: Vector2 = Vector2()
 const DIST: int = 1000
@@ -7,9 +7,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		mouse = event.position
 	if event is InputEventMouseButton:
-		if event.pressed == false && event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed == false and event.button_index == MOUSE_BUTTON_LEFT:
 			get_mouse_world_pos()
-		if event.pressed == false && event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed == false and event.button_index == MOUSE_BUTTON_RIGHT:
 			get_mouse_world_pos()
 
 func get_mouse_world_pos():
@@ -21,6 +21,6 @@ func get_mouse_world_pos():
 	params.to = end
 	
 	var result = space.intersect_ray(params)
-	if result.is_empty() == false && result.collider.is_in_group("coins"):
+	if result.is_empty() == false and result.collider.is_in_group("coins"):
 		var coin = result.collider
 		coin.flip()

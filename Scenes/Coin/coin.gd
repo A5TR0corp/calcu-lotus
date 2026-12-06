@@ -3,12 +3,11 @@ extends RigidBody3D
 @onready var side1: MeshInstance3D = $"Side 1"
 @onready var side2: MeshInstance3D = $"Side 2"
 @onready var cylinder: CylinderMesh = $Cyl.mesh
-@onready var audio_player: AudioStreamPlayer3D = $AudioPlayer
+@onready var audio_players: Node3D = get_node("/root/Table/AudioPlayers")
 
 const COIN_DROP = preload("uid://b7nmohs2m4b01")
 const COIN_FLIP = preload("uid://ch1mlqlvky1ym")
-const COIN_HIT = preload("uid://ck4bh2kefhe3i")
-
+const BAD = preload("uid://dwcaqkan8q813")
 
 @export var side_eq_1: String = "1"
 @export var side_eq_written_1: String = "1"
@@ -20,6 +19,9 @@ const COIN_HIT = preload("uid://ck4bh2kefhe3i")
 
 var stopped: bool = true
 var clicked: bool = false
+var shop: bool = false
+var shop_side: int
+var shop_value: int
 
 func fit_mesh(v: MeshInstance3D, to_width: float):
 	var bounds: AABB = v.get_aabb()
@@ -34,13 +36,10 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	stopped = angular_velocity.length() <= 0.05 && linear_velocity.length() <= 0.05
-	if stopped && clicked: get_side()
+	stopped = angular_velocity.length() <= 0.05 and linear_velocity.length() <= 0.05
+	if stopped and clicked: get_side()
 
-func get_side():
-	audio_player.stream = COIN_DROP
-	audio_player.play()
-	
+func get_side():	
 	clicked = false
 	var y1 = side1.global_position.y
 	var y2 = side2.global_position.y
@@ -52,14 +51,35 @@ func get_side():
 	else:
 		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5])
 	Globals.add_money(v)
+	
+	if v >= 0: audio_players.get_node("CoinDrop").play()
+	else: audio_players.get_node("Bad").play()
 
 func flip():
+	if shop:
+		return
+	
 	if stopped:
-		audio_player.stream = COIN_FLIP
-		audio_player.play()
+		audio_players.get_node("CoinFlip").play()
 		var force: Vector3 = Vector3(randf_range(-1, 1), 5, randf_range(-1, 1))
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
 		linear_velocity = Vector3(0, 0.06, 0)
 		apply_impulse(force, pos)
 		
 		clicked = true
+
+func handle_shop(state: bool, side: int, value: int):
+	shop = state
+	freeze = state
+	
+	shop_side = side
+	shop_value = value
+
+func _on_body_entered(_body: Node) -> void:
+	audio_players.get_node("Hit").play()
+
+
+func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.is_pressed():
+		if (event as InputEventMouseButton).button_index == MouseButton.MOUSE_BUTTON_LEFT:
+			pass
