@@ -32,12 +32,16 @@ func solve_equations():
 	if SideOneEq.contains("x"): constant1 = SideOneEq.get_slice("x", 0).to_int()
 	else: constant1 = SideOneEq.to_int()
 	if SideOneEq.contains("^"): power1 = SideOneEq.get_slice("^", 1).to_int()
-	sideOneValue = roundi(constant1*(x**power1))
+	var value1: float = constant1*(x**power1)
+	if value1 >= 0: sideOneValue = ceil(value1)
+	if value1 < 0: sideOneValue = floor(value1)
 	
 	if SideTwoEq.contains("x"): constant2 = SideTwoEq.get_slice("x", 0).to_int()
 	else: constant2 = SideTwoEq.to_int()
 	if SideTwoEq.contains("^"): power2 = SideTwoEq.get_slice("^", 1).to_int()
-	sideTwoValue = (constant2*(x**power2))
+	var value2: float = constant2*(x**power2)
+	if value2 >= 0: sideTwoValue = ceil(value2)
+	if value2 < 0: sideTwoValue = floor(value2)
 
 func get_side():
 	clicked = false
@@ -46,8 +50,8 @@ func get_side():
 	
 	solve_equations()
 	
-	if y1 > y2: globals.coins += sideOneValue
-	else: globals.coins += sideTwoValue
+	if y1 > y2: Globals.coins += sideOneValue
+	else: Globals.coins += sideTwoValue
 
 func flip():
 	if stopped:

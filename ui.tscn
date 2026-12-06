@@ -6,6 +6,9 @@
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 43
 
+[sub_resource type="Theme" id="Theme_m6e0p"]
+default_font_size = 32
+
 [node name="UI" type="Control" unique_id=1184527352]
 layout_mode = 3
 anchors_preset = 15
@@ -63,7 +66,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="BuyCoin" type="TextureButton" parent="Shop/ScrollContainer/VBoxContainer" unique_id=167365899]
 layout_mode = 2
-tooltip_text = "Buy a coin"
+tooltip_text = "Buy a Coin: 10 gold"
+theme = SubResource("Theme_m6e0p")
 texture_normal = ExtResource("2_m6e0p")
 stretch_mode = 3
 

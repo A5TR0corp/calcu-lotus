@@ -7,16 +7,19 @@
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 20, 25)
+
 [node name="Table" type="StaticBody3D" unique_id=1085554442]
 disable_mode = 1
 script = ExtResource("1_kl0hw")
 
-[node name="Sprite2D" type="Sprite3D" parent="." unique_id=1246290358]
+[node name="TableSprite" type="Sprite3D" parent="." unique_id=1246290358]
 transform = Transform3D(20, 0, 0, 0, -8.742278e-07, 20, 0, -20, -8.742278e-07, 0, 0, 0)
 modulate = Color(0.6089695, 0.40321186, 0.10829834, 1)
 texture = ExtResource("1_jd0nb")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=31645985]
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=31645985]
 transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
@@ -29,6 +32,29 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1541640964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.670876, 8.486675, -7.443902)
 light_energy = 16.0
-omni_range = 19.952
+omni_range = 18.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1558229444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.207565, 4.272896, 2.7815533)
+light_energy = 16.0
+omni_range = 18.0
 
 [node name="UI" parent="." unique_id=1184527352 instance=ExtResource("4_vjl2i")]
+
+[node name="Walls" type="StaticBody3D" parent="." unique_id=1183337211]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Walls" unique_id=561535429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 10, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Walls" unique_id=2085466273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 10, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Walls" unique_id=1344646366]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 10, -12.5)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Walls" unique_id=1851400412]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 10, 12.5)
+shape = SubResource("BoxShape3D_g4v7s")
