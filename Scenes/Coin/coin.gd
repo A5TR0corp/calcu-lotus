@@ -3,6 +3,12 @@ extends RigidBody3D
 @onready var side1: MeshInstance3D = $"Side 1"
 @onready var side2: MeshInstance3D = $"Side 2"
 @onready var cylinder: CylinderMesh = $Cyl.mesh
+@onready var audio_player: AudioStreamPlayer3D = $AudioPlayer
+
+const COIN_DROP = preload("uid://b7nmohs2m4b01")
+const COIN_FLIP = preload("uid://ch1mlqlvky1ym")
+const COIN_HIT = preload("uid://ck4bh2kefhe3i")
+
 
 @export var side_eq_1: String = "1"
 @export var side_eq_written_1: String = "1"
@@ -32,6 +38,9 @@ func _physics_process(_delta: float) -> void:
 	if stopped && clicked: get_side()
 
 func get_side():
+	audio_player.stream = COIN_DROP
+	audio_player.play()
+	
 	clicked = false
 	var y1 = side1.global_position.y
 	var y2 = side2.global_position.y
@@ -46,6 +55,8 @@ func get_side():
 
 func flip():
 	if stopped:
+		audio_player.stream = COIN_FLIP
+		audio_player.play()
 		var force: Vector3 = Vector3(randf_range(-1, 1), 5, randf_range(-1, 1))
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
 		linear_velocity = Vector3(0, 0.06, 0)
