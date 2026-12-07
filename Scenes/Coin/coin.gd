@@ -20,8 +20,14 @@ const BAD = preload("uid://dwcaqkan8q813")
 var stopped: bool = true
 var clicked: bool = false
 var shop: bool = false
+var UI: Control
 var shop_side: int
-var shop_value: int
+var requested_value: int = 0
+var added_value_1: int = 0
+var added_value_2: int = 0
+
+var mouse: Vector2 = Vector2()
+const DIST: int = 1000
 
 func fit_mesh(v: MeshInstance3D, to_width: float):
 	var bounds: AABB = v.get_aabb()
@@ -47,9 +53,9 @@ func get_side():
 	var v: float
 	
 	if y1 > y2:
-		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5])
+		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5, added_value_1])
 	else:
-		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5])
+		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5, added_value_2])
 	Globals.add_money(v)
 	
 	if v >= 0: audio_players.get_node("CoinDrop").play()
@@ -68,12 +74,14 @@ func flip():
 		
 		clicked = true
 
-func handle_shop(state: bool, side: int, value: int):
+func handle_shop(state: bool, side: int, passed_ui: Control, value: int):
 	shop = state
 	freeze = state
 	
+	UI = passed_ui
 	shop_side = side
-	shop_value = value
+	requested_value = value
+	return
 
 func _on_body_entered(_body: Node) -> void:
 	var hit_player: AudioStreamPlayer = audio_players.get_node("Hit")
@@ -82,8 +90,26 @@ func _on_body_entered(_body: Node) -> void:
 	hit_player.volume_linear = 1 - fall_off + db_to_linear(-15)
 	hit_player.play()
 
+func get_mouse_world_pos():
+	var space = get_world_3d().direct_space_state
+	var start = get_viewport().get_camera_3d().project_ray_origin(mouse)
+	var end = get_viewport().get_camera_3d().project_position(mouse, DIST)
+	var params: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.new()
+	params.from = start
+	params.to = end
+	
+	var result = space.intersect_ray(params)
+	if result.is_empty() == false and result.collider.is_in_group("coins") and shop:
+		if shop_side == 0: added_value_1 += requested_value
+		else: added_value_2 += requested_value
+		requested_value = 0
+		shop = false
+		freeze = false
+		UI.exit_shop()
 
-func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.is_pressed():
-		if (event as InputEventMouseButton).button_index == MouseButton.MOUSE_BUTTON_LEFT:
-			pass
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		mouse = event.position
+	if event is InputEventMouseButton:
+		if event.pressed == false and event.button_index == MOUSE_BUTTON_LEFT:
+			get_mouse_world_pos()

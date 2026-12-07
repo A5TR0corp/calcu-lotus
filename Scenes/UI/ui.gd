@@ -7,6 +7,12 @@ extends Control
 @onready var coin_node: Node3D = get_node("/root/Table/Coins")
 @onready var shop_markers: Array = get_node("/root/Table/ShopMarkers").get_children()
 
+var chosen_coins: Array
+var original_pos: Array
+var original_ang: Array
+var original_lin_vel: Array
+var original_ang_vel: Array
+
 const COIN = preload("uid://dl6kji5jonvvm")
 
 func _ready():
@@ -28,6 +34,20 @@ func _get_random_coins(num: int):
 		coins.erase(coin)
 	return final_coins
 
+func exit_shop():
+	var tween: Tween = create_tween()
+	
+	for i: RigidBody3D in chosen_coins:
+		tween.tween_property(
+			i,
+			"global_position",
+			original_pos[chosen_coins.find(i)],
+			0.3
+		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		
+		i.rotation_degrees = original_ang[chosen_coins.find(i)]
+
+
 func _on_buy_coin_pressed() -> void:
 	var cost: int = ceili(0.1*(Globals.bought_coins**3) + 10)
 	if Globals.try_buy(cost):
@@ -40,25 +60,27 @@ func _on_buy_coin_pressed() -> void:
 		coin.rotation_degrees = Vector3(randf_range(-90, 90), randf_range(-90, 90), randf_range(-90, 90))
 
 func _on_add_one_value_pressed() -> void:
-	var coins: Array = _get_random_coins(3)
-	var original_pos: Array
-	var original_ang: Array
-	var original_lin_vel: Array
-	var original_ang_vel: Array
 	var tween: Tween = create_tween()
 	var side: int = randi_range(0, 1)
-	for i: RigidBody3D in coins:
+	
+	chosen_coins = _get_random_coins(3)
+	original_pos.clear()
+	original_ang.clear()
+	original_lin_vel.clear()
+	original_ang_vel.clear()
+	
+	for i: RigidBody3D in chosen_coins:
 		original_pos.append(i.global_position)
 		original_ang.append(i.rotation)
 		original_lin_vel.append(i.linear_velocity)
 		original_ang_vel.append(i.angular_velocity)
 		
-		i.handle_shop(true, side, 1)
+		i.handle_shop(true, side, self, 1)
 		
 		tween.tween_property(
 			i,
 			"global_position",
-			shop_markers[coins.find(i)].global_position,
+			shop_markers[chosen_coins.find(i)].global_position,
 			0.3
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 

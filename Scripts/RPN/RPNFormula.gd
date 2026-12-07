@@ -44,6 +44,8 @@ static func from_string(val: String) -> RPNFormula:
 				o.append(RPNTerm.new(RPN.Operation.SINE))
 			"abs":
 				o.append(RPNTerm.new(RPN.Operation.ABSOLUTE))
+			"v":
+				o.append(RPNTerm.new(RPN.Operation.GET_ARG))
 			"x":
 				o.append(RPNTerm.new(RPN.Operation.GET_X))
 			"y":
@@ -74,6 +76,8 @@ func _to_string() -> String:
 				o.append("sine")
 			RPN.Operation.ABSOLUTE:
 				o.append("abs")
+			RPN.Operation.GET_ARG:
+				o.append("v")
 			RPN.Operation.GET_X:
 				o.append("x")
 			RPN.Operation.GET_Y:
@@ -102,6 +106,8 @@ func compute(arguments: Array = []) -> float:
 				RPN.unary_function(stack, func(a): return sin(a))
 			RPN.Operation.ABSOLUTE:
 				RPN.unary_function(stack, func(a): return abs(a))
+			RPN.Operation.GET_ARG:
+				RPN.unary_function(stack, func(a): return arguments[a])
 			RPN.Operation.GET_X:
 				stack.append(arguments[0])
 			RPN.Operation.GET_Y:

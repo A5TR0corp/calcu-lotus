@@ -10,6 +10,7 @@ enum Operation {
 	SIGN,
 	SINE,
 	ABSOLUTE,
+	GET_ARG,
 	GET_X,
 	GET_Y
 }
