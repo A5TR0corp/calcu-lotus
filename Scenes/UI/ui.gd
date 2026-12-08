@@ -1,9 +1,9 @@
 extends Control
 
-@onready var coins_label: Label = $CoinsZone/CoinsLabel
-@onready var buy_coin: TextureButton = $Shop/ScrollContainer/VBoxContainer/BuyCoin
-@onready var coin_good: Range = $CoinsZone/PanelContainer/MarginContainer/GoodProgress
-@onready var coin_bad: Range = $CoinsZone/PanelContainer/MarginContainer/BadProgress
+@onready var coins_label: Label = $LeftZone/CoinsZone/CoinsLabel
+@onready var buy_coin: TextureButton = $RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin
+@onready var coin_good: Range = $LeftZone/CoinsZone/PanelContainer/MarginContainer/GoodProgress
+@onready var coin_bad: Range = $LeftZone/CoinsZone/PanelContainer/MarginContainer/BadProgress
 @onready var coin_node: Node3D = get_node("/root/Table/Coins")
 @onready var shop_markers: Array = get_node("/root/Table/ShopMarkers").get_children()
 

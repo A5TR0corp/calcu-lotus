@@ -34,8 +34,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 6
 
-[node name="UI" type="Control" unique_id=1184527352]
-layout_mode = 3
+[node name="UI" type="HBoxContainer" unique_id=216473978]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -43,30 +42,35 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fyqef")
 
-[node name="CoinsZone" type="VBoxContainer" parent="." unique_id=1793858111]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="LeftZone" type="Control" parent="." unique_id=198541126]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="CoinsLabel" type="Label" parent="CoinsZone" unique_id=447562789]
+[node name="CoinsZone" type="VBoxContainer" parent="LeftZone" unique_id=1793858111]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 166.0
+offset_bottom = 81.0
+
+[node name="CoinsLabel" type="Label" parent="LeftZone/CoinsZone" unique_id=447562789]
 layout_mode = 2
 text = "Coins: 0"
 label_settings = SubResource("LabelSettings_g4v7s")
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="CoinsZone" unique_id=1043972929]
+[node name="PanelContainer" type="PanelContainer" parent="LeftZone/CoinsZone" unique_id=1043972929]
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_de23q")
 
-[node name="MarginContainer" type="MarginContainer" parent="CoinsZone/PanelContainer" unique_id=180925534]
+[node name="MarginContainer" type="MarginContainer" parent="LeftZone/CoinsZone/PanelContainer" unique_id=180925534]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="GoodProgress" type="ProgressBar" parent="CoinsZone/PanelContainer/MarginContainer" unique_id=1307556962]
+[node name="GoodProgress" type="ProgressBar" parent="LeftZone/CoinsZone/PanelContainer/MarginContainer" unique_id=1307556962]
 self_modulate = Color(1, 0.95686275, 0.58431375, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -76,7 +80,7 @@ max_value = 1.0
 value = 0.28
 show_percentage = false
 
-[node name="BadProgress" type="ProgressBar" parent="CoinsZone/PanelContainer/MarginContainer" unique_id=499417175]
+[node name="BadProgress" type="ProgressBar" parent="LeftZone/CoinsZone/PanelContainer/MarginContainer" unique_id=499417175]
 self_modulate = Color(0.61960787, 0, 0.21568628, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -88,60 +92,48 @@ max_value = 1.0
 value = 0.26
 show_percentage = false
 
-[node name="Shop" type="Control" parent="." unique_id=956760530]
-layout_mode = 1
-anchor_left = 0.76666665
-anchor_right = 1.0
-anchor_bottom = 1.0
-metadata/_edit_use_anchors_ = true
+[node name="RightZone" type="HBoxContainer" parent="." unique_id=1681315775]
+layout_mode = 2
 
-[node name="ColorRect" type="ColorRect" parent="Shop" unique_id=906139687]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.14509805, 0.14509805, 0.14509805, 0.39215687)
-metadata/_edit_use_anchors_ = true
+[node name="VSeparator" type="VSeparator" parent="RightZone" unique_id=1709643173]
+layout_mode = 2
 
-[node name="ColorRect2" type="ColorRect" parent="Shop" unique_id=219093194]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.017857088
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.22745098, 0.22745098, 0.22745098, 0.3137255)
-metadata/_edit_use_anchors_ = true
+[node name="MarginContainer" type="MarginContainer" parent="RightZone" unique_id=977116250]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_bottom = 4
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Shop" unique_id=427982027]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.035714287
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="Shop" type="ScrollContainer" parent="RightZone/MarginContainer" unique_id=427982027]
+layout_mode = 2
 offset_transform_enabled = true
 offset_transform_visual_only = false
+theme_override_constants/scrollbar_h_separation = 4
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Shop/ScrollContainer" unique_id=338306148]
+[node name="VBoxContainer" type="VBoxContainer" parent="RightZone/MarginContainer/Shop" unique_id=338306148]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="BuyCoin" type="TextureButton" parent="Shop/ScrollContainer/VBoxContainer" unique_id=167365899]
+[node name="BuyCoin" type="TextureButton" parent="RightZone/MarginContainer/Shop/VBoxContainer" unique_id=167365899]
 layout_mode = 2
 size_flags_horizontal = 4
 tooltip_text = "Buy a Coin: 10 gold"
 theme = ExtResource("2_c7mb3")
 texture_normal = ExtResource("3_fo61o")
 
-[node name="AddOneValue" type="TextureButton" parent="Shop/ScrollContainer/VBoxContainer" unique_id=959552773]
+[node name="AddOneValue" type="TextureButton" parent="RightZone/MarginContainer/Shop/VBoxContainer" unique_id=959552773]
 layout_mode = 2
 size_flags_horizontal = 4
 tooltip_text = "Add 1 value to a choice of three coins"
 theme = ExtResource("2_c7mb3")
 texture_normal = ExtResource("4_fo61o")
 
-[connection signal="pressed" from="Shop/ScrollContainer/VBoxContainer/BuyCoin" to="." method="_on_buy_coin_pressed"]
-[connection signal="pressed" from="Shop/ScrollContainer/VBoxContainer/AddOneValue" to="." method="_on_add_one_value_pressed"]
+[node name="VSeparator2" type="VSeparator" parent="RightZone" unique_id=1898089057]
+layout_mode = 2
+
+[connection signal="pressed" from="RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin" to="." method="_on_buy_coin_pressed"]
+[connection signal="pressed" from="RightZone/MarginContainer/Shop/VBoxContainer/AddOneValue" to="." method="_on_add_one_value_pressed"]
