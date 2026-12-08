@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dwlvkqones3xg" path="res://Scenes/UI/ui.gd" id="1_fyqef"]
 [ext_resource type="Theme" uid="uid://dgtycjynfuabr" path="res://Scenes/UI/ButtonTheme.tres" id="2_c7mb3"]
-[ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="2_m6e0p"]
+[ext_resource type="Texture2D" uid="uid://botyeafu83auv" path="res://Assets/Purchases/AddACoin.svg" id="3_fo61o"]
+[ext_resource type="Texture2D" uid="uid://b3nu6lsqwgutg" path="res://Assets/Purchases/UpOneValue.svg" id="4_fo61o"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 43
@@ -133,14 +134,14 @@ layout_mode = 2
 size_flags_horizontal = 4
 tooltip_text = "Buy a Coin: 10 gold"
 theme = ExtResource("2_c7mb3")
-texture_normal = ExtResource("2_m6e0p")
+texture_normal = ExtResource("3_fo61o")
 
 [node name="AddOneValue" type="TextureButton" parent="Shop/ScrollContainer/VBoxContainer" unique_id=959552773]
 layout_mode = 2
 size_flags_horizontal = 4
 tooltip_text = "Add 1 value to a choice of three coins"
 theme = ExtResource("2_c7mb3")
-texture_normal = ExtResource("2_m6e0p")
+texture_normal = ExtResource("4_fo61o")
 
 [connection signal="pressed" from="Shop/ScrollContainer/VBoxContainer/BuyCoin" to="." method="_on_buy_coin_pressed"]
 [connection signal="pressed" from="Shop/ScrollContainer/VBoxContainer/AddOneValue" to="." method="_on_add_one_value_pressed"]

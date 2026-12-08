@@ -1,0 +1,27 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 128" width="384" height="128">
+	<defs>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-80,-80,80,-80,104,104)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g2" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-80,-80,80,-80,360,104)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: none;stroke: #f0c74a;stroke-width: 4 } 
+		.s1 { fill: url(#g1) } 
+		.s2 { fill: #c28300 } 
+		.s3 { fill: url(#g2) } 
+		.s4 { fill: #f0c74a } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m382 2v124h-380v-124z"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s1" d="m64 112c-26.54 0-48-21.46-48-48 0-26.54 21.46-48 48-48 26.54 0 48 21.46 48 48 0 26.54-21.46 48-48 48z"/>
+		<path id="Shape 2 copy" fill-rule="evenodd" class="s2" d="m192 112c-26.54 0-48-21.46-48-48 0-26.54 21.46-48 48-48 26.54 0 48 21.46 48 48 0 26.54-21.46 48-48 48z"/>
+		<path id="Shape 2 copy 3" fill-rule="evenodd" class="s3" d="m320 112c-26.54 0-48-21.46-48-48 0-26.54 21.46-48 48-48 26.54 0 48 21.46 48 48 0 26.54-21.46 48-48 48z"/>
+		<path id="Shape 3 copy" fill-rule="evenodd" class="s4" d="m220 68h-8v-8h-8v-8h8v-8h8v8h8v8h-8z"/>
+		<path id="Shape 6" fill-rule="evenodd" class="s4" d="m168 42v8h16v32l-16 4v8h48v-8l-16-4v-52h-16v4c0 4.42-7.15 8-16 8z"/>
+	</g>
+</svg>
