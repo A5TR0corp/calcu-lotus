@@ -17,7 +17,7 @@ enum Operation {
 
 static func unary_function(stack: PackedFloat64Array, method: Callable) -> void:
 	var l: float = stack.get(stack.size() - 1)
-	stack.set(stack.size() - 2, method.call(l))
+	stack.set(stack.size() - 1, method.call(l))
 
 static func binary_function(stack: PackedFloat64Array, method: Callable) -> void:
 	var l: float = stack.get(stack.size() - 2)

@@ -13,6 +13,8 @@ var original_ang: Array
 var original_lin_vel: Array
 var original_ang_vel: Array
 
+var in_shop: bool = false
+
 const COIN = preload("uid://dl6kji5jonvvm")
 
 func _ready():
@@ -38,14 +40,23 @@ func exit_shop():
 	var tween: Tween = create_tween()
 	
 	for i: RigidBody3D in chosen_coins:
+		if tween.has_tweeners(): tween.stop()
 		tween.tween_property(
 			i,
 			"global_position",
 			original_pos[chosen_coins.find(i)],
 			0.3
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		await tween.finished
 		
-		i.rotation_degrees = original_ang[chosen_coins.find(i)]
+		i.rotation = original_ang[chosen_coins.find(i)]
+		i.linear_velocity = original_lin_vel[chosen_coins.find(i)]
+		i.angular_velocity = original_ang_vel[chosen_coins.find(i)]
+		
+		i.shop = false
+		i.freeze = false
+	
+	in_shop = false
 
 
 func _on_buy_coin_pressed() -> void:
@@ -60,8 +71,13 @@ func _on_buy_coin_pressed() -> void:
 		coin.rotation_degrees = Vector3(randf_range(-90, 90), randf_range(-90, 90), randf_range(-90, 90))
 
 func _on_add_one_value_pressed() -> void:
+	if in_shop:
+		return
+	
 	var tween: Tween = create_tween()
 	var side: int = randi_range(0, 1)
+	
+	in_shop = true
 	
 	chosen_coins = _get_random_coins(3)
 	original_pos.clear()
@@ -75,7 +91,7 @@ func _on_add_one_value_pressed() -> void:
 		original_lin_vel.append(i.linear_velocity)
 		original_ang_vel.append(i.angular_velocity)
 		
-		i.handle_shop(true, side, self, 1)
+		i.handle_shop(side, self, 1)
 		
 		tween.tween_property(
 			i,

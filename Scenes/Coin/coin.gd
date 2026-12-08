@@ -67,16 +67,16 @@ func flip():
 	
 	if stopped:
 		audio_players.get_node("CoinFlip").play()
-		var force: Vector3 = Vector3(randf_range(-1, 1), 5, randf_range(-1, 1))
+		var force: Vector3 = Vector3(randf_range(-1, 1), 6, randf_range(-1, 1))
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
 		linear_velocity = Vector3(0, 0.06, 0)
 		apply_impulse(force, pos)
 		
 		clicked = true
 
-func handle_shop(state: bool, side: int, passed_ui: Control, value: int):
-	shop = state
-	freeze = state
+func handle_shop(side: int, passed_ui: Control, value: int):
+	shop = true
+	freeze = true
 	
 	UI = passed_ui
 	shop_side = side
@@ -99,17 +99,14 @@ func get_mouse_world_pos():
 	params.to = end
 	
 	var result = space.intersect_ray(params)
-	if result.is_empty() == false and result.collider.is_in_group("coins") and shop:
+	if result.is_empty() == false and result.collider == self and shop and requested_value != 0:
 		if shop_side == 0: added_value_1 += requested_value
 		else: added_value_2 += requested_value
 		requested_value = 0
-		shop = false
-		freeze = false
 		UI.exit_shop()
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		mouse = event.position
 	if event is InputEventMouseButton:
+		mouse = event.position
 		if event.pressed == false and event.button_index == MOUSE_BUTTON_LEFT:
 			get_mouse_world_pos()
