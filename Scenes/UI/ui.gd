@@ -38,14 +38,14 @@ func _get_random_coins(num: int):
 
 func exit_shop():
 	for i: RigidBody3D in chosen_coins:
-		var tween: Tween = create_tween()
+		var tween: Tween = create_tween().set_parallel(true)
 		tween.tween_property(
 			i,
 			"global_position",
 			original_pos[chosen_coins.find(i)],
 			0.3
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.parallel().tween_property(
+		tween.tween_property(
 			i,
 			"rotation",
 			original_ang[chosen_coins.find(i)],
@@ -79,7 +79,7 @@ func _on_add_one_value_pressed() -> void:
 	if in_shop:
 		return
 	
-	var tween: Tween = create_tween()
+	var tween: Tween = create_tween().set_parallel(true)
 	
 	in_shop = true
 	
