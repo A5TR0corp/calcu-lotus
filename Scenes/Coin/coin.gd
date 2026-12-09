@@ -26,6 +26,9 @@ var requested_value: int = 0
 var added_value_1: int = 0
 var added_value_2: int = 0
 
+var streak: Array
+var streak_bonus: float = 1.1
+
 var mouse: Vector2 = Vector2()
 const DIST: int = 1000
 
@@ -56,6 +59,9 @@ func get_side():
 		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5, added_value_1])
 	else:
 		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5, added_value_2])
+	streak.append(v)
+	if streak.size() > 0 and streak.count(streak[0]) == streak.size(): v *= (streak_bonus ** (streak.count(streak[0]) - 1))
+	else: streak = [v]
 	Globals.add_money(v)
 	
 	if v >= 0: audio_players.get_node("CoinDrop").play()
