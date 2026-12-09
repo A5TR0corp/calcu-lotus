@@ -37,17 +37,22 @@ func _get_random_coins(num: int):
 	return final_coins
 
 func exit_shop():
-	var tween: Tween = create_tween()
-	
 	for i: RigidBody3D in chosen_coins:
-		if tween.has_tweeners(): tween.stop()
+		var tween: Tween = create_tween()
 		tween.tween_property(
 			i,
 			"global_position",
 			original_pos[chosen_coins.find(i)],
 			0.3
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(
+			i,
+			"rotation",
+			original_ang[chosen_coins.find(i)],
+			0.3
+		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		await tween.finished
+		tween.kill()
 		
 		i.rotation = original_ang[chosen_coins.find(i)]
 		i.linear_velocity = original_lin_vel[chosen_coins.find(i)]
@@ -75,7 +80,6 @@ func _on_add_one_value_pressed() -> void:
 		return
 	
 	var tween: Tween = create_tween()
-	var side: int = randi_range(0, 1)
 	
 	in_shop = true
 	
@@ -86,6 +90,8 @@ func _on_add_one_value_pressed() -> void:
 	original_ang_vel.clear()
 	
 	for i: RigidBody3D in chosen_coins:
+		var side: int = randi_range(0, 1)
+		
 		original_pos.append(i.global_position)
 		original_ang.append(i.rotation)
 		original_lin_vel.append(i.linear_velocity)
