@@ -9,9 +9,19 @@ const COIN_DROP = preload("uid://b7nmohs2m4b01")
 const COIN_FLIP = preload("uid://ch1mlqlvky1ym")
 const BAD = preload("uid://dwcaqkan8q813")
 
-@export var side_eq_1: String = "1"
+@export var side_eq_1: String = "1":
+	set(v):
+		side_eq_1 = v
+		if is_node_ready():
+			await get_tree().physics_frame
+			refresh_text(true)
 @export var side_eq_written_1: String = "1"
-@export var side_eq_2: String = "1"
+@export var side_eq_2: String = "1":
+	set(v):
+		side_eq_2 = v
+		if is_node_ready():
+			await get_tree().physics_frame
+			refresh_text(true)
 @export var side_eq_written_2: String = "1"
 #⅟ ¼ ⅓ ⅖ ⅙ ⅛ ⅞ ½ ⅔ ⅗ ⅚ ⅜ ⅑ ¾ ⅕ ⅘ ⅐ ⅝
 #∙⨉πτ
@@ -34,21 +44,31 @@ const DIST: int = 1000
 
 func fit_mesh(v: MeshInstance3D, to_width: float):
 	var bounds: AABB = v.get_aabb()
-	v.scale.x *= to_width / bounds.get_longest_axis_size()
-	v.scale.y *= to_width / bounds.get_longest_axis_size()
+	v.scale.x = to_width / bounds.get_longest_axis_size()
+	v.scale.y = to_width / bounds.get_longest_axis_size()
 
 func _ready():
+	refresh_text()
+
+func refresh_text(regenerate: bool = false):
+	if not is_node_ready():
+		return
+	if regenerate:
+		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([null, null, added_value_1])
+		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([null, null, added_value_2])
 	(side1.mesh as TextMesh).text = side_eq_written_1
-	fit_mesh(side1, cylinder.top_radius * sqrt(2))
+	(side1.mesh as TextMesh).request_update()
 	(side2.mesh as TextMesh).text = side_eq_written_2
-	fit_mesh(side2, cylinder.bottom_radius * sqrt(2))
+	(side2.mesh as TextMesh).request_update()
+	fit_mesh.call_deferred(side1, cylinder.top_radius * sqrt(2))
+	fit_mesh.call_deferred(side2, cylinder.bottom_radius * sqrt(2))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
 	stopped = angular_velocity.length() <= 0.05 and linear_velocity.length() <= 0.05
 	if stopped and clicked: get_side()
 
-func get_side():	
+func get_side():
 	clicked = false
 	var y1 = side1.global_position.y
 	var y2 = side2.global_position.y
@@ -109,6 +129,7 @@ func get_mouse_world_pos():
 		if shop_side == 0: added_value_1 += requested_value
 		else: added_value_2 += requested_value
 		requested_value = 0
+		refresh_text(true)
 		UI.exit_shop()
 
 func _input(event: InputEvent) -> void:

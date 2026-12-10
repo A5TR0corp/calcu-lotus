@@ -20,6 +20,245 @@ static func _num(val: float) -> String:
 		o = o.left(-1)
 	return o
 
+#⅟ ¼ ⅓ ⅖ ⅙ ⅛ ⅞ ½ ⅔ ⅗ ⅚ ⅜ ⅑ ¾ ⅕ ⅘ ⅐ ⅝
+#∙⨉πτ÷
+#⁺ ⁻ ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ∕ ₊ ₋ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉
+
+const _script: String = "+-0123456789"
+const _superscript: String = "⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹"
+const _subscript: String = "₊₋₀₁₂₃₄₅₆₇₈₉"
+
+static func superscript(val: int) -> String:
+	var o: String = str(val)
+	for i: int in _script.length():
+		o = o.replace_char(_script.unicode_at(i), _superscript.unicode_at(i))
+	return o
+
+static func subscript(val: int) -> String:
+	var o: String = str(val)
+	for i: int in _script.length():
+		o = o.replace_char(_script.unicode_at(i), _subscript.unicode_at(i))
+	return o
+
+# grouping
+# powers
+# scaling
+# offset
+
+#⅟ ¼ ⅓ ⅖ ⅙ ⅛ ⅞ ½ ⅔ ⅗ ⅚ ⅜ ⅑ ¾ ⅕ ⅘ ⅐ ⅝
+static func pretty_num(v: float) -> String:
+	var o: String
+	if absf(v - 0.5) < 0.01:
+		o = "½"
+	else:
+		o = _num(v)
+	return o
+
+func to_pretty_string(bake_arguments: Array = []) -> String:
+	var stack: PackedStringArray = []
+	var order: PackedByteArray = []
+	var grouped: PackedByteArray = []
+	var integer: PackedByteArray = []
+	for t: RPNTerm in items:
+		match t.type:
+			RPN.Operation.NUMBER:
+				stack.append(pretty_num(t.value))
+				order.append(255)
+				grouped.append(false)
+				integer.append(absf(int(t.value) - t.value) < 0.01)
+			RPN.Operation.ADD:
+				var ai: int = stack.size() - 2
+				var bi: int = stack.size() - 1
+				var a: String = stack[ai]
+				var b: String = stack[bi]
+				var o: String
+				if a == "0":
+					o = b
+				elif b == "0":
+					o = a
+				else:
+					o = str(a, "+", b)
+					o.replace("+-", "-")
+				stack.set(ai, o)
+				order.set(ai, 0)
+				grouped.set(ai, false)
+				stack.remove_at(bi)
+				order.remove_at(bi)
+				grouped.remove_at(bi)
+				integer.remove_at(bi)
+			RPN.Operation.SUBTRACT:
+				var ai: int = stack.size() - 2
+				var bi: int = stack.size() - 1
+				var a: String = stack[ai]
+				var b: String = stack[bi]
+				var o: String
+				if a == "0":
+					o = str("-", b)
+					o.replace("--", "+")
+				elif b == "0":
+					o = a
+				else:
+					o = str(a, "-", b)
+					o.replace("--", "+")
+				stack.set(ai, o)
+				order.set(ai, 0)
+				grouped.set(ai, false)
+				stack.remove_at(bi)
+				order.remove_at(bi)
+				grouped.remove_at(bi)
+				integer.remove_at(bi)
+			RPN.Operation.MULTIPLY:
+				var ai: int = stack.size() - 2
+				var bi: int = stack.size() - 1
+				var aord: int = order[ai]
+				var bord: int = order[bi]
+				var agroup: bool = grouped[ai]
+				var bgroup: bool = grouped[bi]
+				var a: String = stack[ai]
+				var b: String = stack[bi]
+				
+				var o: String
+				var g: bool = false
+				if not agroup and aord < 1:
+					a = str("(", a, ")")
+					agroup = true
+				if not bgroup and bord < 1:
+					b = str("(", b, ")")
+					bgroup = true
+				if a == "0" or b == "0":
+					o = "0"
+					g = false
+				elif agroup and bgroup:
+					g = true
+					o = str(a, b)
+				elif aord == 255 and bgroup:
+					o = str(a, b)
+					g = false
+				elif bord == 255 and agroup:
+					o = str(b, a)
+					g = false
+				elif aord >= 1 and bord >= 1:
+					o = str(a, "∙", b)
+					g = false
+				else:
+					o = str(a, "∙", b)
+				stack.set(ai, o)
+				order.set(ai, 1)
+				grouped.set(ai, g)
+				stack.remove_at(bi)
+				order.remove_at(bi)
+				grouped.remove_at(bi)
+				integer.remove_at(bi)
+			RPN.Operation.DIVIDE:
+				var ai: int = stack.size() - 2
+				var bi: int = stack.size() - 1
+				var aord: int = order[ai]
+				var bord: int = order[bi]
+				var agroup: bool = grouped[ai]
+				var bgroup: bool = grouped[bi]
+				var a: String = stack[ai]
+				var b: String = stack[bi]
+				
+				var o: String
+				var g: bool = false
+				if not agroup and aord < 1:
+					a = str("(", a, ")")
+					agroup = true
+				if not bgroup and bord < 1:
+					b = str("(", b, ")")
+					bgroup = true
+				if a == "0":
+					o = "0"
+				elif b == "0":
+					o = "inf"
+				else:
+					o = str(a, "÷", b)
+				stack.set(ai, o)
+				order.set(ai, 1)
+				grouped.set(ai, g)
+				stack.remove_at(bi)
+				order.remove_at(bi)
+				grouped.remove_at(bi)
+				integer.remove_at(bi)
+			RPN.Operation.POWER:
+				var ai: int = stack.size() - 2
+				var bi: int = stack.size() - 1
+				var aord: int = order[ai]
+				var bord: int = order[bi]
+				var agroup: bool = grouped[ai]
+				var bgroup: bool = grouped[bi]
+				var a: String = stack[ai]
+				var b: String = stack[bi]
+				var bint: bool = integer[bi]
+				
+				var o: String
+				if not agroup and aord < 2:
+					a = str("(", a, ")")
+					agroup = true
+				if not bgroup and bord < 2:
+					b = str("(", b, ")")
+					bgroup = true
+				if (agroup or aord > 2) and bint:
+					o = str(a, superscript(b.to_int()))
+				elif (agroup or aord == 255) and (bgroup or bord == 255):
+					o = str(a, "^", b)
+				elif aord >= 2 and bord >= 2:
+					o = str(a, "^", b)
+				else:
+					o = str(a, "^", b)
+				stack.set(ai, o)
+				order.set(ai, 2)
+				grouped.set(ai, false)
+				stack.remove_at(bi)
+				order.remove_at(bi)
+				grouped.remove_at(bi)
+				integer.remove_at(bi)
+			RPN.Operation.SIGN:
+				var ai: int = stack.size() - 1
+				var a: String = stack[ai]
+				stack.set(ai, str("◨(", a, ")"))
+				grouped.set(ai, true)
+				order.set(ai, 254)
+				integer.set(ai, false)
+			RPN.Operation.SINE:
+				var ai: int = stack.size() - 1
+				var a: String = stack[ai]
+				stack.set(ai, str("↝(", a, ")"))
+				grouped.set(ai, true)
+				order.set(ai, 254)
+				integer.set(ai, false)
+			RPN.Operation.ABSOLUTE:
+				var ai: int = stack.size() - 1
+				var a: String = stack[ai]
+				stack.set(ai, str("|", a, "|"))
+				grouped.set(ai, true)
+				order.set(ai, 254)
+				integer.set(ai, false)
+			RPN.Operation.GET_ARG:
+				var i: int = stack.size() - 1
+				var j: int = stack.get(i).to_int()
+				var v = bake_arguments.get(j) if bake_arguments.size() > j else null
+				var o: String
+				if v is int:
+					o = pretty_num(v)
+				else:
+					o = str("v", subscript(j - 2))
+				stack.set(i, o)
+				order.set(i, 255)
+				grouped.set(i, true)
+				integer.append(false)
+			RPN.Operation.GET_X:
+				stack.append("x")
+				order.append(255)
+				grouped.append(true)
+				integer.append(false)
+			RPN.Operation.GET_Y:
+				stack.append("y")
+				order.append(255)
+				grouped.append(true)
+				integer.append(false)
+	return " ".join(stack)
+
 static func from_string(val: String) -> RPNFormula:
 	var o: Array[RPNTerm] = []
 	var input: PackedStringArray = val.split(" ")
