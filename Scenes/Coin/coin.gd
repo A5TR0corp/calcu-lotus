@@ -3,7 +3,6 @@ extends RigidBody3D
 @onready var side1: MeshInstance3D = $"Side 1"
 @onready var side2: MeshInstance3D = $"Side 2"
 @onready var cylinder: CylinderMesh = $Cyl.mesh
-@onready var audio_players: Node3D = get_node("/root/Table/AudioPlayers")
 
 const COIN_DROP = preload("uid://b7nmohs2m4b01")
 const COIN_FLIP = preload("uid://ch1mlqlvky1ym")
@@ -84,15 +83,15 @@ func get_side():
 	else: streak = [v]
 	Globals.add_money(v)
 	
-	if v >= 0: audio_players.get_node("CoinDrop").play()
-	else: audio_players.get_node("Bad").play()
+	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
+	else: SFX.play_sound(SFX.ID.BAD)
 
 func flip():
 	if shop:
 		return
 	
 	if stopped:
-		audio_players.get_node("CoinFlip").play()
+		SFX.play_sound(SFX.ID.COIN_FLIP)
 		var force: Vector3 = Vector3(randf_range(-1, 1), 6, randf_range(-1, 1))
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
 		linear_velocity = Vector3(0, 0.06, 0)
@@ -110,11 +109,7 @@ func handle_shop(side: int, passed_ui: Control, value: int):
 	return
 
 func _on_body_entered(_body: Node) -> void:
-	var hit_player: AudioStreamPlayer = audio_players.get_node("Hit")
-	var fall_off: float = 1 / (1 + linear_velocity.length() * 0.1)
-	hit_player.pitch_scale = randf_range(0.0, 0.05) + fall_off
-	hit_player.volume_linear = 1 - fall_off + db_to_linear(-15)
-	hit_player.play()
+	SFX.play_hit_sound(linear_velocity)
 
 func get_mouse_world_pos():
 	var space = get_world_3d().direct_space_state

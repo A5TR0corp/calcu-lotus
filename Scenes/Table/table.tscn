@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://di7dnv4vxq6pr" path="res://Scenes/Table/table.gd" id="1_kl0hw"]
 [ext_resource type="AudioStream" uid="uid://14mo5o8kopia" path="res://Sounds/casino music.mp3" id="2_n4dhq"]
 [ext_resource type="PackedScene" uid="uid://dl6kji5jonvvm" path="res://Scenes/Coin/coin.tscn" id="2_v5i0k"]
+[ext_resource type="Script" uid="uid://bfpvwjtxt8tjy" path="res://Scenes/Table/audio_players.gd" id="4_cv3oe"]
 [ext_resource type="PackedScene" uid="uid://cymlwkh4tygou" path="res://Scenes/UI/ui.tscn" id="4_vjl2i"]
 [ext_resource type="AudioStream" uid="uid://dwcaqkan8q813" path="res://Sounds/Bad.wav" id="6_vq1v8"]
 [ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
@@ -65,6 +66,7 @@ mesh = SubResource("PlaneMesh_g4v7s")
 
 [node name="Coin" parent="Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
 transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
+side_eq_written_1 = "1"
 
 [node name="Lights" type="Node3D" parent="." unique_id=1816422927]
 
@@ -128,6 +130,7 @@ transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="AudioPlayers" type="Node3D" parent="." unique_id=1449626382]
+script = ExtResource("4_cv3oe")
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=919930470]
 stream = ExtResource("2_n4dhq")

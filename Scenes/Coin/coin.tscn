@@ -45,6 +45,7 @@ contact_monitor = true
 max_contacts_reported = 13
 script = ExtResource("1_peex2")
 side_eq_1 = "1 2 v +"
+side_eq_written_1 = null
 side_eq_2 = "0.5 2 v +"
 side_eq_written_2 = "½"
 
