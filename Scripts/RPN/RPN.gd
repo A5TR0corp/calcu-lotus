@@ -15,17 +15,17 @@ enum Operation {
 	GET_Y
 }
 
-static func unary_function(stack: Array, method: Callable) -> void:
+static func unary_function(stack: PackedFloat64Array, method: Callable) -> void:
 	var l = stack.get(stack.size() - 1)
 	stack.set(stack.size() - 1, method.call(l))
 
-static func binary_function(stack: Array, method: Callable) -> void:
+static func binary_function(stack: PackedFloat64Array, method: Callable) -> void:
 	var l = stack.get(stack.size() - 2)
 	var r = stack.get(stack.size() - 1)
 	stack.set(stack.size() - 2, method.call(l, r))
 	stack.remove_at(stack.size() - 1)
 
-static func nth_function(n: int, stack: Array, method: Callable) -> void:
+static func nth_function(n: int, stack: PackedFloat64Array, method: Callable) -> void:
 	for i: int in range(n):
 		method.bind(stack.get(stack.size() - 1 - i))
 	stack.resize(stack.size() - n)
