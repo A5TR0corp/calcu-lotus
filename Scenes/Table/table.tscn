@@ -48,7 +48,16 @@ normal_texture = SubResource("NoiseTexture2D_57qmd")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_yf5fn")
-size = Vector2(55, 28)
+size = Vector2(46, 26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8tfy"]
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.22
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
+material = SubResource("StandardMaterial3D_g8tfy")
+size = Vector2(70, 50)
+center_offset = Vector3(0, -0.01, 0)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
@@ -61,6 +70,9 @@ current = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1491189527]
 mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=159103255]
+mesh = SubResource("PlaneMesh_cv3oe")
 
 [node name="Coins" type="Node3D" parent="." unique_id=791931203]
 
@@ -114,19 +126,19 @@ transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall1" type="CollisionShape3D" parent="Bounds" unique_id=1258277303]
-transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -14)
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -13)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall2" type="CollisionShape3D" parent="Bounds" unique_id=969578376]
-transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 14)
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 13)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall3" type="CollisionShape3D" parent="Bounds" unique_id=146899484]
-transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 27.5, 0, 0)
+transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 23, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall4" type="CollisionShape3D" parent="Bounds" unique_id=260297566]
-transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -27.5, 0, 0)
+transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -23, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="AudioPlayers" type="Node3D" parent="." unique_id=1449626382]
