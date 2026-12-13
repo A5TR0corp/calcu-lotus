@@ -1,4 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://dgtycjynfuabr"]
 
+[ext_resource type="AudioStream" uid="uid://behist5tvtyd7" path="res://Sounds/Select.wav" id="1_saghx"]
+[ext_resource type="AudioStream" uid="uid://fdod154h1qgb" path="res://Sounds/Press.wav" id="2_saghx"]
+
 [resource]
 default_font_size = 32
+BaseButton/sounds/hover_sound = ExtResource("1_saghx")
+BaseButton/sounds/pressed_sound = ExtResource("2_saghx")

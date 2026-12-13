@@ -25,7 +25,6 @@ height = 0.1
 material = ExtResource("2_ld3c2")
 inner_radius = 0.378
 outer_radius = 0.497
-rings = 10
 
 [sub_resource type="TextMesh" id="TextMesh_0t63x"]
 material = ExtResource("2_ld3c2")
