@@ -102,7 +102,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="UI" type="HBoxContainer" parent="." unique_id=1184527352 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "buy_coin_text", "add_value_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin_text", "add_value_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -111,8 +111,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_46yol")
 coins_label = NodePath("LeftZone/Control/CoinsZone/CoinsLabel")
-buy_coin = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin")
-add_value = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/AddOneValue")
 buy_coin_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCost")
 add_value_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/AddCost")
 coin_good = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/GoodProgress")
@@ -121,14 +119,18 @@ coin_node = NodePath("LeftZone/AspectRatioContainer/SubViewportContainer/SubView
 shop_marker_node = NodePath("LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
 
 [node name="PostProcessShader" type="CanvasLayer" parent="UI" unique_id=940755823]
+visible = false
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="UI/PostProcessShader" unique_id=865874664]
 material = SubResource("ShaderMaterial_cv3oe")
 mesh = SubResource("PlaneMesh_cv3oe")
 
-[node name="LeftZone" type="VBoxContainer" parent="UI" unique_id=1889608966]
+[node name="LeftZone" type="VSplitContainer" parent="UI" unique_id=2119309776]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.0
+split_offsets = PackedInt32Array(76, -128)
+split_offset = 76
 
 [node name="Control" type="CenterContainer" parent="UI/LeftZone" unique_id=1884046645]
 layout_mode = 2
@@ -176,9 +178,6 @@ max_value = 1.0
 value = 0.26
 show_percentage = false
 
-[node name="HSeparator" type="HSeparator" parent="UI/LeftZone" unique_id=939838917]
-layout_mode = 2
-
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/LeftZone" unique_id=2088482940]
 layout_mode = 2
 size_flags_vertical = 3
@@ -192,7 +191,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1504, 845)
+size = Vector2i(1514, 852)
 render_target_update_mode = 4
 
 [node name="Table" type="Node3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
@@ -308,12 +307,14 @@ stretch_mode = 2
 
 [node name="RightZone" type="HBoxContainer" parent="UI" unique_id=1681315775]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="VSeparator" type="VSeparator" parent="UI/RightZone" unique_id=1709643173]
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/RightZone" unique_id=977116250]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_bottom = 4
 
@@ -332,13 +333,22 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="BuyCoin" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=167365899]
+[node name="BuyCoinTex" type="TextureRect" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=662532451]
 layout_mode = 2
-size_flags_horizontal = 4
+texture = ExtResource("5_nu5vl")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="BuyCoin" type="Button" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/BuyCoinTex" unique_id=1809573928]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 tooltip_text = "Buy a Coin"
 theme = ExtResource("4_riy1g")
-texture_normal = ExtResource("5_nu5vl")
-stretch_mode = 4
+flat = true
 
 [node name="BuyCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2110713786]
 layout_mode = 2
@@ -350,13 +360,23 @@ vertical_alignment = 1
 [node name="HSeparator" type="HSeparator" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=709685467]
 layout_mode = 2
 
-[node name="AddOneValue" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=959552773]
+[node name="AddOneTex" type="TextureRect" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=1867668738]
 layout_mode = 2
+texture = ExtResource("6_1n6aw")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="AddOneValue" type="Button" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/AddOneTex" unique_id=1445312815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 tooltip_text = "Add 1 value to a choice of three coins"
 theme = ExtResource("4_riy1g")
-texture_normal = ExtResource("6_1n6aw")
-stretch_mode = 4
+flat = true
 
 [node name="AddCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2095956491]
 layout_mode = 2
@@ -370,5 +390,5 @@ layout_mode = 2
 [node name="VSeparator2" type="VSeparator" parent="UI/RightZone" unique_id=1898089057]
 layout_mode = 2
 
-[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
-[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
+[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/BuyCoinTex/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
+[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/AddOneTex/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
