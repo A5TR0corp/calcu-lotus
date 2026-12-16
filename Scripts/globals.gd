@@ -24,3 +24,4 @@ static func get_coins() -> int:
 	return floori(_coins) if _coins > 0 else ceili(_coins)
 
 static var bought_coins: int = 0
+static var bought_value: int = 0

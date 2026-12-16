@@ -84,37 +84,39 @@ func _on_buy_coin_pressed() -> void:
 func _on_add_one_value_pressed() -> void:
 	if in_shop:
 		return
-	
-	var tween: Tween = create_tween().set_parallel(true)
-	
-	in_shop = true
-	
-	chosen_coins = _get_random_coins(3)
-	original_pos.clear()
-	original_ang.clear()
-	original_lin_vel.clear()
-	original_ang_vel.clear()
-	
-	for i: RigidBody3D in chosen_coins:
-		var side: int = randi_range(0, 1)
+	var cost: int = ceili(0.1*(Globals.bought_value**2) + 50)
+	if Globals.try_buy(cost):
+		Globals.bought_value += 1
+		var tween: Tween = create_tween().set_parallel(true)
 		
-		original_pos.append(i.global_position)
-		original_ang.append(i.rotation)
-		original_lin_vel.append(i.linear_velocity)
-		original_ang_vel.append(i.angular_velocity)
+		in_shop = true
 		
-		i.handle_shop(side, self, 1)
+		chosen_coins = _get_random_coins(3)
+		original_pos.clear()
+		original_ang.clear()
+		original_lin_vel.clear()
+		original_ang_vel.clear()
 		
-		tween.tween_property(
-			i,
-			"global_position",
-			shop_markers[chosen_coins.find(i)].global_position,
-			0.3
-		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		for i: RigidBody3D in chosen_coins:
+			var side: int = randi_range(0, 1)
+			
+			original_pos.append(i.global_position)
+			original_ang.append(i.rotation)
+			original_lin_vel.append(i.linear_velocity)
+			original_ang_vel.append(i.angular_velocity)
+			
+			i.handle_shop(side, self, 1)
+			
+			tween.tween_property(
+				i,
+				"global_position",
+				shop_markers[chosen_coins.find(i)].global_position,
+				0.3
+			).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-		tween.tween_property(
-			i,
-			"rotation_degrees",
-			Vector3(0, 0, 180 * side),
-			0.3
-		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			tween.tween_property(
+				i,
+				"rotation_degrees",
+				Vector3(0, 0, 180 * side),
+				0.3
+			).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

@@ -187,7 +187,9 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
+handle_input_locally = false
 size = Vector2i(1504, 855)
+render_target_update_mode = 4
 
 [node name="Table" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport" unique_id=1721187221]
 script = ExtResource("1_kl0hw")
