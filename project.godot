@@ -46,6 +46,10 @@ folder_colors={
 
 coins=""
 
+[gui]
+
+theme/custom_font="uid://cbu2r60ws6ltw"
+
 [input]
 
 ui_toggle_fullscreen={
