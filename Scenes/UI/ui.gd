@@ -87,6 +87,8 @@ func _on_add_one_value_pressed() -> void:
 	var cost: int = ceili(0.1*(Globals.bought_value**2) + 50)
 	if Globals.try_buy(cost):
 		Globals.bought_value += 1
+		cost = ceili(0.1*(Globals.bought_value**2) + 50)
+		add_value_text.text = "Cost: " + str(cost) + " Gold"
 		var tween: Tween = create_tween().set_parallel(true)
 		
 		in_shop = true
