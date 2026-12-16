@@ -183,7 +183,6 @@ layout_mode = 2
 [node name="SubViewportContainer" type="SubViewportContainer" parent="UI/LeftZone" unique_id=1853142322]
 layout_mode = 2
 size_flags_vertical = 3
-stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
