@@ -61,8 +61,20 @@ center_offset = Vector3(0, -0.01, 0)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
-[node name="Table" type="Node3D" unique_id=1620163427]
+[node name="Table" type="Node3D" unique_id=1721187221]
 script = ExtResource("1_kl0hw")
+
+[node name="ShopMarkers" type="Node3D" parent="." unique_id=950292719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.872, 0, 0)
+
+[node name="Marker3D" type="Marker3D" parent="ShopMarkers" unique_id=2045420315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 12, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="ShopMarkers" unique_id=1737269244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+
+[node name="Marker3D3" type="Marker3D" parent="ShopMarkers" unique_id=66313229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 12, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1544787403]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.5, 17, 0.79)
@@ -105,19 +117,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.083626, 12.512264, 0.1704
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
-
-[node name="UI" parent="." unique_id=1184527352 instance=ExtResource("4_vjl2i")]
-
-[node name="ShopMarkers" type="Node3D" parent="." unique_id=950292719]
-
-[node name="Marker3D" type="Marker3D" parent="ShopMarkers" unique_id=2045420315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 12, 0)
-
-[node name="Marker3D2" type="Marker3D" parent="ShopMarkers" unique_id=1737269244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
-
-[node name="Marker3D3" type="Marker3D" parent="ShopMarkers" unique_id=66313229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 12, 0)
 
 [node name="Bounds" type="StaticBody3D" parent="." unique_id=1183337211]
 
@@ -172,3 +171,6 @@ stream = ExtResource("8_vq1v8")
 volume_db = -15.0
 max_polyphony = 128
 bus = &"SoundFX"
+
+[node name="UI" parent="." unique_id=1184527352 node_paths=PackedStringArray("shop_marker_node") instance=ExtResource("4_vjl2i")]
+shop_marker_node = NodePath("../ShopMarkers")

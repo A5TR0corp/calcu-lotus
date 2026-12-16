@@ -8,7 +8,10 @@ extends Control
 @export var coin_good: Range
 @export var coin_bad: Range
 @onready var coin_node: Node3D = get_node("/root/Table/Coins")
-@onready var shop_markers: Array = get_node("/root/Table/ShopMarkers").get_children()
+@export var shop_marker_node: Node
+var shop_markers:
+	get():
+		return shop_marker_node.get_children()
 
 var chosen_coins: Array
 var original_pos: Array

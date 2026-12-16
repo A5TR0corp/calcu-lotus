@@ -44,7 +44,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 6
 
-[node name="UI" type="HBoxContainer" unique_id=216473978 node_paths=PackedStringArray("coins_label", "buy_coin", "coin_good", "coin_bad")]
+[node name="UI" type="HBoxContainer" unique_id=216473978 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "buy_coin_text", "add_value_text", "coin_good", "coin_bad")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -53,10 +53,14 @@ grow_vertical = 2
 script = ExtResource("1_fyqef")
 coins_label = NodePath("LeftZone/Control/CoinsZone/CoinsLabel")
 buy_coin = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin")
+add_value = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/AddOneValue")
+buy_coin_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCost")
+add_value_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/AddCost")
 coin_good = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/GoodProgress")
 coin_bad = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/BadProgress")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940755823]
+visible = false
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer" unique_id=865874664]
 material = SubResource("ShaderMaterial_cv3oe")
@@ -66,7 +70,7 @@ mesh = SubResource("PlaneMesh_cv3oe")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="LeftZone" unique_id=677936938]
+[node name="Control" type="Control" parent="LeftZone" unique_id=1332045256]
 layout_mode = 2
 size_flags_vertical = 3
 

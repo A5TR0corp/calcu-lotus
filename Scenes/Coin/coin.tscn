@@ -27,12 +27,14 @@ inner_radius = 0.378
 outer_radius = 0.497
 
 [sub_resource type="TextMesh" id="TextMesh_0t63x"]
+resource_local_to_scene = true
 material = ExtResource("2_ld3c2")
 text = "1"
 font_size = 24
 depth = 0.1
 
 [sub_resource type="TextMesh" id="TextMesh_v7riw"]
+resource_local_to_scene = true
 material = ExtResource("2_ld3c2")
 text = "2"
 font_size = 24
