@@ -1,9 +1,19 @@
 [gd_scene format=3 uid="uid://cymlwkh4tygou"]
 
 [ext_resource type="Script" uid="uid://dwlvkqones3xg" path="res://Scenes/UI/ui.gd" id="1_fyqef"]
+[ext_resource type="Shader" uid="uid://c04bmryqidf1d" path="res://Scenes/UIcrt.gdshader" id="2_1c2ca"]
+[ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="2_alcrr"]
 [ext_resource type="Theme" uid="uid://dgtycjynfuabr" path="res://Scenes/UI/ButtonTheme.tres" id="2_c7mb3"]
 [ext_resource type="Texture2D" uid="uid://botyeafu83auv" path="res://Assets/Purchases/AddACoin.svg" id="3_fo61o"]
 [ext_resource type="Texture2D" uid="uid://b3nu6lsqwgutg" path="res://Assets/Purchases/UpOneValue.svg" id="4_fo61o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cv3oe"]
+shader = ExtResource("2_1c2ca")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
+size = Vector2(1920, 1080)
+center_offset = Vector3(960, 540, 0)
+orientation = 2
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 43
@@ -34,43 +44,61 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 6
 
-[node name="UI" type="HBoxContainer" unique_id=216473978]
+[node name="UI" type="HBoxContainer" unique_id=216473978 node_paths=PackedStringArray("coins_label", "buy_coin", "coin_good", "coin_bad")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fyqef")
+coins_label = NodePath("LeftZone/Control/CoinsZone/CoinsLabel")
+buy_coin = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin")
+coin_good = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/GoodProgress")
+coin_bad = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/BadProgress")
 
-[node name="LeftZone" type="Control" parent="." unique_id=198541126]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940755823]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer" unique_id=865874664]
+material = SubResource("ShaderMaterial_cv3oe")
+mesh = SubResource("PlaneMesh_cv3oe")
+
+[node name="LeftZone" type="VBoxContainer" parent="." unique_id=1889608966]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CoinsZone" type="VBoxContainer" parent="LeftZone" unique_id=1793858111]
-layout_mode = 0
-offset_left = 4.0
-offset_right = 166.0
-offset_bottom = 81.0
+[node name="Control" type="Control" parent="LeftZone" unique_id=677936938]
+layout_mode = 2
+size_flags_vertical = 3
 
-[node name="CoinsLabel" type="Label" parent="LeftZone/CoinsZone" unique_id=447562789]
+[node name="CoinsZone" type="VBoxContainer" parent="LeftZone/Control" unique_id=1793858111]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -81.0
+offset_right = 81.0
+offset_bottom = 81.0
+grow_horizontal = 2
+
+[node name="CoinsLabel" type="Label" parent="LeftZone/Control/CoinsZone" unique_id=447562789]
 layout_mode = 2
 text = "Coins: 0"
 label_settings = SubResource("LabelSettings_g4v7s")
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="LeftZone/CoinsZone" unique_id=1043972929]
+[node name="PanelContainer" type="PanelContainer" parent="LeftZone/Control/CoinsZone" unique_id=1043972929]
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_de23q")
 
-[node name="MarginContainer" type="MarginContainer" parent="LeftZone/CoinsZone/PanelContainer" unique_id=180925534]
+[node name="MarginContainer" type="MarginContainer" parent="LeftZone/Control/CoinsZone/PanelContainer" unique_id=180925534]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="GoodProgress" type="ProgressBar" parent="LeftZone/CoinsZone/PanelContainer/MarginContainer" unique_id=1307556962]
+[node name="GoodProgress" type="ProgressBar" parent="LeftZone/Control/CoinsZone/PanelContainer/MarginContainer" unique_id=1307556962]
 self_modulate = Color(1, 0.95686275, 0.58431375, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -80,7 +108,7 @@ max_value = 1.0
 value = 0.28
 show_percentage = false
 
-[node name="BadProgress" type="ProgressBar" parent="LeftZone/CoinsZone/PanelContainer/MarginContainer" unique_id=499417175]
+[node name="BadProgress" type="ProgressBar" parent="LeftZone/Control/CoinsZone/PanelContainer/MarginContainer" unique_id=499417175]
 self_modulate = Color(0.61960787, 0, 0.21568628, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -91,6 +119,14 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
 max_value = 1.0
 value = 0.26
 show_percentage = false
+
+[node name="HSeparator" type="HSeparator" parent="LeftZone" unique_id=939838917]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="LeftZone" unique_id=457608078]
+layout_mode = 2
+texture = ExtResource("2_alcrr")
+stretch_mode = 2
 
 [node name="RightZone" type="HBoxContainer" parent="." unique_id=1681315775]
 layout_mode = 2

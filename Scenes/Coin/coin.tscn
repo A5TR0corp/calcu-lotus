@@ -4,8 +4,8 @@
 [ext_resource type="Material" uid="uid://q52e4prkidyn" path="res://Scenes/Coin/gold.tres" id="2_ld3c2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v5i0k"]
-friction = 0.42
-bounce = 0.68
+friction = 0.1
+bounce = 0.32
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
 height = 0.05
@@ -41,10 +41,9 @@ depth = 0.1
 [node name="Coin" type="RigidBody3D" unique_id=944493620 groups=["coins"]]
 physics_material_override = SubResource("PhysicsMaterial_v5i0k")
 contact_monitor = true
-max_contacts_reported = 13
+max_contacts_reported = 10
 script = ExtResource("1_peex2")
 side_eq_1 = "1 2 v +"
-side_eq_written_1 = null
 side_eq_2 = "0.5 2 v +"
 side_eq_written_2 = "½"
 
@@ -66,4 +65,3 @@ transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.910685
 mesh = SubResource("TextMesh_v7riw")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="input_event" from="." to="." method="_on_input_event"]

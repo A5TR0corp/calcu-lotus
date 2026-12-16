@@ -66,6 +66,9 @@ func refresh_text(regenerate: bool = false):
 func _physics_process(_delta: float) -> void:
 	stopped = angular_velocity.length() <= 0.05 and linear_velocity.length() <= 0.05
 	if stopped and clicked: get_side()
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		mouse = get_viewport().get_mouse_position()
+		get_mouse_world_pos()
 
 func get_side():
 	clicked = false
@@ -79,8 +82,13 @@ func get_side():
 	else:
 		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5, added_value_2])
 	streak.append(v)
-	if streak.size() > 0 and streak.count(streak[0]) == streak.size(): v *= (streak_bonus ** (streak.count(streak[0]) - 1))
-	else: streak = [v]
+	var streakMult: float = (streak_bonus ** (streak.count(streak[0]) - 1))
+	if streak.size() > 0 and streak.count(streak[0]) == streak.size():
+		v *= streakMult
+	else: 
+		streak = [v]
+		streakMult = (streak_bonus ** (streak.count(streak[0]) - 1))
+	_streak_text(streakMult)
 	Globals.add_money(v)
 	
 	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
@@ -92,12 +100,44 @@ func flip():
 	
 	if stopped:
 		SFX.play_sound(SFX.ID.COIN_FLIP)
-		var force: Vector3 = Vector3(randf_range(-1, 1), 6, randf_range(-1, 1))
+		var force: Vector3 = Vector3(randf_range(-1, 1), randf_range(6, 10), randf_range(-1, 1))
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
 		linear_velocity = Vector3(0, 0.06, 0)
+		apply_torque_impulse(Vector3(randf_range(-0.1, 0.1), randf_range(-1, 1), randf_range(-0.1, 0.1)))
 		apply_impulse(force, pos)
 		
 		clicked = true
+
+func _streak_text(streakMult: float):
+	var label: Label3D = Label3D.new()
+	var tween: Tween = create_tween()
+	
+	add_child(label)
+	label.global_position = global_position + Vector3(0, 2, -0.5)
+	label.top_level = true
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = roundi(64 * streakMult)
+	label.modulate = lerp(Color.WHITE, Color.GOLD, (streakMult/5) - 0.2)
+	label.text = "x" + String.num(streakMult, 2)
+	
+	tween.tween_property(
+		label,
+		"global_position",
+		label.global_position + Vector3(0, randf_range(1, 2), 0),
+		1.0
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		label,
+		"font_size",
+		1,
+		0.5
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	
+	await tween.finished
+	
+	label.free()
+	return
 
 func handle_shop(side: int, passed_ui: Control, value: int):
 	shop = true
@@ -126,9 +166,5 @@ func get_mouse_world_pos():
 		requested_value = 0
 		refresh_text(true)
 		UI.exit_shop()
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		mouse = event.position
-		if event.pressed == false and event.button_index == MOUSE_BUTTON_LEFT:
-			get_mouse_world_pos()
+	elif result.is_empty() == false and result.collider == self:
+		flip()

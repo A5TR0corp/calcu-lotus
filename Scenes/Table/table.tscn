@@ -51,12 +51,12 @@ material = SubResource("StandardMaterial3D_yf5fn")
 size = Vector2(46, 26)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8tfy"]
-albedo_color = Color(0, 0, 0, 1)
+albedo_color = Color(0.24405202, 0.24405205, 0.24405202, 1)
 metallic_specular = 0.22
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
 material = SubResource("StandardMaterial3D_g8tfy")
-size = Vector2(70, 50)
+size = Vector2(80, 50)
 center_offset = Vector3(0, -0.01, 0)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
@@ -65,8 +65,9 @@ center_offset = Vector3(0, -0.01, 0)
 script = ExtResource("1_kl0hw")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1544787403]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 17.29221, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.5, 17, 0.79)
 current = true
+fov = 90.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1491189527]
 mesh = SubResource("PlaneMesh_g4v7s")
@@ -78,7 +79,6 @@ mesh = SubResource("PlaneMesh_cv3oe")
 
 [node name="Coin" parent="Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
 transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
-side_eq_written_1 = "1"
 
 [node name="Lights" type="Node3D" parent="." unique_id=1816422927]
 
