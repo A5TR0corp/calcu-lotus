@@ -4,6 +4,6 @@
 [ext_resource type="AudioStream" uid="uid://fdod154h1qgb" path="res://Sounds/Press.wav" id="2_saghx"]
 
 [resource]
-default_font_size = 32
+default_font_size = 20
 BaseButton/sounds/hover_sound = ExtResource("1_saghx")
 BaseButton/sounds/pressed_sound = ExtResource("2_saghx")

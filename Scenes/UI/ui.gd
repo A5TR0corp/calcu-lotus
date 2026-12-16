@@ -2,6 +2,9 @@ extends Control
 
 @export var coins_label: Label
 @export var buy_coin: TextureButton
+@export var add_value: TextureButton
+@export var buy_coin_text: Label
+@export var add_value_text: Label
 @export var coin_good: Range
 @export var coin_bad: Range
 @onready var coin_node: Node3D = get_node("/root/Table/Coins")
@@ -69,7 +72,7 @@ func _on_buy_coin_pressed() -> void:
 	if Globals.try_buy(cost):
 		Globals.bought_coins += 1
 		cost = ceili(0.1*(Globals.bought_coins**3) + 10)
-		buy_coin.tooltip_text = "Buy a Coin: " + str(cost) + " gold"
+		buy_coin_text.text = "Cost: " + str(cost) + " Gold"
 		var coin = COIN.instantiate()
 		coin_node.add_child(coin)
 		coin.global_position = Vector3(randf_range(-4, 4), randf_range(3, 6), randf_range(-4, 4))
