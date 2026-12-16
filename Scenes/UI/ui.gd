@@ -7,7 +7,7 @@ extends Control
 @export var add_value_text: Label
 @export var coin_good: Range
 @export var coin_bad: Range
-@onready var coin_node: Node3D = get_node("/root/Table/Coins")
+@export var coin_node: Node3D
 @export var shop_marker_node: Node
 var shop_markers:
 	get():
@@ -33,7 +33,7 @@ func _reload_coin_label() -> void:
 	coin_bad.value = -Globals.progress_to_next_coin()
 
 func _get_random_coins(num: int):
-	var coins: Array = get_node("/root/Table/Coins").get_children()
+	var coins: Array = coin_node.get_children()
 	if coins.size() < num: num = coins.size()
 	var final_coins: Array
 	while final_coins.size() != num:

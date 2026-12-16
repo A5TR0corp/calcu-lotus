@@ -1,14 +1,56 @@
 [gd_scene format=3 uid="uid://r55be5une15l"]
 
+[ext_resource type="Script" uid="uid://dwlvkqones3xg" path="res://Scenes/UI/ui.gd" id="1_46yol"]
 [ext_resource type="Script" uid="uid://di7dnv4vxq6pr" path="res://Scenes/Table/table.gd" id="1_kl0hw"]
+[ext_resource type="Shader" uid="uid://c04bmryqidf1d" path="res://Scenes/UIcrt.gdshader" id="2_6cn7b"]
 [ext_resource type="AudioStream" uid="uid://14mo5o8kopia" path="res://Sounds/casino music.mp3" id="2_n4dhq"]
 [ext_resource type="PackedScene" uid="uid://dl6kji5jonvvm" path="res://Scenes/Coin/coin.tscn" id="2_v5i0k"]
+[ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="3_8lx3p"]
 [ext_resource type="Script" uid="uid://bfpvwjtxt8tjy" path="res://Scenes/Table/audio_players.gd" id="4_cv3oe"]
-[ext_resource type="PackedScene" uid="uid://cymlwkh4tygou" path="res://Scenes/UI/ui.tscn" id="4_vjl2i"]
+[ext_resource type="Theme" uid="uid://dgtycjynfuabr" path="res://Scenes/UI/ButtonTheme.tres" id="4_riy1g"]
+[ext_resource type="Texture2D" uid="uid://botyeafu83auv" path="res://Assets/Purchases/AddACoin.svg" id="5_nu5vl"]
+[ext_resource type="Texture2D" uid="uid://b3nu6lsqwgutg" path="res://Assets/Purchases/UpOneValue.svg" id="6_1n6aw"]
 [ext_resource type="AudioStream" uid="uid://dwcaqkan8q813" path="res://Sounds/Bad.wav" id="6_vq1v8"]
 [ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cv3oe"]
+shader = ExtResource("2_6cn7b")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
+size = Vector2(1920, 1080)
+center_offset = Vector3(960, 540, 0)
+orientation = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_size = 43
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de23q"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7mb3"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
 
 [sub_resource type="Gradient" id="Gradient_q1js6"]
 offsets = PackedFloat32Array(0, 0.22859116, 1)
@@ -50,127 +92,275 @@ normal_texture = SubResource("NoiseTexture2D_57qmd")
 material = SubResource("StandardMaterial3D_yf5fn")
 size = Vector2(46, 26)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g8tfy"]
-albedo_color = Color(0.24405202, 0.24405205, 0.24405202, 1)
-metallic_specular = 0.22
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
-material = SubResource("StandardMaterial3D_g8tfy")
-size = Vector2(80, 50)
-center_offset = Vector3(0, -0.01, 0)
-
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
-[node name="Table" type="Node3D" unique_id=1721187221]
-script = ExtResource("1_kl0hw")
+[node name="Control" type="Control" unique_id=1583226432]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="ShopMarkers" type="Node3D" parent="." unique_id=950292719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.872, 0, 0)
+[node name="UI" type="HBoxContainer" parent="." unique_id=1184527352 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "buy_coin_text", "add_value_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_46yol")
+coins_label = NodePath("LeftZone/Control/CoinsZone/CoinsLabel")
+buy_coin = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin")
+add_value = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/AddOneValue")
+buy_coin_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCost")
+add_value_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/AddCost")
+coin_good = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/GoodProgress")
+coin_bad = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/BadProgress")
+coin_node = NodePath("LeftZone/SubViewportContainer/SubViewport/Table/Coins")
+shop_marker_node = NodePath("LeftZone/SubViewportContainer/SubViewport/Table/ShopMarkers")
 
-[node name="Marker3D" type="Marker3D" parent="ShopMarkers" unique_id=2045420315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 12, 0)
+[node name="PostProcessShader" type="CanvasLayer" parent="UI" unique_id=940755823]
+visible = false
 
-[node name="Marker3D2" type="Marker3D" parent="ShopMarkers" unique_id=1737269244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
-
-[node name="Marker3D3" type="Marker3D" parent="ShopMarkers" unique_id=66313229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 12, 0)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1544787403]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.5, 17, 0.79)
-current = true
-fov = 90.0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1491189527]
-mesh = SubResource("PlaneMesh_g4v7s")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=159103255]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="UI/PostProcessShader" unique_id=865874664]
+material = SubResource("ShaderMaterial_cv3oe")
 mesh = SubResource("PlaneMesh_cv3oe")
 
-[node name="Coins" type="Node3D" parent="." unique_id=791931203]
+[node name="LeftZone" type="VBoxContainer" parent="UI" unique_id=1889608966]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Coin" parent="Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
+[node name="Control" type="CenterContainer" parent="UI/LeftZone" unique_id=1884046645]
+layout_mode = 2
+
+[node name="CoinsZone" type="VBoxContainer" parent="UI/LeftZone/Control" unique_id=1793858111]
+layout_mode = 2
+
+[node name="CoinsLabel" type="Label" parent="UI/LeftZone/Control/CoinsZone" unique_id=447562789]
+layout_mode = 2
+text = "Coins: 0"
+label_settings = SubResource("LabelSettings_g4v7s")
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/Control/CoinsZone" unique_id=1043972929]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_de23q")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/LeftZone/Control/CoinsZone/PanelContainer" unique_id=180925534]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="GoodProgress" type="ProgressBar" parent="UI/LeftZone/Control/CoinsZone/PanelContainer/MarginContainer" unique_id=1307556962]
+self_modulate = Color(1, 0.95686275, 0.58431375, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
+max_value = 1.0
+value = 0.28
+show_percentage = false
+
+[node name="BadProgress" type="ProgressBar" parent="UI/LeftZone/Control/CoinsZone/PanelContainer/MarginContainer" unique_id=499417175]
+self_modulate = Color(0.61960787, 0, 0.21568628, 1)
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
+max_value = 1.0
+value = 0.26
+show_percentage = false
+
+[node name="HSeparator" type="HSeparator" parent="UI/LeftZone" unique_id=939838917]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/LeftZone" unique_id=1853142322]
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="UI/LeftZone/SubViewportContainer" unique_id=1773103849]
+transparent_bg = true
+size = Vector2i(1504, 855)
+
+[node name="Table" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport" unique_id=1721187221]
+script = ExtResource("1_kl0hw")
+
+[node name="ShopMarkers" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=950292719]
+
+[node name="Marker3D" type="Marker3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=2045420315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 12, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=1737269244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+
+[node name="Marker3D3" type="Marker3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=66313229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 12, 0)
+
+[node name="Camera3D" type="Camera3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=1544787403]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 17, 0)
+current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=1491189527]
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="Coins" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=791931203]
+
+[node name="Coin" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
 transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
 
-[node name="Lights" type="Node3D" parent="." unique_id=1816422927]
+[node name="Lights" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=1816422927]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=1541640964]
+[node name="OmniLight3D" type="OmniLight3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Lights" unique_id=1541640964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.298185, 8.486675, -9.120357)
 light_energy = 4.0
 omni_range = 27.898
 omni_attenuation = 0.3
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=1558229444]
+[node name="OmniLight3D2" type="OmniLight3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Lights" unique_id=1558229444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.207565, 4.272896, 2.7815533)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=661683276]
+[node name="OmniLight3D3" type="OmniLight3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Lights" unique_id=661683276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.691326, 13.711317, 8.194752)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=1388799446]
+[node name="OmniLight3D4" type="OmniLight3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Lights" unique_id=1388799446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.083626, 12.512264, 0.17040157)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="Bounds" type="StaticBody3D" parent="." unique_id=1183337211]
+[node name="Bounds" type="StaticBody3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=1183337211]
 
-[node name="Floor" type="CollisionShape3D" parent="Bounds" unique_id=31645985]
+[node name="Floor" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=31645985]
 transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall1" type="CollisionShape3D" parent="Bounds" unique_id=1258277303]
+[node name="Wall1" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=1258277303]
 transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -13)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall2" type="CollisionShape3D" parent="Bounds" unique_id=969578376]
+[node name="Wall2" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=969578376]
 transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 13)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall3" type="CollisionShape3D" parent="Bounds" unique_id=146899484]
+[node name="Wall3" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=146899484]
 transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 23, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall4" type="CollisionShape3D" parent="Bounds" unique_id=260297566]
+[node name="Wall4" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=260297566]
 transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -23, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="AudioPlayers" type="Node3D" parent="." unique_id=1449626382]
+[node name="AudioPlayers" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=1449626382]
 script = ExtResource("4_cv3oe")
 
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=919930470]
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=919930470]
 stream = ExtResource("2_n4dhq")
 volume_db = -30.388
 autoplay = true
 bus = &"Music"
 
-[node name="Bad" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1044074827]
+[node name="Bad" type="AudioStreamPlayer" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=1044074827]
 stream = ExtResource("6_vq1v8")
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="CoinDrop" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1714663030]
+[node name="CoinDrop" type="AudioStreamPlayer" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=1714663030]
 stream = ExtResource("7_cv3oe")
 volume_db = -9.0
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="CoinFlip" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=42951041]
+[node name="CoinFlip" type="AudioStreamPlayer" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=42951041]
 stream = ExtResource("8_bpp0a")
 volume_db = -9.0
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="Hit" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=448731322]
+[node name="Hit" type="AudioStreamPlayer" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=448731322]
 stream = ExtResource("8_vq1v8")
 volume_db = -15.0
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="UI" parent="." unique_id=1184527352 node_paths=PackedStringArray("shop_marker_node") instance=ExtResource("4_vjl2i")]
-shop_marker_node = NodePath("../ShopMarkers")
+[node name="TextureRect" type="TextureRect" parent="UI/LeftZone" unique_id=457608078]
+layout_mode = 2
+texture = ExtResource("3_8lx3p")
+stretch_mode = 2
+
+[node name="RightZone" type="HBoxContainer" parent="UI" unique_id=1681315775]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="UI/RightZone" unique_id=1709643173]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/RightZone" unique_id=977116250]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Shop" type="ScrollContainer" parent="UI/RightZone/MarginContainer" unique_id=427982027]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_visual_only = false
+theme_override_constants/scrollbar_h_separation = 4
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/RightZone/MarginContainer/Shop" unique_id=338306148]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="BuyCoin" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=167365899]
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "Buy a Coin"
+theme = ExtResource("4_riy1g")
+texture_normal = ExtResource("5_nu5vl")
+
+[node name="BuyCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2110713786]
+layout_mode = 2
+theme = ExtResource("4_riy1g")
+text = "Cost: 10 Gold"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=709685467]
+layout_mode = 2
+
+[node name="AddOneValue" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=959552773]
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "Add 1 value to a choice of three coins"
+theme = ExtResource("4_riy1g")
+texture_normal = ExtResource("6_1n6aw")
+
+[node name="AddCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2095956491]
+layout_mode = 2
+theme = ExtResource("4_riy1g")
+text = "Cost: 50 Gold"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=356077486]
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="UI/RightZone" unique_id=1898089057]
+layout_mode = 2
+
+[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
+[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
