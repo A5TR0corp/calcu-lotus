@@ -1,12 +1,10 @@
 extends RigidBody3D
 
-@onready var side1: MeshInstance3D = $"Side 1"
-@onready var side2: MeshInstance3D = $"Side 2"
+@onready var side1_text: MeshInstance3D = $"Speen/Side 1"
+@onready var side2_text: MeshInstance3D = $"Speen/Side 2"
+@onready var spinner: Node3D = $Speen
+@onready var spinner_bottom: Node3D = $Speen/Bottom
 @onready var cylinder: CylinderMesh = $Cyl.mesh
-
-const COIN_DROP = preload("uid://b7nmohs2m4b01")
-const COIN_FLIP = preload("uid://ch1mlqlvky1ym")
-const BAD = preload("uid://dwcaqkan8q813")
 
 @export var side_eq_1: String = "1":
 	set(v):
@@ -26,7 +24,7 @@ const BAD = preload("uid://dwcaqkan8q813")
 #∙⨉πτ
 #⁻ ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ∕ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ÷
 
-var stopped: bool = true
+var stopped: bool = false
 var clicked: bool = false
 var shop: bool = false
 var UI: Control
@@ -55,14 +53,38 @@ func refresh_text(regenerate: bool = false):
 	if regenerate:
 		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([null, null, added_value_1])
 		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([null, null, added_value_2])
-	(side1.mesh as TextMesh).text = side_eq_written_1
-	(side1.mesh as TextMesh).request_update()
-	(side2.mesh as TextMesh).text = side_eq_written_2
-	(side2.mesh as TextMesh).request_update()
-	fit_mesh.call_deferred(side1, cylinder.top_radius * sqrt(2))
-	fit_mesh.call_deferred(side2, cylinder.bottom_radius * sqrt(2))
+	(side1_text.mesh as TextMesh).text = side_eq_written_1
+	(side1_text.mesh as TextMesh).request_update()
+	(side2_text.mesh as TextMesh).text = side_eq_written_2
+	(side2_text.mesh as TextMesh).request_update()
+	fit_mesh.call_deferred(side1_text, cylinder.top_radius * sqrt(2))
+	fit_mesh.call_deferred(side2_text, cylinder.bottom_radius * sqrt(2))
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+var _spin_lerp: float = 0
+var _lerp_start: float = 0
+var _lerp_target: float = 0
+
+func _process(delta: float):
+	if stopped or shop:
+		if shop:
+			_lerp_start = spinner.rotation.y
+			_lerp_target = 0
+		elif _spin_lerp == 0:
+			var dif: Vector3 = spinner_bottom.global_position - spinner.global_position
+			var dir: Vector2 = Vector2(dif.x, dif.z).normalized()
+			if dir == Vector2.ZERO:
+				dir = Vector2.RIGHT
+			_lerp_start = spinner.rotation.y
+			var side1up: bool = side1_text.global_position.y > side2_text.global_position.y
+			var s: int = -1 if side1up else 1
+			_lerp_target = spinner.rotation.y - s * (atan2(dir.y, dir.x) - PI * 0.5)
+		var d: float = clampf(_spin_lerp / 0.25, 0, 1)
+		d = (d - 1) ** 3 + 1
+		spinner.rotation.y = lerp_angle(_lerp_start, _lerp_target, d)
+		_spin_lerp += delta
+	else:
+		_spin_lerp = 0
+
 func _physics_process(_delta: float) -> void:
 	stopped = angular_velocity.length() <= 0.05 and linear_velocity.length() <= 0.05
 	if stopped and clicked: get_side()
@@ -72,8 +94,8 @@ func _physics_process(_delta: float) -> void:
 
 func get_side():
 	clicked = false
-	var y1 = side1.global_position.y
-	var y2 = side2.global_position.y
+	var y1 = side1_text.global_position.y
+	var y2 = side2_text.global_position.y
 	
 	var v: float
 	
