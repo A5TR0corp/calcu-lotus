@@ -215,7 +215,7 @@ mesh = SubResource("PlaneMesh_g4v7s")
 [node name="Coins" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=791931203]
 
 [node name="Coin" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
-transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
+transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, -0.26187515, 0.8329981, 11.772534)
 
 [node name="Lights" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=1816422927]
 
@@ -250,19 +250,19 @@ transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall1" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=1258277303]
-transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -13)
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -12.3)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall2" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=969578376]
-transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 13)
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 12.3)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall3" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=146899484]
-transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 23, 0, 0)
+transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 21.5, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall4" type="CollisionShape3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table/Bounds" unique_id=260297566]
-transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -23, 0, 0)
+transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -21.5, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="AudioPlayers" type="Node3D" parent="UI/LeftZone/SubViewportContainer/SubViewport/Table" unique_id=1449626382]
