@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
+[ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 40
@@ -411,22 +412,19 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="BuyCoinTex" type="TextureRect" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=662532451]
+[node name="FitContainer" type="Container" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=728861790]
 layout_mode = 2
-texture = ExtResource("5_nu5vl")
-expand_mode = 5
-stretch_mode = 4
+script = ExtResource("12_6cn7b")
+aspect_ratio = 3.0
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
-[node name="BuyCoin" type="Button" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/BuyCoinTex" unique_id=1809573928]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="BuyCoin" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer" unique_id=1219113879]
+layout_mode = 2
 tooltip_text = "Buy a Coin"
 theme = ExtResource("4_riy1g")
-flat = true
+texture_normal = ExtResource("5_nu5vl")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="BuyCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2110713786]
 layout_mode = 2
@@ -438,23 +436,19 @@ vertical_alignment = 1
 [node name="HSeparator" type="HSeparator" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=709685467]
 layout_mode = 2
 
-[node name="AddOneTex" type="TextureRect" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=1867668738]
+[node name="FitContainer2" type="Container" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=207487522]
 layout_mode = 2
-texture = ExtResource("6_1n6aw")
-expand_mode = 5
-stretch_mode = 4
+script = ExtResource("12_6cn7b")
+aspect_ratio = 3.0
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
-[node name="AddOneValue" type="Button" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/AddOneTex" unique_id=1445312815]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
+[node name="AddOneValue" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer2" unique_id=663762070]
+layout_mode = 2
 tooltip_text = "Add 1 value to a choice of three coins"
 theme = ExtResource("4_riy1g")
-flat = true
+texture_normal = ExtResource("6_1n6aw")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="AddCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2095956491]
 layout_mode = 2
@@ -468,5 +462,5 @@ layout_mode = 2
 [node name="VSeparator2" type="VSeparator" parent="UI/RightZone" unique_id=1898089057]
 layout_mode = 2
 
-[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/BuyCoinTex/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
-[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/AddOneTex/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
+[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
+[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer2/AddOneValue" to="UI" method="_on_add_one_value_pressed"]

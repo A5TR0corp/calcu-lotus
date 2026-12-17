@@ -3,15 +3,31 @@ extends Container
 class_name FitContainer
 
 enum FitMode {
+	## The width of the parent controls the height of the child.
 	WIDTH_CONTROLS_HEIGHT,
+	## The height of the parent controls the width of the child.
 	HEIGHT_CONTROLS_WIDTH
 }
 
-@export var mode: FitMode = FitMode.WIDTH_CONTROLS_HEIGHT
+@export var mode: FitMode = FitMode.WIDTH_CONTROLS_HEIGHT:
+	set(value):
+		mode = value
+		_refresh()
+## This is width divided by height
+@export var aspect_ratio: float = 1.0:
+	set(value):
+		aspect_ratio = maxf(value, 1e-19)
+		_refresh()
+
+func _refresh() -> void:
+	update_minimum_size()
+	var r: Rect2 = get_rect()
+	r.position = Vector2.ZERO
+	fit_child_in_rect(get_child(0), r)
 
 func _notification(what):
 	if what == NOTIFICATION_RESIZED:
-		update_minimum_size()
+		_refresh()
 	if what == NOTIFICATION_CHILD_ORDER_CHANGED:
 		update_configuration_warnings()
 
@@ -22,10 +38,9 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 func _get_minimum_size() -> Vector2:
 	var space: Vector2 = get_parent_area_size()
-	var child_size: Vector2 = (get_child(0) as Control).size
 	var o: Vector2 = Vector2.ZERO
 	if mode == FitMode.HEIGHT_CONTROLS_WIDTH:
-		o.x = child_size.x / child_size.y * size.y
+		o.x = aspect_ratio * space.y
 	elif mode == FitMode.WIDTH_CONTROLS_HEIGHT:
-		o.y = child_size.y / child_size.x * space.x
+		o.y = space.x / aspect_ratio
 	return o
