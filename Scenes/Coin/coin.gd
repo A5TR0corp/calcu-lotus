@@ -158,7 +158,8 @@ func _streak_text(streakMult: float):
 	
 	await tween.finished
 	
-	label.free()
+	tween.kill()
+	label.queue_free()
 	return
 
 func handle_shop(side: int, passed_ui: Control, value: int):

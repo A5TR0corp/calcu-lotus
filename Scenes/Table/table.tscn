@@ -15,14 +15,6 @@
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cv3oe"]
-shader = ExtResource("2_6cn7b")
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
-size = Vector2(1920, 1080)
-center_offset = Vector3(960, 540, 0)
-orientation = 2
-
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 font_size = 40
 
@@ -51,6 +43,17 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cv3oe"]
+shader = ExtResource("2_6cn7b")
+shader_parameter/curvature = 6.0
+shader_parameter/vignette_multiplier = 0.4
+shader_parameter/resolution = 360.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
+size = Vector2(1580, 889)
+center_offset = Vector3(790, 444, 0)
+orientation = 2
 
 [sub_resource type="Gradient" id="Gradient_q1js6"]
 offsets = PackedFloat32Array(0, 0.22859116, 1)
@@ -119,17 +122,11 @@ coin_bad = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/B
 coin_node = NodePath("LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Coins")
 shop_marker_node = NodePath("LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
 
-[node name="PostProcessShader" type="CanvasLayer" parent="UI" unique_id=940755823]
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="UI/PostProcessShader" unique_id=865874664]
-material = SubResource("ShaderMaterial_cv3oe")
-mesh = SubResource("PlaneMesh_cv3oe")
-
 [node name="LeftZone" type="VSplitContainer" parent="UI" unique_id=2119309776]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.0
-split_offsets = PackedInt32Array(76, 0)
+split_offsets = PackedInt32Array(76, -1)
 drag_nested_intersections = true
 split_offset = 76
 
@@ -186,6 +183,7 @@ size_flags_stretch_ratio = 10.0
 ratio = 1.7778
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="UI/LeftZone/AspectRatioContainer" unique_id=1853142322]
+custom_minimum_size = Vector2(480, 270)
 layout_mode = 2
 size_flags_vertical = 3
 stretch = true
@@ -193,8 +191,14 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1582, 890)
+size = Vector2i(1580, 889)
 render_target_update_mode = 4
+
+[node name="PostProcessShader" type="CanvasLayer" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=940755823]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/PostProcessShader" unique_id=865874664]
+material = SubResource("ShaderMaterial_cv3oe")
+mesh = SubResource("PlaneMesh_cv3oe")
 
 [node name="Table" type="Node3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
 script = ExtResource("1_kl0hw")
@@ -302,12 +306,77 @@ volume_db = -15.0
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/LeftZone" unique_id=624944486]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/LeftZone" unique_id=1661675777]
 layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 0
+scroll_horizontal_by_default = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/LeftZone/ScrollContainer" unique_id=624944486]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/HBoxContainer" unique_id=457608078]
+[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=457608078]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8lx3p")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=411514601]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8lx3p")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=702916713]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8lx3p")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect4" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=1431193617]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8lx3p")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect5" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=1153066825]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8lx3p")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect6" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=2000593696]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8lx3p")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect7" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=224435835]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_8lx3p")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect8" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=1909433161]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")

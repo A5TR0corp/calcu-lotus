@@ -122,3 +122,6 @@ func _on_add_one_value_pressed() -> void:
 				Vector3(0, 0, 180 * side),
 				0.3
 			).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			
+			await tween.finished
+			tween.kill()
