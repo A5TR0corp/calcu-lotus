@@ -19,11 +19,15 @@ enum FitMode {
 		aspect_ratio = maxf(value, 1e-19)
 		_refresh()
 
+func _ready():
+	_refresh()
+
 func _refresh() -> void:
 	update_minimum_size()
-	var r: Rect2 = get_rect()
-	r.position = Vector2.ZERO
-	fit_child_in_rect(get_child(0), r)
+	if get_child(0):
+		var r: Rect2 = get_rect()
+		r.position = Vector2.ZERO
+		fit_child_in_rect(get_child(0), r)
 
 func _notification(what):
 	if what == NOTIFICATION_RESIZED:
