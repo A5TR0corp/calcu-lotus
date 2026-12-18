@@ -21,11 +21,9 @@ enum FitMode {
 		aspect_ratio = maxf(value, 1e-19)
 		_refresh()
 
-func _enter_tree():
-	_refresh()
-
 func _refresh() -> void:
 	update_minimum_size()
+	update_maximum_size()
 	if get_child_count() > 0:
 		var r: Rect2 = get_rect()
 		r.position = Vector2.ZERO
@@ -36,7 +34,12 @@ func _refresh() -> void:
 		fit_child_in_rect(get_child(0), r)
 
 func _notification(what):
-	if what == NOTIFICATION_RESIZED or what == NOTIFICATION_SORT_CHILDREN:
+	if (
+		what == NOTIFICATION_RESIZED or
+		what == NOTIFICATION_SORT_CHILDREN or
+		what == NOTIFICATION_PARENTED or
+		what == NOTIFICATION_ENTER_TREE
+	):
 		_refresh()
 	if what == NOTIFICATION_CHILD_ORDER_CHANGED:
 		update_configuration_warnings()
@@ -49,6 +52,15 @@ func _get_configuration_warnings() -> PackedStringArray:
 func _get_minimum_size() -> Vector2:
 	var space: Vector2 = size
 	var o: Vector2 = Vector2.ZERO
+	if mode == FitMode.HEIGHT_CONTROLS_WIDTH:
+		o.x = aspect_ratio * space.y
+	elif mode == FitMode.WIDTH_CONTROLS_HEIGHT:
+		o.y = space.x / aspect_ratio
+	return o
+
+func _get_maximum_size() -> Vector2:
+	var space: Vector2 = size
+	var o: Vector2 = Vector2(-1, -1)
 	if mode == FitMode.HEIGHT_CONTROLS_WIDTH:
 		o.x = aspect_ratio * space.y
 	elif mode == FitMode.WIDTH_CONTROLS_HEIGHT:
