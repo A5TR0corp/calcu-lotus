@@ -29,6 +29,7 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=3
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [file_customization]
 
@@ -39,7 +40,8 @@ folder_colors={
 "res://Scenes/Table/": "red",
 "res://Scenes/UI/": "green",
 "res://Scripts/": "gray",
-"res://Sounds/": "purple"
+"res://Sounds/": "purple",
+"res://Theme/": "pink"
 }
 
 [global_group]
@@ -48,6 +50,7 @@ coins=""
 
 [gui]
 
+theme/custom="uid://bcgyj2ggc1itp"
 theme/custom_font="uid://cbu2r60ws6ltw"
 
 [input]

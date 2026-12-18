@@ -106,56 +106,73 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin_text", "add_value_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "buy_coin_text", "add_value_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+split_offsets = PackedInt32Array(39)
 drag_nested_intersections = true
+split_offset = 39
 script = ExtResource("1_46yol")
-coins_label = NodePath("LeftZone/Control/CoinsZone/CoinsLabel")
-buy_coin_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/BuyCost")
-add_value_text = NodePath("RightZone/MarginContainer/Shop/VBoxContainer/AddCost")
-coin_good = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/GoodProgress")
-coin_bad = NodePath("LeftZone/Control/CoinsZone/PanelContainer/MarginContainer/BadProgress")
-coin_node = NodePath("LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Coins")
-shop_marker_node = NodePath("LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
+coins_label = NodePath("LeftZone/PanelContainer/CoinsZone/CoinsLabel")
+buy_coin = NodePath("RightZone/PanelContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin")
+add_value = NodePath("RightZone/PanelContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue")
+buy_coin_text = NodePath("RightZone/PanelContainer/HFlowContainer/VBoxContainer/BuyCost")
+add_value_text = NodePath("RightZone/PanelContainer/HFlowContainer/VBoxContainer2/AddCost")
+coin_good = NodePath("LeftZone/PanelContainer/CoinsZone/AspectRatioContainer/PanelContainer/MarginContainer/GoodProgress")
+coin_bad = NodePath("LeftZone/PanelContainer/CoinsZone/AspectRatioContainer/PanelContainer/MarginContainer/BadProgress")
+coin_node = NodePath("LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Coins")
+shop_marker_node = NodePath("LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
 
 [node name="LeftZone" type="VSplitContainer" parent="UI" unique_id=2119309776]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.0
-split_offsets = PackedInt32Array(76, -1)
+split_offsets = PackedInt32Array(69, 487)
 drag_nested_intersections = true
-split_offset = 76
+split_offset = 69
 
-[node name="Control" type="CenterContainer" parent="UI/LeftZone" unique_id=1884046645]
+[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone" unique_id=1294326449]
 layout_mode = 2
 
-[node name="CoinsZone" type="VBoxContainer" parent="UI/LeftZone/Control" unique_id=1793858111]
+[node name="CoinsZone" type="HBoxContainer" parent="UI/LeftZone/PanelContainer" unique_id=641980235]
 layout_mode = 2
 
-[node name="CoinsLabel" type="Label" parent="UI/LeftZone/Control/CoinsZone" unique_id=447562789]
+[node name="CoinsLabel" type="Label" parent="UI/LeftZone/PanelContainer/CoinsZone" unique_id=447562789]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 text = "Coins: 0"
 label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1025
 metadata/_edit_use_anchors_ = true
 
-[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/Control/CoinsZone" unique_id=1043972929]
-custom_minimum_size = Vector2(0, 18)
+[node name="AspectRatioContainer" type="Container" parent="UI/LeftZone/PanelContainer/CoinsZone" unique_id=1966253888]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+script = ExtResource("12_6cn7b")
+mode = 1
+aspect_ratio = 0.145
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/PanelContainer/CoinsZone/AspectRatioContainer" unique_id=1043972929]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_de23q")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/LeftZone/Control/CoinsZone/PanelContainer" unique_id=180925534]
+[node name="MarginContainer" type="MarginContainer" parent="UI/LeftZone/PanelContainer/CoinsZone/AspectRatioContainer/PanelContainer" unique_id=180925534]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="GoodProgress" type="ProgressBar" parent="UI/LeftZone/Control/CoinsZone/PanelContainer/MarginContainer" unique_id=1307556962]
+[node name="GoodProgress" type="ProgressBar" parent="UI/LeftZone/PanelContainer/CoinsZone/AspectRatioContainer/PanelContainer/MarginContainer" unique_id=1307556962]
 self_modulate = Color(1, 0.95686275, 0.58431375, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -163,9 +180,10 @@ theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
 theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
 max_value = 1.0
 value = 0.28
+fill_mode = 3
 show_percentage = false
 
-[node name="BadProgress" type="ProgressBar" parent="UI/LeftZone/Control/CoinsZone/PanelContainer/MarginContainer" unique_id=499417175]
+[node name="BadProgress" type="ProgressBar" parent="UI/LeftZone/PanelContainer/CoinsZone/AspectRatioContainer/PanelContainer/MarginContainer" unique_id=499417175]
 self_modulate = Color(0.61960787, 0, 0.21568628, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -175,209 +193,211 @@ theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
 theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
 max_value = 1.0
 value = 0.26
+fill_mode = 2
 show_percentage = false
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/LeftZone" unique_id=2088482940]
+[node name="PanelContainer3" type="PanelContainer" parent="UI/LeftZone" unique_id=1544913038]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/LeftZone/PanelContainer3" unique_id=2088482940]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 10.0
 ratio = 1.7778
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/LeftZone/AspectRatioContainer" unique_id=1853142322]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer" unique_id=1853142322]
 custom_minimum_size = Vector2(480, 270)
 layout_mode = 2
 size_flags_vertical = 3
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer" unique_id=1773103849]
+[node name="SubViewport" type="SubViewport" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1580, 889)
+size = Vector2i(1512, 851)
 render_target_update_mode = 4
 
-[node name="PostProcessShader" type="CanvasLayer" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=940755823]
+[node name="PostProcessShader" type="CanvasLayer" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=940755823]
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/PostProcessShader" unique_id=865874664]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/PostProcessShader" unique_id=865874664]
 material = SubResource("ShaderMaterial_cv3oe")
 mesh = SubResource("PlaneMesh_cv3oe")
 
-[node name="Table" type="Node3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
+[node name="Table" type="Node3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
 script = ExtResource("1_kl0hw")
 
-[node name="ShopMarkers" type="Node3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=950292719]
+[node name="ShopMarkers" type="Node3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=950292719]
 
-[node name="Marker3D" type="Marker3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=2045420315]
+[node name="Marker3D" type="Marker3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=2045420315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 12, 0)
 
-[node name="Marker3D2" type="Marker3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=1737269244]
+[node name="Marker3D2" type="Marker3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=1737269244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
 
-[node name="Marker3D3" type="Marker3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=66313229]
+[node name="Marker3D3" type="Marker3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=66313229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 12, 0)
 
-[node name="Camera3D" type="Camera3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1544787403]
+[node name="Camera3D" type="Camera3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1544787403]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 17, 0)
 current = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1491189527]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1491189527]
 mesh = SubResource("PlaneMesh_g4v7s")
 
-[node name="Coins" type="Node3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
+[node name="Coins" type="Node3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
 
-[node name="Coin" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
+[node name="Coin" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
 transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
 
-[node name="Lights" type="Node3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1816422927]
+[node name="Lights" type="Node3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1816422927]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1541640964]
+[node name="OmniLight3D" type="OmniLight3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1541640964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.298185, 8.486675, -9.120357)
 light_energy = 4.0
 omni_range = 27.898
 omni_attenuation = 0.3
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1558229444]
+[node name="OmniLight3D2" type="OmniLight3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1558229444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.207565, 4.272896, 2.7815533)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=661683276]
+[node name="OmniLight3D3" type="OmniLight3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=661683276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.691326, 13.711317, 8.194752)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1388799446]
+[node name="OmniLight3D4" type="OmniLight3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1388799446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.083626, 12.512264, 0.17040157)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="Bounds" type="StaticBody3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1183337211]
+[node name="Bounds" type="StaticBody3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1183337211]
 
-[node name="Floor" type="CollisionShape3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=31645985]
+[node name="Floor" type="CollisionShape3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=31645985]
 transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall1" type="CollisionShape3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=1258277303]
+[node name="Wall1" type="CollisionShape3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=1258277303]
 transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -12.3)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall2" type="CollisionShape3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=969578376]
+[node name="Wall2" type="CollisionShape3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=969578376]
 transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 12.3)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall3" type="CollisionShape3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=146899484]
+[node name="Wall3" type="CollisionShape3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=146899484]
 transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 21.5, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall4" type="CollisionShape3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=260297566]
+[node name="Wall4" type="CollisionShape3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=260297566]
 transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -21.5, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="AudioPlayers" type="Node3D" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1449626382]
+[node name="AudioPlayers" type="Node3D" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1449626382]
 script = ExtResource("4_cv3oe")
 
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=919930470]
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=919930470]
 stream = ExtResource("2_n4dhq")
 volume_db = -30.388
 autoplay = true
 bus = &"Music"
 
-[node name="Bad" type="AudioStreamPlayer" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=1044074827]
+[node name="Bad" type="AudioStreamPlayer" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=1044074827]
 stream = ExtResource("6_vq1v8")
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="CoinDrop" type="AudioStreamPlayer" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=1714663030]
+[node name="CoinDrop" type="AudioStreamPlayer" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=1714663030]
 stream = ExtResource("7_cv3oe")
 volume_db = -9.0
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="CoinFlip" type="AudioStreamPlayer" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=42951041]
+[node name="CoinFlip" type="AudioStreamPlayer" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=42951041]
 stream = ExtResource("8_bpp0a")
 volume_db = -9.0
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="Hit" type="AudioStreamPlayer" parent="UI/LeftZone/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=448731322]
+[node name="Hit" type="AudioStreamPlayer" parent="UI/LeftZone/PanelContainer3/AspectRatioContainer/SubViewportContainer/SubViewport/Table/AudioPlayers" unique_id=448731322]
 stream = ExtResource("8_vq1v8")
 volume_db = -15.0
 max_polyphony = 128
 bus = &"SoundFX"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/LeftZone" unique_id=1661675777]
+[node name="PanelContainer2" type="PanelContainer" parent="UI/LeftZone" unique_id=2124911732]
 layout_mode = 2
 size_flags_vertical = 3
-horizontal_scroll_mode = 2
-vertical_scroll_mode = 0
-scroll_horizontal_by_default = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/LeftZone/ScrollContainer" unique_id=624944486]
+[node name="HBoxContainer" type="HFlowContainer" parent="UI/LeftZone/PanelContainer2" unique_id=1709265376]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=457608078]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=457608078]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="TextureRect2" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=411514601]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect2" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=411514601]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="TextureRect3" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=702916713]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect3" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=702916713]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="TextureRect4" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=1431193617]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect4" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=1431193617]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="TextureRect5" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=1153066825]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect5" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=1153066825]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="TextureRect6" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=2000593696]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect6" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=2000593696]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="TextureRect7" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=224435835]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect7" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=224435835]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="TextureRect8" type="TextureRect" parent="UI/LeftZone/ScrollContainer/HBoxContainer" unique_id=1909433161]
-custom_minimum_size = Vector2(32, 32)
+[node name="TextureRect8" type="TextureRect" parent="UI/LeftZone/PanelContainer2/HBoxContainer" unique_id=1909433161]
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8lx3p")
@@ -388,37 +408,26 @@ stretch_mode = 4
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VSeparator" type="VSeparator" parent="UI/RightZone" unique_id=1709643173]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/RightZone" unique_id=977116250]
+[node name="PanelContainer" type="PanelContainer" parent="UI/RightZone" unique_id=959804226]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_bottom = 4
 
-[node name="Shop" type="ScrollContainer" parent="UI/RightZone/MarginContainer" unique_id=427982027]
+[node name="HFlowContainer" type="HFlowContainer" parent="UI/RightZone/PanelContainer" unique_id=671830203]
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_visual_only = false
-theme_override_constants/scrollbar_h_separation = 4
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 2
-metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/RightZone/MarginContainer/Shop" unique_id=338306148]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/RightZone/PanelContainer/HFlowContainer" unique_id=338306148]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="FitContainer" type="Container" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=728861790]
+[node name="FitContainer" type="Container" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer" unique_id=728861790]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
 aspect_ratio = 3.0
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
-[node name="BuyCoin" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer" unique_id=1219113879]
+[node name="BuyCoin" type="TextureButton" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer/FitContainer" unique_id=1219113879]
 layout_mode = 2
 tooltip_text = "Buy a Coin"
 theme = ExtResource("4_riy1g")
@@ -426,23 +435,29 @@ texture_normal = ExtResource("5_nu5vl")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="BuyCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2110713786]
+[node name="BuyCost" type="Label" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer" unique_id=2110713786]
 layout_mode = 2
 theme = ExtResource("4_riy1g")
 text = "Cost: 10 Gold"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=709685467]
+[node name="HSeparator" type="HSeparator" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer" unique_id=709685467]
 layout_mode = 2
 
-[node name="FitContainer2" type="Container" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=207487522]
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/RightZone/PanelContainer/HFlowContainer" unique_id=1606704211]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="FitContainer2" type="Container" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer2" unique_id=207487522]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
 aspect_ratio = 3.0
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
-[node name="AddOneValue" type="TextureButton" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer2" unique_id=663762070]
+[node name="AddOneValue" type="TextureButton" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer2/FitContainer2" unique_id=663762070]
 layout_mode = 2
 tooltip_text = "Add 1 value to a choice of three coins"
 theme = ExtResource("4_riy1g")
@@ -450,17 +465,14 @@ texture_normal = ExtResource("6_1n6aw")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="AddCost" type="Label" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=2095956491]
+[node name="AddCost" type="Label" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer2" unique_id=2095956491]
 layout_mode = 2
 theme = ExtResource("4_riy1g")
 text = "Cost: 50 Gold"
 horizontal_alignment = 1
 
-[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/MarginContainer/Shop/VBoxContainer" unique_id=356077486]
+[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer2" unique_id=356077486]
 layout_mode = 2
 
-[node name="VSeparator2" type="VSeparator" parent="UI/RightZone" unique_id=1898089057]
-layout_mode = 2
-
-[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
-[connection signal="pressed" from="UI/RightZone/MarginContainer/Shop/VBoxContainer/FitContainer2/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
+[connection signal="pressed" from="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
+[connection signal="pressed" from="UI/RightZone/PanelContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
