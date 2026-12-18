@@ -68,7 +68,9 @@ corner_radius_bottom_left = 8
 shader = ExtResource("2_6cn7b")
 shader_parameter/curvature = 6.0
 shader_parameter/vignette_multiplier = 0.4
-shader_parameter/resolution = 360.0
+shader_parameter/pixels_per_line = 1.5
+shader_parameter/scanline_multiplier = 0.08
+shader_parameter/scanline_speed = -4.0
 
 [sub_resource type="Gradient" id="Gradient_q1js6"]
 offsets = PackedFloat32Array(0, 0.22859116, 1)
