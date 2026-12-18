@@ -1,6 +1,6 @@
-[gd_resource type="Theme" format=3 uid="uid://bcgyj2ggc1itp"]
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://dqhv6gy5aygyp"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_65dc3"]
+[resource]
 content_margin_left = 12.0
 content_margin_top = 12.0
 content_margin_right = 12.0
@@ -15,7 +15,3 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-
-[resource]
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_65dc3")
-SplitContainer/constants/separation = 8

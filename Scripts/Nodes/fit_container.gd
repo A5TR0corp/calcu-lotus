@@ -1,3 +1,4 @@
+@icon("uid://c48pvpwc14vy")
 @tool
 extends Container
 class_name FitContainer
@@ -24,7 +25,7 @@ func _ready():
 
 func _refresh() -> void:
 	update_minimum_size()
-	if get_child(0):
+	if get_child_count() > 0:
 		var r: Rect2 = get_rect()
 		r.position = Vector2.ZERO
 		fit_child_in_rect(get_child(0), r)

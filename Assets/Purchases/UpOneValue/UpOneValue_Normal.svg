@@ -1,0 +1,28 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 128" width="384" height="128">
+	<defs>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-73.871,-71.337,73.435,-76.044,229.826,98.747)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g2" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-88.505,-85.468,83.026,-85.976,134.768,108.506)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g3" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-88.505,-85.468,83.026,-85.976,337.737,104.963)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: #f0c74a } 
+		.s1 { fill: url(#g1) } 
+		.s2 { fill: url(#g2) } 
+		.s3 { fill: url(#g3) } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m364.96 2.97l-5.22 116.11-340.7 5.95-1.39-79.74 7.25-0.13-7.38-7.12-0.51-28.99zm-7.12 7.37l-12.79 98.11-315.26 9.13-4.76-65.17 14.49-0.26-14.75-14.24 3.31-18.19z"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s1" d="m200.01 107.37l-40.12-13.81-11.38-28.8 10.36-29.19 21.5-14.87 36.31 2.99 18.69 32.3-10.24 36.44zm-5.82-21.66l-7.28-1.68-2.07-14.47-14.53-1.56-1.93-7.21 16.27-2.1 1.56-14.53 7.22-1.94 2.1 16.28 19.96 1.46-7.12 7.38-12.65 2.03z"/>
+		<path id="Shape 2 copy" fill-rule="evenodd" class="s2" d="m47.15 73.78l13.8-40.12 28.81-11.38 29.18 10.37 14.88 21.49-2.99 36.31-32.31 18.69-36.43-10.24z"/>
+		<path id="Shape 2 copy 2" fill-rule="evenodd" class="s3" d="m299.97 18.61l-39.61 15.19-10.37 29.19 11.38 28.8 22 14.12 36.18-4.26 17.55-32.93-11.5-36.06z"/>
+	</g>
+</svg>

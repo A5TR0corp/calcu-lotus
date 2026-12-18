@@ -1,4 +1,3 @@
-extends Resource
 class_name Globals
 
 static var _coins: float = 0

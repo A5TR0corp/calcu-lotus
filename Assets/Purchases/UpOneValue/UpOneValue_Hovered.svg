@@ -4,11 +4,11 @@
 			<stop offset=".5" stop-color="#f0c74a"/>
 			<stop offset=".5" stop-color="#c28300"/>
 		</linearGradient>
-		<linearGradient id="g2" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-96,-96,93.257,-93.257,128,112)">
+		<linearGradient id="g2" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-85.029,-85.029,82.286,-82.286,122.629,106.629)">
 			<stop offset=".5" stop-color="#f0c74a"/>
 			<stop offset=".5" stop-color="#c28300"/>
 		</linearGradient>
-		<linearGradient id="g3" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-96,-96,93.257,-93.257,352,112)">
+		<linearGradient id="g3" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-85.029,-85.029,82.286,-82.286,346.629,106.629)">
 			<stop offset=".5" stop-color="#f0c74a"/>
 			<stop offset=".5" stop-color="#c28300"/>
 		</linearGradient>
@@ -22,7 +22,7 @@
 	<g id="Layer 1">
 		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m384 0l-8 128h-376v-88h8l-8-8v-32zm-8 8l-16 108-348 4-4-72h16l-16-16 4-20z"/>
 		<path id="Shape 2" fill-rule="evenodd" class="s1" d="m200 112l-44-16-12-32 12-32 24-16 40 4 20 36-12 40zm-6-24l-8-2-2-16-16-2-2-8 18-2 2-16 8-2 2 18 22 2-8 8-14 2z"/>
-		<path id="Shape 2 copy" fill-rule="evenodd" class="s2" d="m32 72l16-44 32-12 32 12 16 24-4 40-36 20-40-12z"/>
-		<path id="Shape 2 copy 2" fill-rule="evenodd" class="s3" d="m312 16l-44 16-12 32 12 32 24 16 40-4 20-36-12-40z"/>
+		<path id="Shape 2 copy" fill-rule="evenodd" class="s2" d="m36 72l16-40 28-12 28 12 16 20-4 36-32 20-36-12z"/>
+		<path id="Shape 2 copy 2" fill-rule="evenodd" class="s3" d="m312 20l-40 16-12 28 12 28 20 16 36-4 20-32-12-36z"/>
 	</g>
 </svg>

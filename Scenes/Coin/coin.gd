@@ -1,4 +1,5 @@
 extends RigidBody3D
+class_name Coin
 
 @onready var side1_text: MeshInstance3D = $"Speen/Side 1"
 @onready var side2_text: MeshInstance3D = $"Speen/Side 2"
@@ -25,7 +26,7 @@ extends RigidBody3D
 #⁻ ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ∕ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ÷
 
 var stopped: bool = false
-var clicked: bool = false
+var is_flipped_by_mouse: bool = false
 var shop: bool = false
 var UI: Control
 var shop_side: int
@@ -87,13 +88,13 @@ func _process(delta: float):
 
 func _physics_process(_delta: float) -> void:
 	stopped = angular_velocity.length() <= 0.05 and linear_velocity.length() <= 0.05
-	if stopped and clicked: get_side()
+	if stopped and is_flipped_by_mouse: cash_out()
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		mouse = get_viewport().get_mouse_position()
 		get_mouse_world_pos()
 
-func get_side():
-	clicked = false
+func cash_out():
+	is_flipped_by_mouse = false
 	var y1 = side1_text.global_position.y
 	var y2 = side2_text.global_position.y
 	
@@ -110,13 +111,13 @@ func get_side():
 	else: 
 		streak = [v]
 		streakMult = (streak_bonus ** (streak.count(streak[0]) - 1))
-	_streak_text(streakMult)
+	_make_streak_text(streakMult)
 	Globals.add_money(v)
 	
 	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
 	else: SFX.play_sound(SFX.ID.BAD)
 
-func flip():
+func try_flip():
 	if shop:
 		return
 	
@@ -128,9 +129,9 @@ func flip():
 		apply_torque_impulse(Vector3(randf_range(-0.1, 0.1), randf_range(-1, 1), randf_range(-0.1, 0.1)))
 		apply_impulse(force, pos)
 		
-		clicked = true
+		is_flipped_by_mouse = true
 
-func _streak_text(streakMult: float):
+func _make_streak_text(streakMult: float):
 	var label: Label3D = Label3D.new()
 	var tween: Tween = create_tween()
 	
@@ -190,4 +191,4 @@ func get_mouse_world_pos():
 		refresh_text(true)
 		UI.exit_shop()
 	elif result.is_empty() == false and result.collider == self:
-		flip()
+		try_flip()

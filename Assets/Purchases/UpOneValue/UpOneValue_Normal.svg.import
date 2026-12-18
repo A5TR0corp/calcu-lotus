@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://botyeafu83auv"
-path="res://.godot/imported/AddACoin.svg-ab69b025dd9fa68d90b0573c1a4637f4.ctex"
+uid="uid://gg0w7ha3o84l"
+path="res://.godot/imported/UpOneValue_Normal.svg-95f0bbee9f3c55cca4b29343dbd34845.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Purchases/AddACoin.svg"
-dest_files=["res://.godot/imported/AddACoin.svg-ab69b025dd9fa68d90b0573c1a4637f4.ctex"]
+source_file="res://Assets/Purchases/UpOneValue/UpOneValue_Normal.svg"
+dest_files=["res://.godot/imported/UpOneValue_Normal.svg-95f0bbee9f3c55cca4b29343dbd34845.ctex"]
 
 [params]
 
