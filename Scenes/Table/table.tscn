@@ -48,16 +48,11 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 6
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cv3oe"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ddxnu"]
 shader = ExtResource("2_6cn7b")
 shader_parameter/curvature = 6.0
 shader_parameter/vignette_multiplier = 0.4
 shader_parameter/resolution = 360.0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_cv3oe"]
-size = Vector2(1580, 889)
-center_offset = Vector3(790, 444, 0)
-orientation = 2
 
 [sub_resource type="Gradient" id="Gradient_q1js6"]
 offsets = PackedFloat32Array(0, 0.22859116, 1)
@@ -239,11 +234,15 @@ handle_input_locally = false
 size = Vector2i(1368, 770)
 render_target_update_mode = 4
 
-[node name="PostProcessShader" type="CanvasLayer" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=940755823]
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/PostProcessShader" unique_id=865874664]
-material = SubResource("ShaderMaterial_cv3oe")
-mesh = SubResource("PlaneMesh_cv3oe")
+[node name="ColorRect" type="ColorRect" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1150632956]
+material = SubResource("ShaderMaterial_ddxnu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="Table" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
 script = ExtResource("1_kl0hw")

@@ -9,7 +9,7 @@ extends Control
 @export var coin_bad: Range
 @export var coin_node: Node3D
 @export var shop_marker_node: Node
-var shop_markers:
+var shop_markers: Array:
 	get():
 		return shop_marker_node.get_children()
 
@@ -51,21 +51,21 @@ func exit_shop():
 		tween.tween_property(
 			coin,
 			"global_position",
-			original_pos[chosen_coins[i]],
+			original_pos[i],
 			0.3
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		tween.tween_property(
 			coin,
 			"rotation",
-			original_ang[chosen_coins[i]],
+			original_ang[i],
 			0.3
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		await tween.finished
 		tween.kill()
 		
-		coin.rotation = original_ang[chosen_coins[i]]
-		coin.linear_velocity = original_lin_vel[chosen_coins[i]]
-		coin.angular_velocity = original_ang_vel[chosen_coins[i]]
+		coin.rotation = original_ang[i]
+		coin.linear_velocity = original_lin_vel[i]
+		coin.angular_velocity = original_ang_vel[i]
 		
 		coin.shop = false
 		coin.freeze = false
@@ -121,7 +121,7 @@ func _on_add_one_value_pressed() -> void:
 			tween.tween_property(
 				coin,
 				"global_position",
-				shop_markers[chosen_coins[i]].global_position,
+				shop_markers[i].global_position,
 				0.3
 			).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
@@ -132,5 +132,5 @@ func _on_add_one_value_pressed() -> void:
 				0.3
 			).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			
-			await tween.finished
-			tween.kill()
+		await tween.finished
+		tween.kill()
