@@ -48,6 +48,22 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0snbm"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98486596, 0.73206407, 0.6542657, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ddxnu"]
 shader = ExtResource("2_6cn7b")
 shader_parameter/curvature = 6.0
@@ -123,8 +139,8 @@ buy_coin_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/
 add_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/AddCost")
 coin_good = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/GoodProgress")
 coin_bad = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/BadProgress")
-coin_node = NodePath("LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Coins")
-shop_marker_node = NodePath("LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
+coin_node = NodePath("LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins")
+shop_marker_node = NodePath("LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
 
 [node name="LeftZone" type="VSplitContainer" parent="UI" unique_id=2119309776]
 layout_mode = 2
@@ -222,19 +238,23 @@ ratio = 1.7778
 metadata/_tab_index = 0
 metadata/_tab_name = "Table"
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/LeftZone/TabContainer2/AspectRatioContainer" unique_id=1853142322]
+[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/TabContainer2/AspectRatioContainer" unique_id=630137196]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0snbm")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer" unique_id=1853142322]
 custom_minimum_size = Vector2(480, 270)
 layout_mode = 2
 size_flags_vertical = 3
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer" unique_id=1773103849]
+[node name="SubViewport" type="SubViewport" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1368, 770)
+size = Vector2i(1356, 758)
 render_target_update_mode = 4
 
-[node name="ColorRect" type="ColorRect" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1150632956]
+[node name="ColorRect" type="ColorRect" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1150632956]
 material = SubResource("ShaderMaterial_ddxnu")
 anchors_preset = 15
 anchor_right = 1.0
@@ -244,77 +264,77 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Table" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
+[node name="Table" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
 script = ExtResource("1_kl0hw")
 
-[node name="ShopMarkers" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=950292719]
+[node name="ShopMarkers" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=950292719]
 
-[node name="Marker3D" type="Marker3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=2045420315]
+[node name="Marker3D" type="Marker3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=2045420315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 12, 0)
 
-[node name="Marker3D2" type="Marker3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=1737269244]
+[node name="Marker3D2" type="Marker3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=1737269244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
 
-[node name="Marker3D3" type="Marker3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=66313229]
+[node name="Marker3D3" type="Marker3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/ShopMarkers" unique_id=66313229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 12, 0)
 
-[node name="Camera3D" type="Camera3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1544787403]
+[node name="Camera3D" type="Camera3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1544787403]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 17, 0)
 current = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1491189527]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1491189527]
 mesh = SubResource("PlaneMesh_g4v7s")
 
-[node name="Coins" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
+[node name="Coins" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
 
-[node name="Coin" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
+[node name="Coin" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
 transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
 
-[node name="Lights" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1816422927]
+[node name="Lights" type="Node3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1816422927]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1541640964]
+[node name="OmniLight3D" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1541640964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.298185, 8.486675, -9.120357)
 light_energy = 4.0
 omni_range = 27.898
 omni_attenuation = 0.3
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1558229444]
+[node name="OmniLight3D2" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1558229444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.207565, 4.272896, 2.7815533)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=661683276]
+[node name="OmniLight3D3" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=661683276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.691326, 13.711317, 8.194752)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1388799446]
+[node name="OmniLight3D4" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1388799446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.083626, 12.512264, 0.17040157)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3
 
-[node name="Bounds" type="StaticBody3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table" unique_id=1183337211]
+[node name="Bounds" type="StaticBody3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1183337211]
 
-[node name="Floor" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=31645985]
+[node name="Floor" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=31645985]
 transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall1" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=1258277303]
+[node name="Wall1" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=1258277303]
 transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -12.3)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall2" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=969578376]
+[node name="Wall2" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=969578376]
 transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 12.3)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall3" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=146899484]
+[node name="Wall3" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=146899484]
 transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 21.5, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
-[node name="Wall4" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=260297566]
+[node name="Wall4" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=260297566]
 transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -21.5, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
