@@ -8,23 +8,39 @@ friction = 0.1
 bounce = 0.32
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
-height = 0.05
+height = 0.025
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0t63x"]
-albedo_color = Color(0.73051167, 0.6106613, 0.28398654, 1)
+albedo_color = Color(0.64, 0.53248, 0.2368, 1)
 metallic = 0.56
 roughness = 0.43
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_0t63x")
-top_radius = 0.44
-bottom_radius = 0.44
+top_radius = 0.46
+bottom_radius = 0.46
 height = 0.1
+radial_segments = 8
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kvsu5"]
+albedo_color = Color(0.6, 0.4848, 0.16799998, 1)
+metallic = 0.8
+roughness = 0.25
 
 [sub_resource type="TorusMesh" id="TorusMesh_yf5fn"]
-material = ExtResource("2_ld3c2")
-inner_radius = 0.378
-outer_radius = 0.497
+material = SubResource("StandardMaterial3D_kvsu5")
+inner_radius = 0.39
+outer_radius = 0.505
+rings = 8
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_peex2"]
+material = SubResource("StandardMaterial3D_0t63x")
+inner_radius = 0.3
+outer_radius = 0.4
+rings = 8
+ring_segments = 6
 
 [sub_resource type="TextMesh" id="TextMesh_0t63x"]
 resource_local_to_scene = true
@@ -58,14 +74,18 @@ mesh = SubResource("CylinderMesh_g4v7s")
 [node name="Rim" type="MeshInstance3D" parent="." unique_id=907753293]
 mesh = SubResource("TorusMesh_yf5fn")
 
+[node name="Rim2" type="MeshInstance3D" parent="." unique_id=1819710853]
+transform = Transform3D(1.0134958, 0, 0.41980374, 0, 1.225, 0, -0.41980374, 0, 1.0134958, 0, 0, 0)
+mesh = SubResource("TorusMesh_peex2")
+
 [node name="Speen" type="Node3D" parent="." unique_id=144863354]
 
 [node name="Side 1" type="MeshInstance3D" parent="Speen" unique_id=1483065236]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.01, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.012225697, 0)
 mesh = SubResource("TextMesh_0t63x")
 
 [node name="Side 2" type="MeshInstance3D" parent="Speen" unique_id=1316790194]
-transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106855e-15, 0, -0.01, 0)
+transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106855e-15, 0, -0.012, 0)
 mesh = SubResource("TextMesh_v7riw")
 
 [node name="Bottom" type="Marker3D" parent="Speen" unique_id=1123552746]

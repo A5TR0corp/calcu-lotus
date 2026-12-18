@@ -179,7 +179,7 @@ maximum_font_size = 1025
 metadata/_edit_use_anchors_ = true
 
 [node name="FitContainer" type="Container" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1966253888]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
 script = ExtResource("12_6cn7b")
 mode = 1
@@ -253,7 +253,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1356, 758)
+size = Vector2i(1348, 753)
 render_target_update_mode = 4
 
 [node name="ColorRect" type="ColorRect" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1150632956]
