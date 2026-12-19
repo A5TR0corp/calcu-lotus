@@ -5,6 +5,8 @@ extends Control
 @export var add_value: TextureButton
 @export var buy_coin_text: Label
 @export var add_value_text: Label
+@export var mult_value_text: Label
+@export var add_x_text: Label
 @export var coin_good: Range
 @export var coin_bad: Range
 @export var coin_node: Node3D
@@ -34,14 +36,25 @@ func _reload_money_changed() -> void:
 	buy_coin.disabled = not Globals.can_afford(_new_coin_cost())
 	add_value.disabled = not Globals.can_afford(_add_value_cost())
 
-func _get_random_coins(num: int) -> Array[Coin]:
+func _get_random_coins(num: int, check_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()
-	if coins.size() < num: num = coins.size()
+	if check_x:
+		num = 0
+		for i in coins: 
+			if i.enable_x: 
+				num +=  1
+	else: if coins.size() < num: num = coins.size()
 	var final_coins: Array[Coin] = []
 	for i in range(num):
 		var coin: Coin = coins.pick_random()
-		final_coins.append(coin)
-		coins.erase(coin)
+		if check_x: 
+			while not coin.enable_x: 
+				coin = coins.pick_random()
+				coins.erase(coin)
+			final_coins.append(coin)
+		else:
+			final_coins.append(coin)
+			coins.erase(coin)
 	return final_coins
 
 func exit_shop():
@@ -72,10 +85,55 @@ func exit_shop():
 	
 	in_shop = false
 
+func _upgrade_picked_coins(added: int, multiplied: int, add_x: bool):
+	chosen_coins = _get_random_coins(3, multiplied == 1)
+	if chosen_coins.size() == 0:
+		return false
+	original_pos.clear()
+	original_ang.clear()
+	original_lin_vel.clear()
+	original_ang_vel.clear()
+	
+	var tween: Tween = create_tween().set_parallel(true)
+	in_shop = true
+	
+	for i: int in range(chosen_coins.size()):
+		var coin: Coin = chosen_coins[i]
+		var side: int = randi_range(0, 1)
+		
+		original_pos.append(coin.global_position)
+		original_ang.append(coin.rotation)
+		original_lin_vel.append(coin.linear_velocity)
+		original_ang_vel.append(coin.angular_velocity)
+		
+		coin.handle_shop(side, self, added, multiplied, add_x)
+		
+		tween.tween_property(
+			coin,
+			"global_position",
+			shop_markers[i].global_position,
+			0.3
+		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+		tween.tween_property(
+			coin,
+			"rotation_degrees",
+			Vector3(0, 0, 180 * side),
+			0.3
+		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		
+	tween.finished.connect(
+		func():
+			tween.kill()
+	)
+	return true
+
 func _new_coin_cost() -> int:
 	return ceili(0.1*(Globals.bought_coins**3) + 10)
 
 func _on_buy_coin_pressed() -> void:
+	if in_shop:
+		return
 	var cost: int = _new_coin_cost()
 	if Globals.try_buy(cost):
 		Globals.bought_coins += 1
@@ -97,40 +155,30 @@ func _on_add_one_value_pressed() -> void:
 		Globals.bought_value += 1
 		cost = _add_value_cost()
 		add_value_text.text = "Cost: " + str(cost) + " Gold"
-		var tween: Tween = create_tween().set_parallel(true)
-		
-		in_shop = true
-		
-		chosen_coins = _get_random_coins(3)
-		original_pos.clear()
-		original_ang.clear()
-		original_lin_vel.clear()
-		original_ang_vel.clear()
-		
-		for i: int in range(chosen_coins.size()):
-			var coin: Coin = chosen_coins[i]
-			var side: int = randi_range(0, 1)
-			
-			original_pos.append(coin.global_position)
-			original_ang.append(coin.rotation)
-			original_lin_vel.append(coin.linear_velocity)
-			original_ang_vel.append(coin.angular_velocity)
-			
-			coin.handle_shop(side, self, 1)
-			
-			tween.tween_property(
-				coin,
-				"global_position",
-				shop_markers[i].global_position,
-				0.3
-			).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_upgrade_picked_coins(1, 0, false)
 
-			tween.tween_property(
-				coin,
-				"rotation_degrees",
-				Vector3(0, 0, 180 * side),
-				0.3
-			).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			
-		await tween.finished
-		tween.kill()
+func _x_cost():
+	return ceili(0.2*(Globals.bought_value**2) + 20)
+
+func _on_add_x_pressed() -> void:
+	if in_shop:
+		return
+	var cost: int = _x_cost()
+	if Globals.try_buy(cost):
+		Globals.bought_x += 1
+		cost = _x_cost()
+		add_x_text.text = "Cost: " + str(cost) + " Gold"
+		_upgrade_picked_coins(0, 0, true)
+
+func _mult_value_cost():
+	return ceili(0.4*(Globals.bought_value**3) + 200)
+
+func _on_add_multiplier_pressed() -> void:
+	if in_shop:
+		return
+	var cost: int = _mult_value_cost()
+	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 1, false):
+		Globals.try_buy(cost)
+		Globals.bought_mult += 1
+		cost = _mult_value_cost()
+		mult_value_text.text = "Cost: " + str(cost) + " Gold"

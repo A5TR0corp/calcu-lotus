@@ -128,17 +128,19 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "buy_coin_text", "add_value_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "buy_coin_text", "add_value_text", "mult_value_text", "add_x_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
 layout_mode = 2
-split_offsets = PackedInt32Array(10)
+split_offsets = PackedInt32Array(-266)
 drag_nested_intersections = true
-split_offset = 10
+split_offset = -266
 script = ExtResource("1_46yol")
 coins_label = NodePath("LeftZone/TabContainer/CoinsZone/CoinsLabel")
 buy_coin = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin")
 add_value = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue")
 buy_coin_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/BuyCost")
 add_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/AddCost")
+mult_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/AddMult")
+add_x_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/AddX")
 coin_good = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/GoodProgress")
 coin_bad = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/BadProgress")
 coin_node = NodePath("LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins")
@@ -155,6 +157,8 @@ split_offset = -296
 [node name="TabContainer" type="TabContainer" parent="UI/LeftZone" unique_id=1797881081]
 layout_mode = 2
 size_flags_vertical = 3
+tab_alignment = 1
+tab_sizing = 3
 current_tab = 0
 drag_to_rearrange_enabled = true
 tabs_rearrange_group = 0
@@ -225,6 +229,8 @@ show_percentage = false
 [node name="TabContainer2" type="TabContainer" parent="UI/LeftZone" unique_id=507963941]
 layout_mode = 2
 size_flags_vertical = 3
+tab_alignment = 1
+tab_sizing = 3
 current_tab = 0
 drag_to_rearrange_enabled = true
 tabs_rearrange_group = 0
@@ -253,7 +259,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1348, 753)
+size = Vector2i(1290, 720)
 render_target_update_mode = 4
 
 [node name="ColorRect" type="ColorRect" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1150632956]
@@ -343,6 +349,8 @@ shape = SubResource("WorldBoundaryShape3D_g4v7s")
 [node name="TabContainer3" type="TabContainer" parent="UI/LeftZone" unique_id=1630821731]
 layout_mode = 2
 size_flags_vertical = 3
+tab_alignment = 1
+tab_sizing = 3
 current_tab = 0
 drag_to_rearrange_enabled = true
 tabs_rearrange_group = 0
@@ -435,6 +443,8 @@ size_flags_horizontal = 3
 [node name="TabContainer" type="TabContainer" parent="UI/RightZone" unique_id=750835373]
 layout_mode = 2
 size_flags_horizontal = 3
+tab_alignment = 1
+tab_sizing = 3
 current_tab = 0
 drag_to_rearrange_enabled = true
 tabs_rearrange_group = 0
@@ -517,6 +527,68 @@ horizontal_alignment = 1
 [node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=356077486]
 layout_mode = 2
 
+[node name="VBoxContainer3" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=815775135]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=1289533714]
+layout_mode = 2
+script = ExtResource("12_6cn7b")
+aspect_ratio = 3.0
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
+
+[node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
+layout_mode = 2
+tooltip_text = "Add 1 value to a choice of three coins"
+texture_normal = ExtResource("13_qpnfs")
+texture_pressed = ExtResource("14_ddxnu")
+texture_hover = ExtResource("6_1n6aw")
+texture_disabled = ExtResource("16_8mj1i")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AddX" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=185234626]
+layout_mode = 2
+text = "Cost: 20 Gold"
+label_settings = SubResource("LabelSettings_ddxnu")
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=708556554]
+layout_mode = 2
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=1181102734]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=999479650]
+layout_mode = 2
+script = ExtResource("12_6cn7b")
+aspect_ratio = 3.0
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
+
+[node name="AddMultiplier" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2" unique_id=160854109]
+layout_mode = 2
+tooltip_text = "Add 1 value to a choice of three coins"
+texture_normal = ExtResource("13_qpnfs")
+texture_pressed = ExtResource("14_ddxnu")
+texture_hover = ExtResource("6_1n6aw")
+texture_disabled = ExtResource("16_8mj1i")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AddMult" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=326279463]
+layout_mode = 2
+text = "Cost: 200 Gold"
+label_settings = SubResource("LabelSettings_ddxnu")
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=180963645]
+layout_mode = 2
+
 [node name="AudioPlayers" type="Node" parent="." unique_id=1045767579]
 script = ExtResource("4_cv3oe")
 
@@ -551,3 +623,5 @@ bus = &"SoundFX"
 
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
+[connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2/AddX" to="UI" method="_on_add_x_pressed"]
+[connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2/AddMultiplier" to="UI" method="_on_add_multiplier_pressed"]

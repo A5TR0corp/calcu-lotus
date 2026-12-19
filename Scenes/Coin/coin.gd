@@ -31,8 +31,13 @@ var shop: bool = false
 var UI: Control
 var shop_side: int
 var requested_value: int = 0
+var requested_mult: int = 0
+var requested_x: bool = false
 var added_value_1: int = 0
+var multiplied_value_1: int = 0
 var added_value_2: int = 0
+var multiplied_value_2: int = 0
+var enable_x: bool = false
 
 var streak: Array
 var streak_bonus: float = 1.1
@@ -52,8 +57,8 @@ func refresh_text(regenerate: bool = false):
 	if not is_node_ready():
 		return
 	if regenerate:
-		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([null, null, added_value_1])
-		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([null, null, added_value_2])
+		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([null, null, added_value_1, multiplied_value_1])
+		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([null, null, added_value_2, multiplied_value_2])
 	(side1_text.mesh as TextMesh).text = side_eq_written_1
 	(side1_text.mesh as TextMesh).request_update()
 	(side2_text.mesh as TextMesh).text = side_eq_written_2
@@ -101,9 +106,9 @@ func cash_out():
 	var v: float
 	
 	if y1 > y2:
-		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5, added_value_1])
+		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5, added_value_1, multiplied_value_1])
 	else:
-		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5, added_value_2])
+		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5, added_value_2, multiplied_value_2])
 	streak.append(v)
 	var streakMult: float = (streak_bonus ** (streak.count(streak[0]) - 1))
 	if streak.size() > 0 and streak.count(streak[0]) == streak.size():
@@ -163,13 +168,15 @@ func _make_streak_text(streakMult: float):
 	label.queue_free()
 	return
 
-func handle_shop(side: int, passed_ui: Control, value: int):
+func handle_shop(side: int, passed_ui: Control, added: int, multiplied: int, add_x: bool):
 	shop = true
 	freeze = true
 	
 	UI = passed_ui
 	shop_side = side
-	requested_value = value
+	requested_value = added
+	requested_mult = multiplied
+	requested_x = add_x
 	return
 
 func _on_body_entered(_body: Node) -> void:
@@ -184,10 +191,17 @@ func get_mouse_world_pos():
 	params.to = end
 	
 	var result = space.intersect_ray(params)
-	if result.is_empty() == false and result.collider == self and shop and requested_value != 0:
-		if shop_side == 0: added_value_1 += requested_value
-		else: added_value_2 += requested_value
+	if result.is_empty() == false and result.collider == self and shop and (requested_value != 0 or requested_mult != 0 or requested_x):
+		if shop_side == 0: 
+			added_value_1 += requested_value
+			if enable_x: multiplied_value_1 += requested_mult
+			if requested_x: enable_x = requested_x
+		else: 
+			added_value_2 += requested_value
+			if enable_x: multiplied_value_2 += requested_mult
+		if requested_x: enable_x = requested_x
 		requested_value = 0
+		requested_mult = 0
 		refresh_text(true)
 		UI.exit_shop()
 	elif result.is_empty() == false and result.collider == self:
