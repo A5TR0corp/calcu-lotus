@@ -39,12 +39,13 @@ func _reload_money_changed() -> void:
 func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()
 	if check_x or exclude_x:
-		num = 0
+		var temp_num = 0
 		for i in coins: 
 			if i.enable_x and not exclude_x: 
-				num += 1
+				temp_num += 1
 			elif not i.enable_x and exclude_x:
-				num += 1
+				temp_num += 1
+		if temp_num < num: num = temp_num
 	else: if coins.size() < num: num = coins.size()
 	var final_coins: Array[Coin] = []
 	for i in range(num):
