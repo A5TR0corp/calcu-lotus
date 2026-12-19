@@ -541,7 +541,7 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
 layout_mode = 2
-tooltip_text = "Add 1 value to a choice of three coins"
+tooltip_text = "Add x to a choice of three coins without x"
 texture_normal = ExtResource("13_qpnfs")
 texture_pressed = ExtResource("14_ddxnu")
 texture_hover = ExtResource("6_1n6aw")
@@ -572,7 +572,7 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddMultiplier" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2" unique_id=160854109]
 layout_mode = 2
-tooltip_text = "Add 1 value to a choice of three coins"
+tooltip_text = "Add 0.5 to the x multiplier to a choice of three coins with x"
 texture_normal = ExtResource("13_qpnfs")
 texture_pressed = ExtResource("14_ddxnu")
 texture_hover = ExtResource("6_1n6aw")

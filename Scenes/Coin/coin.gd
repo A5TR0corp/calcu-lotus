@@ -30,13 +30,13 @@ var is_flipped_by_mouse: bool = false
 var shop: bool = false
 var UI: Control
 var shop_side: int
-var requested_value: int = 0
-var requested_mult: int = 0
+var requested_value: float = 0.0
+var requested_mult: float = 0.0
 var requested_x: bool = false
-var added_value_1: int = 0
-var multiplied_value_1: int = 0
-var added_value_2: int = 0
-var multiplied_value_2: int = 0
+var added_value_1: float = 0.0
+var multiplied_value_1: float = 0.0
+var added_value_2: float = 0.0
+var multiplied_value_2: float = 0.0
 var enable_x: bool = false
 
 var streak: Array
@@ -168,7 +168,7 @@ func _make_streak_text(streakMult: float):
 	label.queue_free()
 	return
 
-func handle_shop(side: int, passed_ui: Control, added: int, multiplied: int, add_x: bool):
+func handle_shop(side: int, passed_ui: Control, added: float, multiplied: float, add_x: bool):
 	shop = true
 	freeze = true
 	
@@ -199,9 +199,12 @@ func get_mouse_world_pos():
 		else: 
 			added_value_2 += requested_value
 			if enable_x: multiplied_value_2 += requested_mult
-		if requested_x: enable_x = requested_x
-		requested_value = 0
-		requested_mult = 0
+		if requested_x: 
+			enable_x = requested_x
+			multiplied_value_1 = requested_mult
+			multiplied_value_2 = requested_mult
+		requested_value = 0.0
+		requested_mult = 0.0
 		refresh_text(true)
 		UI.exit_shop()
 	elif result.is_empty() == false and result.collider == self:

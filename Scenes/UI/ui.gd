@@ -36,19 +36,26 @@ func _reload_money_changed() -> void:
 	buy_coin.disabled = not Globals.can_afford(_new_coin_cost())
 	add_value.disabled = not Globals.can_afford(_add_value_cost())
 
-func _get_random_coins(num: int, check_x: bool) -> Array[Coin]:
+func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()
-	if check_x:
+	if check_x or exclude_x:
 		num = 0
 		for i in coins: 
-			if i.enable_x: 
-				num +=  1
+			if i.enable_x and not exclude_x: 
+				num += 1
+			elif not i.enable_x and exclude_x:
+				num += 1
 	else: if coins.size() < num: num = coins.size()
 	var final_coins: Array[Coin] = []
 	for i in range(num):
 		var coin: Coin = coins.pick_random()
-		if check_x: 
+		if check_x and not exclude_x: 
 			while not coin.enable_x: 
+				coin = coins.pick_random()
+				coins.erase(coin)
+			final_coins.append(coin)
+		elif check_x and exclude_x:
+			while coin.enable_x: 
 				coin = coins.pick_random()
 				coins.erase(coin)
 			final_coins.append(coin)
@@ -85,8 +92,8 @@ func exit_shop():
 	
 	in_shop = false
 
-func _upgrade_picked_coins(added: int, multiplied: int, add_x: bool):
-	chosen_coins = _get_random_coins(3, multiplied == 1)
+func _upgrade_picked_coins(added: int, multiplied: float, add_x: bool):
+	chosen_coins = _get_random_coins(3, multiplied > 0, add_x)
 	if chosen_coins.size() == 0:
 		return false
 	original_pos.clear()
@@ -164,11 +171,11 @@ func _on_add_x_pressed() -> void:
 	if in_shop:
 		return
 	var cost: int = _x_cost()
-	if Globals.try_buy(cost):
+	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 1, true):
+		Globals.try_buy(cost)
 		Globals.bought_x += 1
 		cost = _x_cost()
 		add_x_text.text = "Cost: " + str(cost) + " Gold"
-		_upgrade_picked_coins(0, 0, true)
 
 func _mult_value_cost():
 	return ceili(0.4*(Globals.bought_value**3) + 200)
@@ -177,7 +184,7 @@ func _on_add_multiplier_pressed() -> void:
 	if in_shop:
 		return
 	var cost: int = _mult_value_cost()
-	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 1, false):
+	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 0.5, false):
 		Globals.try_buy(cost)
 		Globals.bought_mult += 1
 		cost = _mult_value_cost()
