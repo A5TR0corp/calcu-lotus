@@ -154,12 +154,12 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 	var grouped: PackedByteArray = []
 	var constant: Array = []
 	#print("bargs ", bake_arguments)
-	print("-------------")
-	print(items)
-	print(items.size())
+	#print("-------------")
+	#print(items)
+	#print(items.size())
 	for t: RPNTerm in items:
-		print(stack)
-		print(t)
+		#print(stack)
+		#print(t)
 		
 		match t.type:
 			RPN.Operation.NUMBER:
@@ -486,8 +486,8 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				order.append(255)
 				grouped.append(true)
 		
-	print(stack)
-	print("_____________")
+	#print(stack)
+	#print("_____________")
 	return " ".join(stack)
 
 static func from_string(val: String) -> RPNFormula:

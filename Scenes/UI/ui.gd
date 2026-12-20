@@ -13,6 +13,8 @@ extends Control
 @export var coin_bad: Range
 @export var coin_node: Node3D
 @export var shop_marker_node: Node
+@export var coin_formula1_text: Label
+@export var coin_formula2_text: Label
 var shop_markers: Array:
 	get():
 		return shop_marker_node.get_children()
@@ -30,6 +32,7 @@ const COIN = preload("uid://dl6kji5jonvvm")
 func _ready():
 	_reload_money_changed()
 	Radio.money_changed.connect(_reload_money_changed)
+	Radio.on_coin_inspected.connect(_set_coin_formula_text)
 
 func _reload_money_changed() -> void:
 	coins_label.text = "Coins: " + str(Globals.get_coins())
@@ -39,6 +42,10 @@ func _reload_money_changed() -> void:
 	add_value_button.disabled = not Globals.can_afford(_add_value_cost())
 	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost())
 	add_x_button.disabled = not Globals.can_afford(_x_cost())
+
+func _set_coin_formula_text(coin: Coin):
+	coin_formula1_text.text = "Front Formula\n" + coin.side_eq_written_1
+	coin_formula2_text.text = "Back Formula\n" + coin.side_eq_written_2
 
 func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()

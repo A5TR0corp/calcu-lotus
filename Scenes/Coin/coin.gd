@@ -59,10 +59,10 @@ func refresh_text(regenerate: bool = false):
 	if regenerate:
 		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([added_value_1, multiplied_value_1])
 		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([added_value_2, multiplied_value_2])
-		print(multiplied_value_1)
-		print(RPNFormula.from_string(side_eq_1).to_string())
-		print(side_eq_1)
-		print(side_eq_written_1)
+		#print(multiplied_value_1)
+		#print(RPNFormula.from_string(side_eq_1).to_string())
+		#print(side_eq_1)
+		#print(side_eq_written_1)
 	(side1_text.mesh as TextMesh).text = side_eq_written_1
 	(side1_text.mesh as TextMesh).request_update()
 	(side2_text.mesh as TextMesh).text = side_eq_written_2
@@ -98,9 +98,8 @@ func _process(delta: float):
 func _physics_process(_delta: float) -> void:
 	stopped = angular_velocity.length() <= 0.05 and linear_velocity.length() <= 0.05
 	if stopped and is_flipped_by_mouse: cash_out()
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		mouse = get_viewport().get_mouse_position()
-		get_mouse_world_pos()
+	mouse = get_viewport().get_mouse_position()
+	get_mouse_world_pos()
 
 func cash_out():
 	is_flipped_by_mouse = false
@@ -195,21 +194,24 @@ func get_mouse_world_pos():
 	params.to = end
 	
 	var result = space.intersect_ray(params)
-	if result.is_empty() == false and result.collider == self and shop and (requested_value != 0 or requested_mult != 0 or requested_x):
-		if shop_side == 0: 
-			added_value_1 += requested_value
-			if enable_x: multiplied_value_1 += requested_mult
-			if requested_x: enable_x = requested_x
-		else: 
-			added_value_2 += requested_value
-			if enable_x: multiplied_value_2 += requested_mult
-		if requested_x: 
-			enable_x = requested_x
-			multiplied_value_1 = requested_mult
-			multiplied_value_2 = requested_mult
-		requested_value = 0.0
-		requested_mult = 0.0
-		refresh_text(true)
-		UI.exit_shop()
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		if result.is_empty() == false and result.collider == self and shop and (requested_value != 0 or requested_mult != 0 or requested_x):
+			if shop_side == 0: 
+				added_value_1 += requested_value
+				if enable_x: multiplied_value_1 += requested_mult
+				if requested_x: enable_x = requested_x
+			else: 
+				added_value_2 += requested_value
+				if enable_x: multiplied_value_2 += requested_mult
+			if requested_x: 
+				enable_x = requested_x
+				multiplied_value_1 = requested_mult
+				multiplied_value_2 = requested_mult
+			requested_value = 0.0
+			requested_mult = 0.0
+			refresh_text(true)
+			UI.exit_shop()
+		elif result.is_empty() == false and result.collider == self:
+			try_flip()
 	elif result.is_empty() == false and result.collider == self:
-		try_flip()
+		Radio.on_coin_inspected.emit(self)
