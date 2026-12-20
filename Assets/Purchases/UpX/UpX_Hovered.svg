@@ -1,0 +1,18 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 128" width="384" height="128">
+	<defs>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-97.203,-52.468,54.437,-100.853,235.966,99.585)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: #f0c74a } 
+		.s1 { fill: url(#g1) } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m384 0.02l-8 45.03 8 34.95v48l-383.99 0.02v-88l15.99-0.02-16-7.98v-32zm-24 7.98v48l8 16-8 40-344 8-7.99-71.98h15.99l-8-16.02 8-16z"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s1" d="m200 112l-44-16-12-32 12-32 24-16 40 4 20 36-12 40zm-10-58l14-18h16l2 8-14 2-10 16 20 22-6 6-18-16-14 18h-16l-2-8 14-2 10-16-18-20 4-6z"/>
+		<path id="Shape 3" fill-rule="evenodd" class="s0" d="m40 24l-16 48 40 40-8-32 72-16h-80z"/>
+		<path id="Shape 3 copy" fill-rule="evenodd" class="s0" d="m344 104l8-56-32-32 8 32-72 16h80z"/>
+	</g>
+</svg>

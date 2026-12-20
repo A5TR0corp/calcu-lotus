@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://gg0w7ha3o84l" path="res://Assets/Purchases/UpOneValue/UpOneValue_Normal.svg" id="13_qpnfs"]
 [ext_resource type="Texture2D" uid="uid://cyhx0ey7vdrpn" path="res://Assets/Purchases/UpOneValue/UpOneValue_Pressed.svg" id="14_ddxnu"]
 [ext_resource type="Texture2D" uid="uid://c2rgmn2v2osg5" path="res://Assets/Purchases/UpOneValue/UpOneValue_Disabled.svg" id="16_8mj1i"]
+[ext_resource type="Texture2D" uid="uid://bxbvsfq1c1dau" path="res://Assets/Purchases/AddX/AddX_Hovered.svg" id="16_ddxnu"]
+[ext_resource type="Texture2D" uid="uid://blco818dl5pts" path="res://Assets/Purchases/UpX/UpX_Hovered.svg" id="17_8mj1i"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de23q"]
 content_margin_left = 0.0
@@ -586,10 +588,7 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
 layout_mode = 2
 tooltip_text = "Add x to a choice of three coins without x"
-texture_normal = ExtResource("13_qpnfs")
-texture_pressed = ExtResource("14_ddxnu")
-texture_hover = ExtResource("6_1n6aw")
-texture_disabled = ExtResource("16_8mj1i")
+texture_normal = ExtResource("16_ddxnu")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -617,10 +616,7 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="AddMultiplier" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2" unique_id=160854109]
 layout_mode = 2
 tooltip_text = "Add 0.5 to the x multiplier to a choice of three coins with x"
-texture_normal = ExtResource("13_qpnfs")
-texture_pressed = ExtResource("14_ddxnu")
-texture_hover = ExtResource("6_1n6aw")
-texture_disabled = ExtResource("16_8mj1i")
+texture_normal = ExtResource("17_8mj1i")
 ignore_texture_size = true
 stretch_mode = 0
 
