@@ -7,6 +7,7 @@
 [ext_resource type="StyleBox" uid="uid://c6wx1lku4ovrl" path="res://Theme/tab/tab_container_hovered.tres" id="3_py5uo"]
 [ext_resource type="StyleBox" uid="uid://by8r7thgg1x4g" path="res://Theme/splits/split_background.tres" id="4_f43ut"]
 [ext_resource type="StyleBox" uid="uid://dcei0y5ntjbea" path="res://Theme/tab/tab_container_selected.tres" id="4_hydbg"]
+[ext_resource type="StyleBox" uid="uid://dnnxa1q3opfn2" path="res://Theme/tab/tab_container.tres" id="5_6fe7k"]
 [ext_resource type="StyleBox" uid="uid://bpf1dopf1gy10" path="res://Theme/tab/tab_container_unselected.tres" id="5_f43ut"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdjwd"]
@@ -18,7 +19,7 @@ BaseButton/sounds/pressed_sound = ExtResource("3_f43ut")
 PanelContainer/styles/panel = ExtResource("1_xnwjk")
 SplitContainer/constants/separation = 8
 SplitContainer/styles/split_bar_background = ExtResource("4_f43ut")
-TabContainer/styles/panel = ExtResource("1_xnwjk")
+TabContainer/styles/panel = ExtResource("5_6fe7k")
 TabContainer/styles/tab_focus = ExtResource("2_rirc8")
 TabContainer/styles/tab_hovered = ExtResource("3_py5uo")
 TabContainer/styles/tab_selected = ExtResource("4_hydbg")
