@@ -1,0 +1,9 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+	<style>
+		.s0 { fill: #f0c74a } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m27 0c-24 24-12 48-12 48 0 0 24 0 24 0-24-24-11.96-48.04-12-48z"/>
+		<path id="Shape 1 copy" fill-rule="evenodd" class="s0" d="m101.01 0c24 24 12 48 12 48 0 0-24 0-24 0 24-24 11.96-48.04 12-48z"/>
+	</g>
+</svg>

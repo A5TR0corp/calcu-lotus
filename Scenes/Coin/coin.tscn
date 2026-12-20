@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bahayuey16jje" path="res://Scenes/Coin/coin.gd" id="1_peex2"]
 [ext_resource type="Material" uid="uid://q52e4prkidyn" path="res://Scenes/Coin/gold.tres" id="2_ld3c2"]
+[ext_resource type="Texture2D" uid="uid://copdjaxgudrw5" path="res://Assets/AngelHalo.svg" id="3_bbafa"]
+[ext_resource type="Texture2D" uid="uid://bj1xg5c1kg0qw" path="res://Assets/DevilHorns.svg" id="4_ywtkp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v5i0k"]
 friction = 0.1
@@ -90,5 +92,23 @@ mesh = SubResource("TextMesh_v7riw")
 
 [node name="Bottom" type="Marker3D" parent="Speen" unique_id=1123552746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="Sprite3D" type="Sprite3D" parent="Speen" unique_id=568071082]
+sorting_offset = 99999.0
+cast_shadow = 0
+ignore_occlusion_culling = true
+axis = 1
+double_sided = false
+alpha_cut = 1
+texture = ExtResource("3_bbafa")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Speen" unique_id=1779420829]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+ignore_occlusion_culling = true
+axis = 1
+double_sided = false
+alpha_cut = 1
+texture = ExtResource("4_ywtkp")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

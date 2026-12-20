@@ -109,10 +109,15 @@ metallic_specular = 0.15
 roughness_texture = SubResource("NoiseTexture2D_57qmd")
 normal_enabled = true
 normal_texture = SubResource("NoiseTexture2D_57qmd")
+grow = true
+fixed_size = true
+point_size = 128.0
+fov_override = 123.5
+stencil_flags = 2
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_yf5fn")
-size = Vector2(46, 26)
+size = Vector2(2.75, 1.54)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
@@ -299,6 +304,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1
 current = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1491189527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 mesh = SubResource("PlaneMesh_g4v7s")
 
 [node name="Coins" type="Node3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
