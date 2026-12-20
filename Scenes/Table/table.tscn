@@ -128,15 +128,17 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "buy_coin_text", "add_value_text", "mult_value_text", "add_x_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin", "add_value", "add_mult", "add_x", "buy_coin_text", "add_value_text", "mult_value_text", "add_x_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node")]
 layout_mode = 2
-split_offsets = PackedInt32Array(-266)
+split_offsets = PackedInt32Array(-1)
 drag_nested_intersections = true
-split_offset = -266
+split_offset = -1
 script = ExtResource("1_46yol")
 coins_label = NodePath("LeftZone/TabContainer/CoinsZone/CoinsLabel")
 buy_coin = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin")
 add_value = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue")
+add_mult = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2/AddMultiplier")
+add_x = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2/AddX")
 buy_coin_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/BuyCost")
 add_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/AddCost")
 mult_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/AddMult")
@@ -259,7 +261,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1290, 720)
+size = Vector2i(1348, 753)
 render_target_update_mode = 4
 
 [node name="ColorRect" type="ColorRect" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1150632956]
@@ -308,6 +310,12 @@ omni_attenuation = 0.3
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1558229444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.207565, 4.272896, 2.7815533)
+light_energy = 4.0
+omni_range = 35.382
+omni_attenuation = 0.3
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1057568049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5315685, 21.2046, 0.12657166)
 light_energy = 4.0
 omni_range = 35.382
 omni_attenuation = 0.3

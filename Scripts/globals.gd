@@ -1,6 +1,6 @@
 class_name Globals
 
-static var _coins: float = 500
+static var _coins: float = 0
 
 static func progress_to_next_coin() -> float:
 	return _coins - get_coins()

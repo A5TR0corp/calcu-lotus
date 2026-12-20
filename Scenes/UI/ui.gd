@@ -3,6 +3,8 @@ extends Control
 @export var coins_label: Label
 @export var buy_coin: TextureButton
 @export var add_value: TextureButton
+@export var add_mult: TextureButton
+@export var add_x: TextureButton
 @export var buy_coin_text: Label
 @export var add_value_text: Label
 @export var mult_value_text: Label
@@ -35,6 +37,8 @@ func _reload_money_changed() -> void:
 	coin_bad.value = -Globals.progress_to_next_coin()
 	buy_coin.disabled = not Globals.can_afford(_new_coin_cost())
 	add_value.disabled = not Globals.can_afford(_add_value_cost())
+	add_mult.disabled = not Globals.can_afford(_mult_value_cost())
+	add_x.disabled = not Globals.can_afford(_x_cost())
 
 func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()
@@ -50,15 +54,17 @@ func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var final_coins: Array[Coin] = []
 	for i in range(num):
 		var coin: Coin = coins.pick_random()
-		if check_x and not exclude_x: 
+		if check_x and not exclude_x:
 			while not coin.enable_x: 
 				coin = coins.pick_random()
 				coins.erase(coin)
+			if coins.find(coin) != -1: coins.erase(coin)
 			final_coins.append(coin)
 		elif check_x and exclude_x:
 			while coin.enable_x: 
 				coin = coins.pick_random()
 				coins.erase(coin)
+			if coins.find(coin) != -1: coins.erase(coin)
 			final_coins.append(coin)
 		else:
 			final_coins.append(coin)
@@ -166,20 +172,10 @@ func _on_add_one_value_pressed() -> void:
 		_upgrade_picked_coins(1, 0, false)
 
 func _x_cost():
-	return ceili(0.2*(Globals.bought_value**2) + 20)
-
-func _on_add_x_pressed() -> void:
-	if in_shop:
-		return
-	var cost: int = _x_cost()
-	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 1, true):
-		Globals.try_buy(cost)
-		Globals.bought_x += 1
-		cost = _x_cost()
-		add_x_text.text = "Cost: " + str(cost) + " Gold"
+	return ceili((Globals.bought_x**2) + 20)
 
 func _mult_value_cost():
-	return ceili(0.4*(Globals.bought_value**3) + 200)
+	return ceili(3*(Globals.bought_mult**2) + 200)
 
 func _on_add_multiplier_pressed() -> void:
 	if in_shop:
@@ -190,3 +186,13 @@ func _on_add_multiplier_pressed() -> void:
 		Globals.bought_mult += 1
 		cost = _mult_value_cost()
 		mult_value_text.text = "Cost: " + str(cost) + " Gold"
+
+func _on_add_x_pressed() -> void:
+	if in_shop:
+		return
+	var cost: int = _x_cost()
+	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 1, true):
+		Globals.try_buy(cost)
+		Globals.bought_x += 1
+		cost = _x_cost()
+		add_x_text.text = "Cost: " + str(cost) + " Gold"
