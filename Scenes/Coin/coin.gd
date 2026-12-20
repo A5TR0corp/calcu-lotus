@@ -57,8 +57,12 @@ func refresh_text(regenerate: bool = false):
 	if not is_node_ready():
 		return
 	if regenerate:
-		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([null, null, added_value_1, multiplied_value_1])
-		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([null, null, added_value_2, multiplied_value_2])
+		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([added_value_1, multiplied_value_1])
+		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([added_value_2, multiplied_value_2])
+		print(multiplied_value_1)
+		print(RPNFormula.from_string(side_eq_1).to_string())
+		print(side_eq_1)
+		print(side_eq_written_1)
 	(side1_text.mesh as TextMesh).text = side_eq_written_1
 	(side1_text.mesh as TextMesh).request_update()
 	(side2_text.mesh as TextMesh).text = side_eq_written_2
@@ -106,9 +110,9 @@ func cash_out():
 	var v: float
 	
 	if y1 > y2:
-		v = RPNFormula.from_string(side_eq_1).compute([global_position.x / 5, global_position.z / 5, added_value_1, multiplied_value_1])
+		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 5, global_position.z / 5, [added_value_1, multiplied_value_1])
 	else:
-		v = RPNFormula.from_string(side_eq_2).compute([global_position.x / 5, global_position.z / 5, added_value_2, multiplied_value_2])
+		v = RPNFormula.from_string(side_eq_2).compute(global_position.x / 5, global_position.z / 5, [added_value_2, multiplied_value_2])
 	streak.append(v)
 	var streakMult: float = (streak_bonus ** (streak.count(streak[0]) - 1))
 	if streak.size() > 0 and streak.count(streak[0]) == streak.size():

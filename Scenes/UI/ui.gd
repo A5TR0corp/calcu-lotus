@@ -1,10 +1,10 @@
 extends Control
 
 @export var coins_label: Label
-@export var buy_coin: TextureButton
-@export var add_value: TextureButton
-@export var add_mult: TextureButton
-@export var add_x: TextureButton
+@export var buy_coin_button: TextureButton
+@export var add_value_button: TextureButton
+@export var add_mult_button: TextureButton
+@export var add_x_button: TextureButton
 @export var buy_coin_text: Label
 @export var add_value_text: Label
 @export var mult_value_text: Label
@@ -35,10 +35,10 @@ func _reload_money_changed() -> void:
 	coins_label.text = "Coins: " + str(Globals.get_coins())
 	coin_good.value = Globals.progress_to_next_coin()
 	coin_bad.value = -Globals.progress_to_next_coin()
-	buy_coin.disabled = not Globals.can_afford(_new_coin_cost())
-	add_value.disabled = not Globals.can_afford(_add_value_cost())
-	add_mult.disabled = not Globals.can_afford(_mult_value_cost())
-	add_x.disabled = not Globals.can_afford(_x_cost())
+	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost())
+	add_value_button.disabled = not Globals.can_afford(_add_value_cost())
+	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost())
+	add_x_button.disabled = not Globals.can_afford(_x_cost())
 
 func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()

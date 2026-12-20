@@ -154,7 +154,13 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 	var grouped: PackedByteArray = []
 	var constant: Array = []
 	#print("bargs ", bake_arguments)
+	print("-------------")
+	print(items)
+	print(items.size())
 	for t: RPNTerm in items:
+		print(stack)
+		print(t)
+		
 		match t.type:
 			RPN.Operation.NUMBER:
 				#print("append ", t.value)
@@ -170,18 +176,18 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				var ac = constant[ai]
 				var bc = constant[bi]
 				#print("add ", a, " ", b)
-				if a == "0":
+				if ac == 0:
 					stack.remove_at(ai)
 					order.remove_at(ai)
 					grouped.remove_at(ai)
 					constant.remove_at(ai)
-					break
-				if b == "0":
+					continue
+				if bc == 0:
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
+					continue
 				if ac != null and bc != null and simplify_constants:
 					#print("ac ", ac)
 					#print("bc ", bc)
@@ -192,7 +198,7 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
+					continue
 				var o := str(a, "+", b)
 				o.replace("+-", "-")
 				stack.set(ai, o)
@@ -209,22 +215,23 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				var b: String = stack[bi]
 				var ac = constant[ai]
 				var bc = constant[bi]
-				if a == "0":
+				if ac == 0:
 					b = "-" + b
 					if b.begins_with("--"):
 						b = b.right(-2)
 					stack.set(bi, b)
+					if bc != null: constant.set(bi, -bc)
 					stack.remove_at(ai)
 					order.remove_at(ai)
 					grouped.remove_at(ai)
 					constant.remove_at(ai)
-					break
-				if b == "0":
+					continue
+				if bc == 0:
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
+					continue
 				if ac != null and bc != null and simplify_constants:
 					stack.set(ai, pretty_num(ac - bc))
 					constant.set(ai, ac - bc)
@@ -232,7 +239,7 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
+					continue
 				var o := str(a, "-", b)
 				o.replace("--", "+")
 				stack.set(ai, o)
@@ -262,18 +269,18 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				if not bgroup and bord < 1:
 					b = str("(", b, ")")
 					bgroup = true
-				if a == "0":
+				if ac == 0 or bc == 1:
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
-				if b == "0":
+					continue
+				if bc == 0 or ac == 1:
 					stack.remove_at(ai)
 					order.remove_at(ai)
 					grouped.remove_at(ai)
 					constant.remove_at(ai)
-					break
+					continue
 				if ac != null and bc != null and simplify_constants:
 					stack.set(ai, pretty_num(ac * bc))
 					constant.set(ai, ac * bc)
@@ -281,7 +288,7 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
+					continue
 				if agroup and bgroup:
 					g = true
 					o = str(a, b)
@@ -299,6 +306,8 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				stack.set(ai, o)
 				order.set(ai, 1)
 				grouped.set(ai, g)
+				if bc == null:
+					constant.set(ai, null)
 				stack.remove_at(bi)
 				order.remove_at(bi)
 				grouped.remove_at(bi)
@@ -323,24 +332,21 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				if not bgroup and bord < 1:
 					b = str("(", b, ")")
 					bgroup = true
-				if a == "0":
+				if ac == 0:
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
-				if ac != null and bc != null and simplify_constants and bc != 0:
+					continue
+				if ac != null and bc != null and simplify_constants:
 					stack.set(ai, pretty_num(ac / bc))
 					constant.set(ai, ac / bc)
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
-				if b == "0":
-					o = "inf"
-				else:
-					o = str(a, "÷", b)
+					continue
+				o = str(a, "÷", b)
 				stack.set(ai, o)
 				order.set(ai, 1)
 				grouped.set(ai, g)
@@ -362,27 +368,28 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				
 				var o: String
 				
-				if b == "0":
+				if bc == 0:
 					stack.set(ai, "1")
 					order.set(ai, 255)
 					grouped.set(ai, false)
+					constant.set(ai, 1)
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
-				if a == "0":
+					continue
+				if ac == 0:
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
-				if b == "1":
+					continue
+				if bc == 1:
 					stack.remove_at(bi)
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
+					continue
 				if ac != null and bc != null and simplify_constants:
 					stack.set(ai, pretty_num(ac ** bc))
 					constant.set(ai, ac ** bc)
@@ -390,7 +397,7 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 					order.remove_at(bi)
 					grouped.remove_at(bi)
 					constant.remove_at(bi)
-					break
+					continue
 				if not agroup and aord < 2:
 					a = str("(", a, ")")
 					agroup = true
@@ -421,7 +428,7 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 					constant.set(ai, sign(ac))
 					order.set(ai, 255)
 					grouped.set(ai, false)
-					break
+					continue
 				stack.set(ai, str("◨(", a, ")"))
 				grouped.set(ai, true)
 				order.set(ai, 254)
@@ -435,7 +442,7 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 					constant.set(ai, sin(ac))
 					order.set(ai, 255)
 					grouped.set(ai, false)
-					break
+					continue
 				stack.set(ai, str("↝(", a, ")"))
 				grouped.set(ai, true)
 				order.set(ai, 254)
@@ -449,26 +456,11 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 					constant.set(ai, abs(ac))
 					order.set(ai, 255)
 					grouped.set(ai, false)
-					break
+					continue
 				stack.set(ai, str("|", a, "|"))
 				grouped.set(ai, true)
 				order.set(ai, 254)
 				constant.set(ai, false)
-			RPN.Operation.GET_ARG:
-				var i: int = stack.size() - 1
-				var j: int = constant.get(i)
-				var v = bake_arguments.get(j) if bake_arguments.size() > j else null
-				#print("arg ", j, " : ", v)
-				var o: String
-				if v != null:
-					o = pretty_num(v)
-					constant.set(i, v)
-				else:
-					o = str("v", subscript(j - 2))
-					constant.set(i, null)
-				stack.set(i, o)
-				order.set(i, 255)
-				grouped.set(i, true)
 			RPN.Operation.GET_X:
 				stack.append("x")
 				order.append(255)
@@ -479,73 +471,39 @@ func to_pretty_string(bake_arguments: Array = [], simplify_constants: bool = tru
 				order.append(255)
 				grouped.append(true)
 				constant.append(null)
+			RPN.Operation.GET_ARG:
+				var j: int = int(t.value)
+				var v = bake_arguments.get(j) if bake_arguments.size() > j else null
+				#print("arg ", j, " : ", v)
+				var o: String
+				if v != null:
+					o = pretty_num(v)
+					constant.append(v)
+				else:
+					o = str("v", subscript(j))
+					constant.append(null)
+				stack.append(o)
+				order.append(255)
+				grouped.append(true)
+		
+	print(stack)
+	print("_____________")
 	return " ".join(stack)
 
 static func from_string(val: String) -> RPNFormula:
 	var o: Array[RPNTerm] = []
 	var input: PackedStringArray = val.split(" ")
 	for s: String in input:
-		if s.is_valid_float():
-			o.append(RPNTerm.new(RPN.Operation.NUMBER, s.to_float()))
-			continue
-		match s:
-			"+":
-				o.append(RPNTerm.new(RPN.Operation.ADD))
-			"-":
-				o.append(RPNTerm.new(RPN.Operation.SUBTRACT))
-			"*":
-				o.append(RPNTerm.new(RPN.Operation.MULTIPLY))
-			"/":
-				o.append(RPNTerm.new(RPN.Operation.DIVIDE))
-			"^":
-				o.append(RPNTerm.new(RPN.Operation.POWER))
-			"sign":
-				o.append(RPNTerm.new(RPN.Operation.SIGN))
-			"sine":
-				o.append(RPNTerm.new(RPN.Operation.SINE))
-			"abs":
-				o.append(RPNTerm.new(RPN.Operation.ABSOLUTE))
-			"v":
-				o.append(RPNTerm.new(RPN.Operation.GET_ARG))
-			"x":
-				o.append(RPNTerm.new(RPN.Operation.GET_X))
-			"y":
-				o.append(RPNTerm.new(RPN.Operation.GET_Y))
-			_:
-				push_error("RPN: unknown token \"{0}\"".format([s]))
+		o.append(RPNTerm.from_string(s))
 	return RPNFormula.new(o)
 
 func _to_string() -> String:
 	var o: PackedStringArray = []
 	for t: RPNTerm in items:
-		match t.type:
-			RPN.Operation.NUMBER:
-				o.append(num(t.value))
-			RPN.Operation.ADD:
-				o.append("+")
-			RPN.Operation.SUBTRACT:
-				o.append("-")
-			RPN.Operation.MULTIPLY:
-				o.append("*")
-			RPN.Operation.DIVIDE:
-				o.append("/")
-			RPN.Operation.POWER:
-				o.append("^")
-			RPN.Operation.SIGN:
-				o.append("sign")
-			RPN.Operation.SINE:
-				o.append("sine")
-			RPN.Operation.ABSOLUTE:
-				o.append("abs")
-			RPN.Operation.GET_ARG:
-				o.append("v")
-			RPN.Operation.GET_X:
-				o.append("x")
-			RPN.Operation.GET_Y:
-				o.append("y")
+		o.append(t.to_string())
 	return " ".join(o)
 
-func compute(arguments: Array = []) -> float:
+func compute(x: float, y: float, arguments: Array = []) -> float:
 	var stack: PackedFloat64Array = []
 	for t: RPNTerm in items:
 		match t.type:
@@ -568,11 +526,11 @@ func compute(arguments: Array = []) -> float:
 			RPN.Operation.ABSOLUTE:
 				RPN.unary_function(stack, func(a): return abs(a))
 			RPN.Operation.GET_ARG:
-				RPN.unary_function(stack, func(a): return arguments[a])
+				stack.append(arguments[t.value])
 			RPN.Operation.GET_X:
-				stack.append(arguments[0])
+				stack.append(x)
 			RPN.Operation.GET_Y:
-				stack.append(arguments[1])
+				stack.append(y)
 	var o: float = 1.0
 	if stack.is_empty():
 		o = 0
