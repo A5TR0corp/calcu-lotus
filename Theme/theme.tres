@@ -25,3 +25,5 @@ TabContainer/styles/tab_hovered = ExtResource("3_py5uo")
 TabContainer/styles/tab_selected = ExtResource("4_hydbg")
 TabContainer/styles/tab_unselected = ExtResource("5_f43ut")
 TabContainer/styles/tabbar_background = SubResource("StyleBoxEmpty_hdjwd")
+TooltipLabel/font_sizes/font_size = 20
+TooltipPanel/styles/panel = ExtResource("1_xnwjk")
