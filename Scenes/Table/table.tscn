@@ -10,10 +10,12 @@
 [ext_resource type="Script" uid="uid://bfpvwjtxt8tjy" path="res://Scenes/Table/audio_players.gd" id="4_cv3oe"]
 [ext_resource type="AudioStream" uid="uid://dwcaqkan8q813" path="res://Sounds/Bad.wav" id="6_vq1v8"]
 [ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
+[ext_resource type="Texture2D" uid="uid://cerxvpmbwjm1r" path="res://Assets/FrontSide.svg" id="8_3feei"]
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
 [ext_resource type="Texture2D" uid="uid://r3x7un3pykvt" path="res://Assets/Purchases/AddACoin/AddACoin.svg" id="8_riy1g"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
 [ext_resource type="Texture2D" uid="uid://d23sttqyvuubj" path="res://Assets/Coin.svg" id="9_1n6aw"]
+[ext_resource type="Texture2D" uid="uid://dfhl51awqkd7g" path="res://Assets/BackSide.svg" id="9_elx8h"]
 [ext_resource type="Texture2D" uid="uid://cbl0kcehoyien" path="res://Assets/Purchases/UpOneValue/UpOneValue_new.svg" id="9_nu5vl"]
 [ext_resource type="Texture2D" uid="uid://dwt2i3nvwalc7" path="res://Assets/Purchases/AddX/AddX.svg" id="10_1n6aw"]
 [ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
@@ -418,16 +420,13 @@ size_flags_vertical = 3
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel" unique_id=1978670729]
 layout_mode = 2
 
-[node name="FrontTitle" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/VBoxContainer" unique_id=2036599780]
+[node name="FrontTitle" type="TextureRect" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/VBoxContainer" unique_id=176116024]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 28
-text = "Front
-Formula"
-horizontal_alignment = 1
-resize_font_to_fit = true
-maximum_font_size = 334
+texture = ExtResource("8_3feei")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/VBoxContainer" unique_id=1876264786]
 layout_mode = 2
@@ -444,17 +443,13 @@ size_flags_vertical = 3
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2" unique_id=960262066]
 layout_mode = 2
 
-[node name="BackTitle" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2/VBoxContainer" unique_id=738677835]
+[node name="BackTitle" type="TextureRect" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2/VBoxContainer" unique_id=284587930]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.4
-theme_override_font_sizes/font_size = 28
-text = "Back
-Formula
-"
-horizontal_alignment = 1
-resize_font_to_fit = true
-maximum_font_size = 334
+texture = ExtResource("9_elx8h")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2/VBoxContainer" unique_id=63177862]
 layout_mode = 2

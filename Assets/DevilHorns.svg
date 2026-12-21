@@ -3,7 +3,6 @@
 		.s0 { fill: #f0c74a } 
 	</style>
 	<g id="Layer 1">
-		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m27 0c-24 24-12 48-12 48 0 0 24 0 24 0-24-24-11.96-48.04-12-48z"/>
-		<path id="Shape 1 copy" fill-rule="evenodd" class="s0" d="m101.01 0c24 24 12 48 12 48 0 0-24 0-24 0 24-24 11.96-48.04 12-48z"/>
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m40 64c-32-8-32-40-8-64 0.04-0.04-16 32 8 40h47.97c24.03-8 7.99-40.04 8.03-40 24 24 24 56-8.03 64z"/>
 	</g>
 </svg>

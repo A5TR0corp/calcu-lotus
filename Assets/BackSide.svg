@@ -1,0 +1,20 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m53.96 95.31l-36.35-13.22-9.91-26.44 9.91-26.43 19.83-13.22 33.04 3.3 16.52 29.74-9.91 33.05z"/>
+		</clipPath>
+	</defs>
+	<style>
+		.s0 { fill: #c28300 } 
+		.s1 { fill: #f0c74a } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m28.37 52.2c-26.1-6.52-26.1-32.62-6.52-52.2 0.03-0.03-13.05 26.1 6.52 32.63h39.13c19.6-6.53 6.52-32.66 6.55-32.63 19.58 19.58 19.58 45.68-6.55 52.2z"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s0" d="m53.96 95.31l-36.35-13.22-9.91-26.44 9.91-26.43 19.83-13.22 33.04 3.3 16.52 29.74-9.91 33.05z"/>
+		<g id="Clip-Path: &lt;Clip Group&gt;" clip-path="url(#cp1)">
+			<g id="&lt;Clip Group&gt;">
+				<path id="Shape 3" fill-rule="evenodd" class="s1" d="m21.06 36.04l-13.93 32.51-7.13-56.06 66.55-6.24 21.94 3.52 1.6 52.69-22.42-34.59-28.19-3.53z"/>
+			</g>
+		</g>
+	</g>
+</svg>
