@@ -38,10 +38,13 @@ func _reload_money_changed() -> void:
 	coins_label.text = str(Globals.get_coins())
 	coin_good.value = Globals.progress_to_next_coin()
 	coin_bad.value = -Globals.progress_to_next_coin()
-	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost())
-	add_value_button.disabled = not Globals.can_afford(_add_value_cost())
-	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost())
-	add_x_button.disabled = not Globals.can_afford(_x_cost())
+	_reload_button_state()
+
+func _reload_button_state() -> void:
+	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost()) or in_shop
+	add_value_button.disabled = not Globals.can_afford(_add_value_cost()) or in_shop
+	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost()) or not _check_upgrade(0.5, false) or in_shop
+	add_x_button.disabled = not Globals.can_afford(_x_cost()) or not _check_upgrade(1, true) or in_shop
 
 func _set_coin_formula_text(coin: Coin):
 	coin_formula1_text.text = coin.side_eq_written_1
@@ -105,6 +108,14 @@ func exit_shop():
 		coin.freeze = false
 	
 	in_shop = false
+	_reload_button_state()
+
+func _check_upgrade(multiplied: float, add_x: bool):
+	var temp_coins = _get_random_coins(3, multiplied > 0, add_x)
+	if temp_coins.size() == 0:
+		return false
+	else:
+		return true
 
 func _upgrade_picked_coins(added: int, multiplied: float, add_x: bool):
 	chosen_coins = _get_random_coins(3, multiplied > 0, add_x)
@@ -164,6 +175,7 @@ func _on_buy_coin_pressed() -> void:
 		coin_node.add_child(coin)
 		coin.global_position = Vector3(randf_range(-4, 4), randf_range(3, 6), randf_range(-4, 4))
 		coin.rotation_degrees = Vector3(randf_range(-90, 90), randf_range(-90, 90), randf_range(-90, 90))
+		_reload_button_state()
 
 func _add_value_cost() -> int:
 	return ceili(0.1*(Globals.bought_value**2) + 50)
@@ -177,9 +189,7 @@ func _on_add_one_value_pressed() -> void:
 		cost = _add_value_cost()
 		add_value_text.text = str(cost)
 		_upgrade_picked_coins(1, 0, false)
-
-func _x_cost():
-	return ceili((Globals.bought_x**2) + 20)
+		_reload_button_state()
 
 func _mult_value_cost():
 	return ceili(3*(Globals.bought_mult**2) + 200)
@@ -193,7 +203,11 @@ func _on_add_multiplier_pressed() -> void:
 		Globals.bought_mult += 1
 		cost = _mult_value_cost()
 		mult_value_text.text = str(cost)
-
+		_reload_button_state()
+		
+func _x_cost():
+	return ceili((Globals.bought_x**2) + 20)
+	
 func _on_add_x_pressed() -> void:
 	if in_shop:
 		return
@@ -203,3 +217,4 @@ func _on_add_x_pressed() -> void:
 		Globals.bought_x += 1
 		cost = _x_cost()
 		add_x_text.text = str(cost)
+		_reload_button_state()
