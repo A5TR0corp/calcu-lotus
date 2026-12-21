@@ -50,6 +50,7 @@ coins=""
 
 [gui]
 
+timers/tooltip_delay_sec=0.0
 theme/custom="uid://bcgyj2ggc1itp"
 theme/custom_font="uid://cbu2r60ws6ltw"
 

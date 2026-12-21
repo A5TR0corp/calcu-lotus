@@ -586,7 +586,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer" unique_id=728861790]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-ratio = 1.9020000000000001
+ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="BuyCoin" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer" unique_id=1219113879]
@@ -629,12 +629,13 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=207487522]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-ratio = 1.9020000000000001
+ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddOneValue" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2" unique_id=663762070]
 layout_mode = 2
-tooltip_text = "Add 1 value to a choice of three coins"
+tooltip_text = "Upgrade the value of
+a coins side by 1"
 texture_normal = ExtResource("9_nu5vl")
 ignore_texture_size = true
 stretch_mode = 5
@@ -672,12 +673,12 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=1289533714]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-ratio = 1.9020000000000001
+ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
 layout_mode = 2
-tooltip_text = "Add x to a choice of three coins without x"
+tooltip_text = "Add x to a coin"
 texture_normal = ExtResource("10_1n6aw")
 ignore_texture_size = true
 stretch_mode = 5
@@ -715,12 +716,13 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=999479650]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-ratio = 1.9020000000000001
+ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddMultiplier" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2" unique_id=160854109]
 layout_mode = 2
-tooltip_text = "Add 0.5 to the x multiplier to a choice of three coins with x"
+tooltip_text = "Upgrade the x multipler of
+a coins side by 0.5"
 texture_normal = ExtResource("11_riy1g")
 ignore_texture_size = true
 stretch_mode = 5
