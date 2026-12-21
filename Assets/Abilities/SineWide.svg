@@ -1,0 +1,20 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 64" width="128" height="64">
+	<style>
+		.s0 { fill: none;stroke: #000000;stroke-linecap: square;stroke-miterlimit:100;stroke-width: 16 } 
+		.s1 { fill: none;stroke: #ffffff;stroke-linecap: square;stroke-miterlimit:100;stroke-width: 8 } 
+		.s2 { fill: none;stroke: #4d9dfb;stroke-linecap: round;stroke-miterlimit:100;stroke-width: 8 } 
+		.s3 { fill: none;stroke: #fb4d66;stroke-linecap: round;stroke-miterlimit:100;stroke-width: 8 } 
+		.s4 { fill: none;stroke: #000000;stroke-linecap: round;stroke-miterlimit:100;stroke-width: 16 } 
+		.s5 { fill: none;stroke: #ffffff;stroke-linecap: round;stroke-miterlimit:100;stroke-width: 8 } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m24 48c-8.85 0-16-7.15-16-16 0-8.85 7.15-16 16-16 8.85 0 16 7.15 16 16 0 8.85-7.15 16-16 16z"/>
+		<path id="Shape 1 copy" fill-rule="evenodd" class="s1" d="m24 48c-8.85 0-16-7.15-16-16 0-8.85 7.15-16 16-16 8.85 0 16 7.15 16 16 0 8.85-7.15 16-16 16z"/>
+		<path id="Shape 3" fill-rule="evenodd" class="s2" d="m24 16v16"/>
+		<path id="Shape 1 copy 2" fill-rule="evenodd" class="s3" d="m40 32c0-8.85-7.15-16-16-16"/>
+		<path id="Shape 1 copy 3" fill-rule="evenodd" class="s4" d="m60 32c0 0 8-16 20-16 12 0 20 16 20 16 0 0 8 16 20 16"/>
+		<path id="Shape 3 copy" fill-rule="evenodd" class="s2" d="m80 16v16"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s3" d="m60 32h20"/>
+		<path id="Shape 1 copy" fill-rule="evenodd" class="s5" d="m60 32c0 0 8-16 20-16 12 0 20 16 20 16 0 0 8 16 20 16"/>
+	</g>
+</svg>
