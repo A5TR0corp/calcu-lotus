@@ -1,7 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://bcgyj2ggc1itp"]
 
+[ext_resource type="AudioStream" uid="uid://behist5tvtyd7" path="res://Sounds/Select.wav" id="1_6fe7k"]
 [ext_resource type="StyleBox" uid="uid://dqhv6gy5aygyp" path="res://Theme/flat_box.tres" id="1_xnwjk"]
-[ext_resource type="AudioStream" uid="uid://cxr6dcjk11l80" path="res://Sounds/purchase sound.mp3" id="2_f43ut"]
+[ext_resource type="AudioStream" uid="uid://kaef6bokcybj" path="res://Sounds/purchase sound.wav" id="2_f43ut"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="2_hydbg"]
 [ext_resource type="StyleBox" uid="uid://byysmofreso7s" path="res://Theme/tab/tab_container_focused.tres" id="2_rirc8"]
 [ext_resource type="StyleBox" uid="uid://c6wx1lku4ovrl" path="res://Theme/tab/tab_container_hovered.tres" id="3_py5uo"]
@@ -14,6 +15,7 @@
 content_margin_top = 2.0
 
 [resource]
+BaseButton/sounds/hover_sound = ExtResource("1_6fe7k")
 BaseButton/sounds/pressed_disabled_sound = ExtResource("2_hydbg")
 BaseButton/sounds/pressed_sound = ExtResource("2_f43ut")
 PanelContainer/styles/panel = ExtResource("1_xnwjk")
