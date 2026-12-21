@@ -8,21 +8,15 @@
 [ext_resource type="PackedScene" uid="uid://dl6kji5jonvvm" path="res://Scenes/Coin/coin.tscn" id="2_v5i0k"]
 [ext_resource type="Texture2D" uid="uid://bn8us6ctcv3cr" path="res://icon.svg" id="3_8lx3p"]
 [ext_resource type="Script" uid="uid://bfpvwjtxt8tjy" path="res://Scenes/Table/audio_players.gd" id="4_cv3oe"]
-[ext_resource type="Texture2D" uid="uid://botyeafu83auv" path="res://Assets/Purchases/AddACoin/AddACoin_Hovered.svg" id="5_nu5vl"]
-[ext_resource type="Texture2D" uid="uid://b3nu6lsqwgutg" path="res://Assets/Purchases/UpOneValue/UpOneValue_Hovered.svg" id="6_1n6aw"]
 [ext_resource type="AudioStream" uid="uid://dwcaqkan8q813" path="res://Sounds/Bad.wav" id="6_vq1v8"]
 [ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
+[ext_resource type="Texture2D" uid="uid://r3x7un3pykvt" path="res://Assets/Purchases/AddACoin/AddACoin.svg" id="8_riy1g"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
-[ext_resource type="Texture2D" uid="uid://bes26dmlhd5s7" path="res://Assets/Purchases/AddACoin/AddACoin_Pressed.svg" id="9_nu5vl"]
-[ext_resource type="Texture2D" uid="uid://binb473guai8t" path="res://Assets/Purchases/AddACoin/AddACoin_Normal.svg" id="9_riy1g"]
-[ext_resource type="Texture2D" uid="uid://dvx47pva0daa6" path="res://Assets/Purchases/AddACoin/AddACoin_Disabled.svg" id="11_1n6aw"]
+[ext_resource type="Texture2D" uid="uid://cbl0kcehoyien" path="res://Assets/Purchases/UpOneValue/UpOneValue_new.svg" id="9_nu5vl"]
+[ext_resource type="Texture2D" uid="uid://dwt2i3nvwalc7" path="res://Assets/Purchases/AddX/AddX.svg" id="10_1n6aw"]
+[ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
 [ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
-[ext_resource type="Texture2D" uid="uid://gg0w7ha3o84l" path="res://Assets/Purchases/UpOneValue/UpOneValue_Normal.svg" id="13_qpnfs"]
-[ext_resource type="Texture2D" uid="uid://cyhx0ey7vdrpn" path="res://Assets/Purchases/UpOneValue/UpOneValue_Pressed.svg" id="14_ddxnu"]
-[ext_resource type="Texture2D" uid="uid://c2rgmn2v2osg5" path="res://Assets/Purchases/UpOneValue/UpOneValue_Disabled.svg" id="16_8mj1i"]
-[ext_resource type="Texture2D" uid="uid://bxbvsfq1c1dau" path="res://Assets/Purchases/AddX/AddX_Hovered.svg" id="16_ddxnu"]
-[ext_resource type="Texture2D" uid="uid://blco818dl5pts" path="res://Assets/Purchases/UpX/UpX_Hovered.svg" id="17_8mj1i"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de23q"]
 content_margin_left = 0.0
@@ -566,12 +560,9 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="BuyCoin" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer" unique_id=1219113879]
 layout_mode = 2
 tooltip_text = "Buy a Coin"
-texture_normal = ExtResource("9_riy1g")
-texture_pressed = ExtResource("9_nu5vl")
-texture_hover = ExtResource("5_nu5vl")
-texture_disabled = ExtResource("11_1n6aw")
+texture_normal = ExtResource("8_riy1g")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
 
 [node name="BuyCost" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer" unique_id=2110713786]
 layout_mode = 2
@@ -598,12 +589,9 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="AddOneValue" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2" unique_id=663762070]
 layout_mode = 2
 tooltip_text = "Add 1 value to a choice of three coins"
-texture_normal = ExtResource("13_qpnfs")
-texture_pressed = ExtResource("14_ddxnu")
-texture_hover = ExtResource("6_1n6aw")
-texture_disabled = ExtResource("16_8mj1i")
+texture_normal = ExtResource("9_nu5vl")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
 
 [node name="AddCost" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=2095956491]
 layout_mode = 2
@@ -629,9 +617,9 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
 layout_mode = 2
 tooltip_text = "Add x to a choice of three coins without x"
-texture_normal = ExtResource("16_ddxnu")
+texture_normal = ExtResource("10_1n6aw")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
 
 [node name="AddX" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=185234626]
 layout_mode = 2
@@ -657,9 +645,9 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="AddMultiplier" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2" unique_id=160854109]
 layout_mode = 2
 tooltip_text = "Add 0.5 to the x multiplier to a choice of three coins with x"
-texture_normal = ExtResource("17_8mj1i")
+texture_normal = ExtResource("11_riy1g")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
 
 [node name="AddMult" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=326279463]
 layout_mode = 2

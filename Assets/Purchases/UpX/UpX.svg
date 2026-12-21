@@ -1,0 +1,16 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 485 255" width="485" height="255">
+	<style>
+		.s0 { fill: #f0c74a } 
+		.s1 { fill: #c28300 } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 9" fill-rule="evenodd" class="s0" d="m78.47 128.36l20.28-18.91 19.98 19.98-21.05 17.69z"/>
+		<path id="Shape 9 copy" fill-rule="evenodd" class="s0" d="m349.67 127l21.05-18.97 21.01 20.4-19.06 19.05z"/>
+		<path id="Shape 10 copy 2" fill-rule="evenodd" class="s1" d="m365 215h-70l-175-175h70z"/>
+		<path id="Shape 10" fill-rule="evenodd" class="s1" d="m170 170v45h-50v-45z"/>
+		<path id="Shape 11" fill-rule="evenodd" class="s1" d="m365 40v50h-55v-50z"/>
+		<path id="Shape 10 copy" fill-rule="evenodd" class="s0" d="m365 40h-70l-175 175h70z"/>
+		<path id="Shape 8" fill-rule="evenodd" class="s0" d="m221.01 27.91l-12.49 39.72 42.93-11.21-49.9 31.56-32.11 44.04 10.57-37.8-41.32 3.84 48.37-24.34z"/>
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m0 0v75l30 25-30 5v150h485v-115l-30-60 30-80zm60 25l365-5-10 95 35 20-15 90-400 10-15-115 45-10-30-50z"/>
+	</g>
+</svg>
