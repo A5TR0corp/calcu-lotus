@@ -22,6 +22,7 @@ enum FitMode {
 		_refresh()
 
 func _refresh() -> void:
+	if not is_node_ready(): return
 	update_minimum_size()
 	update_maximum_size()
 	if get_child_count() > 0:

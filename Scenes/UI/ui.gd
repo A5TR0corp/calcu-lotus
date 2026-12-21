@@ -35,7 +35,7 @@ func _ready():
 	Radio.on_coin_inspected.connect(_set_coin_formula_text)
 
 func _reload_money_changed() -> void:
-	coins_label.text = "Coins: " + str(Globals.get_coins())
+	coins_label.text = str(Globals.get_coins())
 	coin_good.value = Globals.progress_to_next_coin()
 	coin_bad.value = -Globals.progress_to_next_coin()
 	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost())
@@ -44,8 +44,8 @@ func _reload_money_changed() -> void:
 	add_x_button.disabled = not Globals.can_afford(_x_cost())
 
 func _set_coin_formula_text(coin: Coin):
-	coin_formula1_text.text = "Front Formula\n" + coin.side_eq_written_1
-	coin_formula2_text.text = "Back Formula\n" + coin.side_eq_written_2
+	coin_formula1_text.text = coin.side_eq_written_1
+	coin_formula2_text.text = coin.side_eq_written_2
 
 func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()
@@ -159,7 +159,7 @@ func _on_buy_coin_pressed() -> void:
 	if Globals.try_buy(cost):
 		Globals.bought_coins += 1
 		cost = _new_coin_cost()
-		buy_coin_text.text = "Cost: " + str(cost) + " Gold"
+		buy_coin_text.text = str(cost)
 		var coin = COIN.instantiate()
 		coin_node.add_child(coin)
 		coin.global_position = Vector3(randf_range(-4, 4), randf_range(3, 6), randf_range(-4, 4))
@@ -175,7 +175,7 @@ func _on_add_one_value_pressed() -> void:
 	if Globals.try_buy(cost):
 		Globals.bought_value += 1
 		cost = _add_value_cost()
-		add_value_text.text = "Cost: " + str(cost) + " Gold"
+		add_value_text.text = str(cost)
 		_upgrade_picked_coins(1, 0, false)
 
 func _x_cost():
@@ -192,7 +192,7 @@ func _on_add_multiplier_pressed() -> void:
 		Globals.try_buy(cost)
 		Globals.bought_mult += 1
 		cost = _mult_value_cost()
-		mult_value_text.text = "Cost: " + str(cost) + " Gold"
+		mult_value_text.text = str(cost)
 
 func _on_add_x_pressed() -> void:
 	if in_shop:
@@ -202,4 +202,4 @@ func _on_add_x_pressed() -> void:
 		Globals.try_buy(cost)
 		Globals.bought_x += 1
 		cost = _x_cost()
-		add_x_text.text = "Cost: " + str(cost) + " Gold"
+		add_x_text.text = str(cost)

@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
 [ext_resource type="Texture2D" uid="uid://r3x7un3pykvt" path="res://Assets/Purchases/AddACoin/AddACoin.svg" id="8_riy1g"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
+[ext_resource type="Texture2D" uid="uid://d23sttqyvuubj" path="res://Assets/Coin.svg" id="9_1n6aw"]
 [ext_resource type="Texture2D" uid="uid://cbl0kcehoyien" path="res://Assets/Purchases/UpOneValue/UpOneValue_new.svg" id="9_nu5vl"]
 [ext_resource type="Texture2D" uid="uid://dwt2i3nvwalc7" path="res://Assets/Purchases/AddX/AddX.svg" id="10_1n6aw"]
 [ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
@@ -131,25 +132,25 @@ theme_override_constants/margin_bottom = 2
 
 [node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin_button", "add_value_button", "add_mult_button", "add_x_button", "buy_coin_text", "add_value_text", "mult_value_text", "add_x_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text")]
 layout_mode = 2
-split_offsets = PackedInt32Array(-1)
+split_offsets = PackedInt32Array(-20)
 drag_nested_intersections = true
-split_offset = -1
+split_offset = -20
 script = ExtResource("1_46yol")
 coins_label = NodePath("LeftZone/TabContainer/CoinsZone/CoinsLabel")
 buy_coin_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin")
 add_value_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue")
 add_mult_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2/AddMultiplier")
 add_x_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2/AddX")
-buy_coin_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/BuyCost")
-add_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/AddCost")
-mult_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/AddMult")
-add_x_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/AddX")
+buy_coin_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/HBoxContainer/BuyCost")
+add_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/HBoxContainer/AddCost")
+mult_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/HBoxContainer/AddMult")
+add_x_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/HBoxContainer/AddX")
 coin_good = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/GoodProgress")
 coin_bad = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/BadProgress")
 coin_node = NodePath("LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins")
 shop_marker_node = NodePath("LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
-coin_formula1_text = NodePath("LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/Label")
-coin_formula2_text = NodePath("LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2/Label2")
+coin_formula1_text = NodePath("LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/VBoxContainer/Label")
+coin_formula2_text = NodePath("LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2/VBoxContainer/Label")
 
 [node name="LeftZone" type="VSplitContainer" parent="UI" unique_id=2119309776]
 layout_mode = 2
@@ -176,12 +177,17 @@ layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "Coin Counter"
 
+[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1321555998]
+layout_mode = 2
+texture = ExtResource("9_1n6aw")
+expand_mode = 2
+stretch_mode = 4
+
 [node name="CoinsLabel" type="Label" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=447562789]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "Coins: 0"
-horizontal_alignment = 1
+text = "0"
 vertical_alignment = 1
 resize_font_to_fit = true
 maximum_font_size = 1025
@@ -190,6 +196,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer" type="Container" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1966253888]
 custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
+size_flags_horizontal = 3
 script = ExtResource("12_6cn7b")
 mode = 1
 aspect_ratio = 0.29
@@ -239,12 +246,14 @@ tab_sizing = 3
 current_tab = 0
 drag_to_rearrange_enabled = true
 tabs_rearrange_group = 0
+tab_0/title = "Screen"
 script = ExtResource("2_8lx3p")
 metadata/_custom_type_script = "uid://d35nyju67u432"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/LeftZone/TabContainer2" unique_id=438437206]
 layout_mode = 2
 metadata/_tab_index = 0
+metadata/_tab_name = "Screen"
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/LeftZone/TabContainer2/HBoxContainer" unique_id=2088482940]
 layout_mode = 2
@@ -397,6 +406,7 @@ text = "2"
 horizontal_alignment = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/TabContainer2/HBoxContainer" unique_id=165053211]
+custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -405,11 +415,24 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel" unique_id=1876264786]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel" unique_id=1978670729]
+layout_mode = 2
+
+[node name="FrontTitle" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/VBoxContainer" unique_id=2036599780]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 28
+text = "Front
+Formula"
+horizontal_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 334
+
+[node name="Label" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/VBoxContainer" unique_id=1876264786]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 28
-text = "Front Formula"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -418,12 +441,25 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Label2" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2" unique_id=63177862]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2" unique_id=960262066]
+layout_mode = 2
+
+[node name="BackTitle" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2/VBoxContainer" unique_id=738677835]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_font_sizes/font_size = 28
+text = "Back
+Formula
+"
+horizontal_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 334
+
+[node name="Label" type="Label" parent="UI/LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel2/VBoxContainer" unique_id=63177862]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 28
-text = "Back Formula
-"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -546,6 +582,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=338306148]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -554,7 +591,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer" unique_id=728861790]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 3.0
+aspect_ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="BuyCoin" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer" unique_id=1219113879]
@@ -564,17 +601,31 @@ texture_normal = ExtResource("8_riy1g")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="BuyCost" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer" unique_id=2110713786]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer" unique_id=2129205888]
 layout_mode = 2
-text = "Cost: 10 Gold"
+
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/HBoxContainer" unique_id=1909108894]
+layout_mode = 2
+texture = ExtResource("9_1n6aw")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="BuyCost" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/HBoxContainer" unique_id=2110713786]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "10"
 label_settings = SubResource("LabelSettings_ddxnu")
-horizontal_alignment = 1
 vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000
 
 [node name="HSeparator" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer" unique_id=709685467]
 layout_mode = 2
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=1606704211]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -583,7 +634,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=207487522]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 3.0
+aspect_ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddOneValue" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2" unique_id=663762070]
@@ -593,16 +644,31 @@ texture_normal = ExtResource("9_nu5vl")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="AddCost" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=2095956491]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=2086282464]
 layout_mode = 2
-text = "Cost: 50 Gold"
+
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/HBoxContainer" unique_id=1019652919]
+layout_mode = 2
+texture = ExtResource("9_1n6aw")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="AddCost" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/HBoxContainer" unique_id=2095956491]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "50"
 label_settings = SubResource("LabelSettings_ddxnu")
-horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000
 
 [node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=356077486]
 layout_mode = 2
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=815775135]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -611,7 +677,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=1289533714]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 3.0
+aspect_ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
@@ -621,16 +687,31 @@ texture_normal = ExtResource("10_1n6aw")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="AddX" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=185234626]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=1134195701]
 layout_mode = 2
-text = "Cost: 20 Gold"
+
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/HBoxContainer" unique_id=926933907]
+layout_mode = 2
+texture = ExtResource("9_1n6aw")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="AddX" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/HBoxContainer" unique_id=185234626]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "20"
 label_settings = SubResource("LabelSettings_ddxnu")
-horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000
 
 [node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=708556554]
 layout_mode = 2
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=1181102734]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -639,7 +720,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=999479650]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 3.0
+aspect_ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddMultiplier" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2" unique_id=160854109]
@@ -649,11 +730,25 @@ texture_normal = ExtResource("11_riy1g")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="AddMult" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=326279463]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=400100474]
 layout_mode = 2
-text = "Cost: 200 Gold"
+
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/HBoxContainer" unique_id=116674162]
+layout_mode = 2
+texture = ExtResource("9_1n6aw")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="AddMult" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/HBoxContainer" unique_id=326279463]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "200"
 label_settings = SubResource("LabelSettings_ddxnu")
-horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000
 
 [node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=180963645]
 layout_mode = 2
