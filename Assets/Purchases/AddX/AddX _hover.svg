@@ -1,0 +1,27 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 485 255" width="485" height="255">
+	<defs>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m166.29 153.09l6.51-58.31 53.6-43.06 61.89 13.68 20.86 63.69-30.27 55.17-59.44 12.34z"/>
+		</clipPath>
+	</defs>
+	<style>
+		.s0 { fill: #f0c74a } 
+		.s1 { fill: #c28300 } 
+	</style>
+	<g id="Layer 1">
+		<path id="Shape 2" fill-rule="evenodd" class="s0" d="m331.26 149.41l-6.67 23.33-22.85-1.19 1.66 15.24 19.76 3.8 2.38 18.57 13.81 5.24 4.28-21.43 22.38-6.18 4.29-13.1h-25.24l0.48-23.57z"/>
+		<path id="Shape 3" fill-rule="evenodd" class="s0" d="m107.04 50.48l4.1 18.56 60.19-6.05 2.54-11.63z"/>
+		<path id="Shape 4" fill-rule="evenodd" class="s0" d="m287.74 97.11l43.38-8.94 35.77 45.36-15.12-58.51 6.31 0.14 28 82.69-59.16-41.81-24.06 12.76z"/>
+		<path id="Shape 5" fill-rule="evenodd" class="s0" d="m320.05 73.15l71.83 12.96-30.04-54.6z"/>
+		<path id="Shape 6" fill-rule="evenodd" class="s1" d="m175.59 106.61l-34.85 26.36-49.89-42.81 1.23 79.61 19.11 3.19-9.38-57.5 38.57 41.75 34.5-13.09z"/>
+		<path id="Shape 7" fill-rule="evenodd" class="s1" d="m68.38 157.39l76.78 16.98-38.23 40.16z"/>
+		<path id="Shape 8" fill-rule="evenodd" class="s1" d="m166.29 153.09l6.51-58.31 53.6-43.06 61.89 13.68 20.86 63.69-30.27 55.17-59.44 12.34z"/>
+		<g id="&lt;Clip Group&gt;" clip-path="url(#cp1)">
+			<path id="Shape 9" fill-rule="evenodd" class="s0" d="m172.92 168.6l9.5-66.5 50.66-41 67.84 15.84-5.22-26.12-70.2-24.89-68.76 53.06-13.32 59.75z"/>
+		</g>
+		<path id="Shape 11" fill-rule="evenodd" class="s0" d="m245.21 141.87l6.94 28.83 24.22 0.33z"/>
+		<path id="Shape 10" fill-rule="evenodd" class="s0" d="m203.87 99.11l25.71 0.77 6.96 30.74z"/>
+		<path id="Shape 12" fill-rule="evenodd" class="s0" d="m191.3 144.35l22.05 9.19 60.69-57.97 20.12 25.77-20.37-7.43-60.56 59.57z"/>
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m0 0v75l30 25-30 5v150h485v-115l-30-60 30-80zm60 25l365-5-10 95 35 20-15 90-400 10-15-115 45-10-30-50z"/>
+	</g>
+</svg>

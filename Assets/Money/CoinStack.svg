@@ -1,0 +1,60 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 288" width="96" height="288">
+	<defs>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-44,0,0,-20.167,56,72)">
+			<stop offset="0" stop-color="#c28300"/>
+			<stop offset="0" stop-color="#f0c74a"/>
+			<stop offset="1" stop-color="#f0c74a"/>
+			<stop offset="1" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g2" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-4,-96,191.761,-7.99,56,102)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g3" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-44,0,0,-27.5,56,159.273)">
+			<stop offset="0" stop-color="#c28300"/>
+			<stop offset="0" stop-color="#f0c74a"/>
+			<stop offset="1" stop-color="#f0c74a"/>
+			<stop offset="1" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g4" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-4,-96,191.761,-7.99,56,182)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g5" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-44,0,0,-34.833,56,246.545)">
+			<stop offset="0" stop-color="#c28300"/>
+			<stop offset="0" stop-color="#f0c74a"/>
+			<stop offset="1" stop-color="#f0c74a"/>
+			<stop offset="1" stop-color="#c28300"/>
+		</linearGradient>
+		<linearGradient id="g6" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-4,-96,191.761,-7.99,56,262)">
+			<stop offset=".5" stop-color="#f0c74a"/>
+			<stop offset=".5" stop-color="#c28300"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: url(#g1) } 
+		.s1 { fill: url(#g2) } 
+		.s2 { fill: url(#g3) } 
+		.s3 { fill: url(#g4) } 
+		.s4 { fill: none;stroke: #c28300;stroke-linecap: square;stroke-miterlimit:100;stroke-width: 4 } 
+		.s5 { fill: url(#g5) } 
+		.s6 { fill: url(#g6) } 
+	</style>
+	<g id="Layer 1">
+		<g id="Layer 1">
+			<path id="Shape 3" fill-rule="evenodd" class="s0" d="m0 56l96-4v16l-12 20-28 8-44-8-12-16z"/>
+			<path id="Shape 2" fill-rule="evenodd" class="s1" d="m56 80l-44-8-12-16 12-14.31 24-9 40 2.25 20 17.06-12 20z"/>
+		</g>
+		<g id="Layer 1">
+			<path id="Shape 3" fill-rule="evenodd" class="s2" d="m0 136l96-4v32l-12 20-28 8-44-8-12-16z"/>
+			<path id="Shape 2" fill-rule="evenodd" class="s3" d="m56 160l-44-8-12-16 12-14.31 24-9 40 2.25 20 17.06-12 20z"/>
+			<path id="Shape 4" fill-rule="evenodd" class="s4" d="m12 168l44 8"/>
+		</g>
+		<g id="Layer 1">
+			<path id="Shape 3" fill-rule="evenodd" class="s5" d="m0 216l96-4v48l-12 20-28 8-44-8-12-16z"/>
+			<path id="Shape 2" fill-rule="evenodd" class="s6" d="m56 240l-44-8-12-16 12-14.31 24-9 40 2.25 20 17.06-12 20z"/>
+			<path id="Shape 4" fill-rule="evenodd" class="s4" d="m12 264l44 8"/>
+			<path id="Shape 4 copy" fill-rule="evenodd" class="s4" d="m12 248l44 8"/>
+		</g>
+	</g>
+</svg>

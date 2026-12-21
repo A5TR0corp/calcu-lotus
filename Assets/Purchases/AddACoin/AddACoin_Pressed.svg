@@ -1,24 +1,40 @@
-<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 128" width="384" height="128">
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 485 255" width="485" height="255">
 	<defs>
-		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-75.119,-75.119,77.328,-77.328,230.498,100.622)">
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(99.025,105.685,-117.125,109.744,55.159,129.898)">
 			<stop offset=".5" stop-color="#f0c74a"/>
 			<stop offset=".5" stop-color="#c28300"/>
 		</linearGradient>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp1">
+			<path d="m245.16 28.49l27.47 6.4 1.77 31.44-44.16 69.51-31.35 6.89-10.87-25.26 18.98-52.47z"/>
+		</clipPath>
+		<clipPath clipPathUnits="userSpaceOnUse" id="cp2">
+			<path d="m340.17 15.56l0.82 63.97 45.08 18.75 22.2-28.68 2.76-53.49z"/>
+		</clipPath>
 	</defs>
 	<style>
 		.s0 { fill: #f0c74a } 
 		.s1 { fill: url(#g1) } 
+		.s2 { fill: #c28300 } 
 	</style>
 	<g id="Layer 1">
-		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m372 4l-7.5 120h-352.5v-82.5h7.5l-7.5-7.5v-30zm-7.5 7.5l-15 101.25-326.25 3.75-3.75-67.5h15l-15-15 3.75-18.75z"/>
-		<path id="Shape 2" fill-rule="evenodd" class="s1" d="m199.5 109l-41.25-15-11.25-30 11.25-30 22.5-15 37.5 3.75 18.75 33.75-11.25 37.5z"/>
-		<path id="Shape 3 copy" fill-rule="evenodd" class="s0" d="m165.75 64l-7.5-1.88-1.88-15-15-1.87-1.87-7.5 16.88-1.88 1.87-15 7.5-1.87 1.88 16.88 20.62 1.87-7.5 7.5-13.13 1.88z"/>
-		<path id="Shape 3" fill-rule="evenodd" class="s0" d="m120.75 94v11.25h-90v-15z"/>
-		<path id="Shape 3 copy 2" fill-rule="evenodd" class="s0" d="m124.5 75.25v15l-90-3.75v-7.5z"/>
-		<path id="Shape 3 copy 3" fill-rule="evenodd" class="s0" d="m120.75 60.25v11.25l-90 3.75v-11.25z"/>
-		<path id="Shape 3 copy 4" fill-rule="evenodd" class="s0" d="m343.88 94v11.25h-90v-15z"/>
-		<path id="Shape 3 copy 5" fill-rule="evenodd" class="s0" d="m345.75 79v11.25l-90-3.75v-7.5z"/>
-		<path id="Shape 3 copy 6" fill-rule="evenodd" class="s0" d="m345.75 64v11.25h-90v-15z"/>
-		<path id="Shape 3 copy 7" fill-rule="evenodd" class="s0" d="m349.5 45.25v15l-90-3.75v-7.5z"/>
+		<path id="Shape 2" fill-rule="evenodd" class="s0" d="m116.45 48.85l-2.81 20.63-38.91-0.22 11.72 19.87 28.4-0.92 8.84 32.13 19.26 8.61-1.6-35.48 23.75-1.22 17.82-21.85-42.03 1.45-7.61-37.31z"/>
+		<path id="Shape 3" fill-rule="evenodd" class="s1" d="m50 140l-2.55 25 117.55-15v-15zm5 30v10l120 10-5-27.83zm-10 20l5 30 107.4-5-0.43-15z"/>
+		<path id="Shape 7" fill-rule="evenodd" class="s2" d="m204.74 240.28l-0.75-45.07 35.18-19.96 29.47 33.51 14.03 31.14z"/>
+		<path id="Shape 8" fill-rule="evenodd" class="s2" d="m348.03 213.28l-10.22-25.2 32.8-59.77 24.84 0.11 37.79 36.96-12.83 44.57-37.08 14.62z"/>
+		<path id="Shape 9" fill-rule="evenodd" class="s2" d="m299.42 201.51l33.36-27.51-32.64-85.86-31.26-4.64-31.25 51.7 38.62 57.4z"/>
+		<path id="Shape 4 copy 2" fill-rule="evenodd" class="s2" d="m253.16 33.49l27.47 6.4 1.77 31.44-44.16 69.51-31.35 6.89-10.87-25.26 18.98-52.47z"/>
+		<g id="Clip-Path: &lt;Clip Group&gt;" clip-path="url(#cp1)">
+			<g id="&lt;Clip Group&gt;">
+				<path id="Shape 4" fill-rule="evenodd" class="s0" d="m253.16 33.49l27.47 6.4 1.77 31.44-44.16 69.51-31.35 6.89-10.87-25.26 18.98-52.47z"/>
+			</g>
+		</g>
+		<path id="Shape 5" fill-rule="evenodd" class="s0" d="m297.22 109.05l48.64-26.93 40.25 26.64 7.53 45.17-28 34.87-48.29 3.04-32.78-38.54z"/>
+		<path id="Shape 6 copy 2" fill-rule="evenodd" class="s0" d="m332.17 10.56l0.82 63.97 45.08 18.75 22.2-28.68 2.76-53.49z"/>
+		<g id="Clip-Path: &lt;Clip Group&gt;" clip-path="url(#cp2)">
+			<g id="&lt;Clip Group&gt;">
+				<path id="Shape 6" fill-rule="evenodd" class="s2" d="m332.17 10.56l0.82 63.97 45.08 18.75 22.2-28.68 2.76-53.49z"/>
+			</g>
+		</g>
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m10 10v60l30 35-30 5v135h465v-105l-30-50 30-80zm50 15l365-5-10 95 35 20-15 90-400 10-15-115 45-10-30-50z"/>
 	</g>
 </svg>

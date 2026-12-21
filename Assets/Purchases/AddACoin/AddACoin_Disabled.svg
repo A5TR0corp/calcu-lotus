@@ -1,18 +1,12 @@
-<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 128" width="384" height="128">
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 485 255" width="485" height="255">
 	<style>
 		.s0 { fill: #c28300 } 
 	</style>
 	<g id="Layer 1">
-		<g id="Folder 1">
-			<path id="Shape 1" fill-rule="evenodd" class="s0" d="m364.96 2.97l-5.22 116.11-340.7 5.95-1.39-79.74 7.25-0.13-7.38-7.12-0.51-28.99zm-7.12 7.37l-12.79 98.11-315.26 9.13-4.76-65.17 14.49-0.26-14.75-14.24 3.31-18.19z"/>
-			<path id="Shape 2" fill-rule="evenodd" class="s0" d="m200.01 107.37l-40.12-13.81-11.38-28.8 10.36-29.19 21.5-14.87 36.31 2.99 18.69 32.3-10.24 36.44z"/>
-			<path id="Shape 3" fill-rule="evenodd" class="s0" d="m123.64 94.2l0.19 10.87-86.99 1.52-0.25-14.5z"/>
-			<path id="Shape 3 copy 2" fill-rule="evenodd" class="s0" d="m126.95 76.01l0.25 14.5-87.05-2.11-0.12-7.25z"/>
-			<path id="Shape 3 copy 3" fill-rule="evenodd" class="s0" d="m123.07 61.58l0.19 10.87-86.92 5.14-0.19-10.87z"/>
-			<path id="Shape 3 copy 4" fill-rule="evenodd" class="s0" d="m339.3 90.43l0.19 10.88-86.99 1.52-0.25-14.5z"/>
-			<path id="Shape 3 copy 5" fill-rule="evenodd" class="s0" d="m340.86 75.9l0.19 10.88-87.05-2.11-0.13-7.25z"/>
-			<path id="Shape 3 copy 6" fill-rule="evenodd" class="s0" d="m340.6 61.41l0.19 10.87-86.98 1.52-0.26-14.5z"/>
-			<path id="Shape 3 copy 7" fill-rule="evenodd" class="s0" d="m343.91 43.22l0.25 14.5-87.05-2.11-0.12-7.25z"/>
-		</g>
+		<path id="Shape 2" fill-rule="evenodd" class="s0" d="m116.45 48.85l-2.81 20.63-38.91-0.22 11.72 19.87 28.4-0.92 8.84 32.13 19.26 8.61-1.6-35.48 23.75-1.22 17.82-21.85-42.03 1.45-7.61-37.31z"/>
+		<path id="Shape 3" fill-rule="evenodd" class="s0" d="m50 140l-2.55 25 117.55-15v-15zm5 30v10l120 10-5-27.83zm-10 20l5 30 107.4-5-0.43-15z"/>
+		<path id="Shape 4 copy 2" fill-rule="evenodd" class="s0" d="m253.16 33.49l27.47 6.4 1.77 31.44-44.16 69.51-31.35 6.89-10.87-25.26 18.98-52.47z"/>
+		<path id="Shape 5" fill-rule="evenodd" class="s0" d="m297.22 109.05l48.64-26.93 40.25 26.64 7.53 45.17-28 34.87-48.29 3.04-32.78-38.54z"/>
+		<path id="Shape 1" fill-rule="evenodd" class="s0" d="m10 10v60l30 35-30 5v135h465v-105l-30-50 30-80zm50 15l365-5-10 95 35 20-15 90-400 10-15-115 45-10-30-50z"/>
 	</g>
 </svg>

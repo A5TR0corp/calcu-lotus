@@ -12,14 +12,23 @@
 [ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
 [ext_resource type="Texture2D" uid="uid://cerxvpmbwjm1r" path="res://Assets/FrontSide.svg" id="8_3feei"]
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
-[ext_resource type="Texture2D" uid="uid://r3x7un3pykvt" path="res://Assets/Purchases/AddACoin/AddACoin.svg" id="8_riy1g"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
 [ext_resource type="Texture2D" uid="uid://d23sttqyvuubj" path="res://Assets/Coin.svg" id="9_1n6aw"]
 [ext_resource type="Texture2D" uid="uid://dfhl51awqkd7g" path="res://Assets/BackSide.svg" id="9_elx8h"]
-[ext_resource type="Texture2D" uid="uid://cbl0kcehoyien" path="res://Assets/Purchases/UpOneValue/UpOneValue_new.svg" id="9_nu5vl"]
-[ext_resource type="Texture2D" uid="uid://dwt2i3nvwalc7" path="res://Assets/Purchases/AddX/AddX.svg" id="10_1n6aw"]
+[ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_Normal.svg" id="11_ddxnu"]
 [ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
 [ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
+[ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_Pressed.svg" id="12_8mj1i"]
+[ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_Hovered.svg" id="13_g8uv5"]
+[ext_resource type="Texture2D" uid="uid://dvx47pva0daa6" path="res://Assets/Purchases/AddACoin/AddACoin_Disabled.svg" id="14_yd8v3"]
+[ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_normal.svg" id="15_yd8v3"]
+[ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_pressed.svg" id="16_brux8"]
+[ext_resource type="Texture2D" uid="uid://cmcopyn1a3sro" path="res://Assets/Purchases/UpOneValue/UpOneValue_hover.svg" id="17_i0loa"]
+[ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_disabled.svg" id="18_5uigb"]
+[ext_resource type="Texture2D" uid="uid://buph4c54bm37m" path="res://Assets/Purchases/AddX/AddX_normal.svg" id="19_5uigb"]
+[ext_resource type="Texture2D" uid="uid://ci8pkkp6w8mqf" path="res://Assets/Purchases/AddX/AddX_pressed.svg" id="20_lxqjq"]
+[ext_resource type="Texture2D" uid="uid://dav6ff20naei6" path="res://Assets/Purchases/AddX/AddX _hover.svg" id="21_wn6jy"]
+[ext_resource type="Texture2D" uid="uid://bvgsfal10plce" path="res://Assets/Purchases/AddX/AddX_disabled.svg" id="22_e2tf5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de23q"]
 content_margin_left = 0.0
@@ -592,7 +601,10 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="BuyCoin" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer" unique_id=1219113879]
 layout_mode = 2
 tooltip_text = "Buy a Coin"
-texture_normal = ExtResource("8_riy1g")
+texture_normal = ExtResource("11_ddxnu")
+texture_pressed = ExtResource("12_8mj1i")
+texture_hover = ExtResource("13_g8uv5")
+texture_disabled = ExtResource("14_yd8v3")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -636,7 +648,10 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 layout_mode = 2
 tooltip_text = "Upgrade the value of
 a coins side by 1"
-texture_normal = ExtResource("9_nu5vl")
+texture_normal = ExtResource("15_yd8v3")
+texture_pressed = ExtResource("16_brux8")
+texture_hover = ExtResource("17_i0loa")
+texture_disabled = ExtResource("18_5uigb")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -679,7 +694,10 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
 layout_mode = 2
 tooltip_text = "Add x to a coin"
-texture_normal = ExtResource("10_1n6aw")
+texture_normal = ExtResource("19_5uigb")
+texture_pressed = ExtResource("20_lxqjq")
+texture_hover = ExtResource("21_wn6jy")
+texture_disabled = ExtResource("22_e2tf5")
 ignore_texture_size = true
 stretch_mode = 5
 
