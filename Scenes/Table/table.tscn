@@ -21,10 +21,10 @@
 [ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_Pressed.svg" id="12_8mj1i"]
 [ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_Hovered.svg" id="13_g8uv5"]
 [ext_resource type="Texture2D" uid="uid://dvx47pva0daa6" path="res://Assets/Purchases/AddACoin/AddACoin_Disabled.svg" id="14_yd8v3"]
-[ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_normal.svg" id="15_yd8v3"]
-[ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_pressed.svg" id="16_brux8"]
+[ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_Normal.svg" id="15_yd8v3"]
+[ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_Pressed.svg" id="16_brux8"]
 [ext_resource type="Texture2D" uid="uid://cmcopyn1a3sro" path="res://Assets/Purchases/UpOneValue/UpOneValue_hover.svg" id="17_i0loa"]
-[ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_disabled.svg" id="18_5uigb"]
+[ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_Disabled.svg" id="18_5uigb"]
 [ext_resource type="Texture2D" uid="uid://buph4c54bm37m" path="res://Assets/Purchases/AddX/AddX_normal.svg" id="19_5uigb"]
 [ext_resource type="Texture2D" uid="uid://ci8pkkp6w8mqf" path="res://Assets/Purchases/AddX/AddX_pressed.svg" id="20_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://dav6ff20naei6" path="res://Assets/Purchases/AddX/AddX _hover.svg" id="21_wn6jy"]
@@ -81,7 +81,7 @@ shader_parameter/scanline_multiplier = 0.08
 shader_parameter/scanline_speed = -4.0
 
 [sub_resource type="Gradient" id="Gradient_q1js6"]
-offsets = PackedFloat32Array(0, 0.22859116, 1)
+offsets = PackedFloat32Array(0, 0.17837837, 1)
 colors = PackedColorArray(0.34830204, 0.24778521, 0.09742954, 1, 0.82217526, 0.6233287, 0.3369487, 1, 0.9508831, 0.7926821, 0.6830124, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_d0u6y"]
@@ -93,20 +93,22 @@ domain_warp_type = 2
 domain_warp_amplitude = 15.515
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q1js6"]
-width = 2048
-height = 256
+width = 1024
+height = 128
+generate_mipmaps = false
 noise = SubResource("FastNoiseLite_d0u6y")
 color_ramp = SubResource("Gradient_q1js6")
 seamless = true
 bump_strength = 2.5
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_57qmd"]
-width = 2048
-height = 256
+width = 1024
+height = 128
+generate_mipmaps = false
 noise = SubResource("FastNoiseLite_d0u6y")
 seamless = true
 as_normal_map = true
-bump_strength = 2.5
+bump_strength = 1.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
 albedo_color = Color(0.19585535, 0.1302627, 0.04646673, 1)
