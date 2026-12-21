@@ -199,7 +199,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("12_6cn7b")
 mode = 1
-aspect_ratio = 0.29
+ratio = 0.29
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/TabContainer/CoinsZone/FitContainer" unique_id=1043972929]
@@ -591,7 +591,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer" unique_id=728861790]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 1.902
+ratio = 1.9020000000000001
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="BuyCoin" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer" unique_id=1219113879]
@@ -634,7 +634,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2" unique_id=207487522]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 1.902
+ratio = 1.9020000000000001
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddOneValue" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2" unique_id=663762070]
@@ -677,7 +677,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3" unique_id=1289533714]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 1.902
+ratio = 1.9020000000000001
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddX" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2" unique_id=1233715527]
@@ -720,7 +720,7 @@ metadata/_edit_use_anchors_ = true
 [node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4" unique_id=999479650]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
-aspect_ratio = 1.902
+ratio = 1.9020000000000001
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
 [node name="AddMultiplier" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2" unique_id=160854109]
