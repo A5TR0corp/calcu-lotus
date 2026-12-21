@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dav6ff20naei6"
-path="res://.godot/imported/AddX _hover.svg-3e494acb9422c3475e8e31610fce7a34.ctex"
+uid="uid://cmcn5faub0elo"
+path="res://.godot/imported/focus.svg-0b253270f57d30cc15f2e58c7bc79825.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Purchases/AddX/AddX _hover.svg"
-dest_files=["res://.godot/imported/AddX _hover.svg-3e494acb9422c3475e8e31610fce7a34.ctex"]
+source_file="res://Assets/Purchases/focus.svg"
+dest_files=["res://.godot/imported/focus.svg-0b253270f57d30cc15f2e58c7bc79825.ctex"]
 
 [params]
 
