@@ -6,12 +6,14 @@ extends Control
 @export var add_value_button: TextureButton
 @export var add_mult_button: TextureButton
 @export var add_x_button: TextureButton
+@export var add_luck_button: TextureButton
 @export var sine_wave_button: Button
 @export var cosine_wave_button: Button
 @export var buy_coin_text: Label
 @export var add_value_text: Label
 @export var mult_value_text: Label
 @export var add_x_text: Label
+@export var add_luck_text: Label
 @export var sine_wave_text: Label
 @export var cosine_wave_text: Label
 @export var sine_wave_timer: Timer
@@ -30,7 +32,9 @@ var shop_markers: Array:
 	get():
 		return shop_marker_node.get_children()
 var sine_wave_wait: int = 120
+var sine_wave_push: float = 1
 var cosine_wave_wait: int = 60
+var cosine_wave_push: float = -1
 
 var chosen_coins: Array[Coin]
 var original_pos: Array[Vector3]
@@ -65,6 +69,7 @@ func _reload_button_state() -> void:
 	add_value_button.disabled = not Globals.can_afford(_add_value_cost(), true) or in_shop
 	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost(), false) or not _check_upgrade(0.5, false) or in_shop
 	add_x_button.disabled = not Globals.can_afford(_x_cost(), false) or not _check_upgrade(1, true) or in_shop
+	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
 	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), true)
 	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), false)
 
@@ -242,7 +247,7 @@ func _on_add_x_pressed() -> void:
 		_reload_button_state()
 
 func _sine_wave_cost():
-	return ceili((Globals.bought_sine**5.2) + 60)
+	return ceili((Globals.bought_sine**5.2) + 100)
 
 func _on_sine_wave_ability_pressed() -> void:
 	var cost: int = _sine_wave_cost()
@@ -251,11 +256,14 @@ func _on_sine_wave_ability_pressed() -> void:
 		if Globals.bought_sine == 0:
 			sine_wave_timer.start(sine_wave_wait)
 			sine_wave_progress.max_value = sine_wave_wait
-			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")"
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")\n
+			Also increases the stength of the push by 0.1 \n(current strength: " + str(sine_wave_push) + ")"
 			_on_sine_wave_timer_timeout()
 		else:
 			sine_wave_wait -= 5
-			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")"
+			sine_wave_push += 0.1
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")\n
+			Also increases the stength of the push by 0.1 \n(current strength: " + str(sine_wave_push) + ")"
 			sine_wave_timer.wait_time = sine_wave_wait
 			sine_wave_progress.max_value = sine_wave_wait
 			if sine_wave_timer.time_left > sine_wave_progress.max_value:
@@ -268,13 +276,13 @@ func _on_sine_wave_ability_pressed() -> void:
 func _on_sine_wave_timer_timeout() -> void:
 	var coins: Array = coin_node.get_children()
 	for coin: Coin in coins:
-		get_tree().create_timer((coin.global_position.x + 2) / 3).timeout.connect(
+		get_tree().create_timer(((coin.global_position.x / 5) + 2) / 2).timeout.connect(
 			func():
-				coin.try_flip(Vector3(1, 0, 0))
+				coin.try_flip(Vector3(sine_wave_push, 0, 0))
 		)
 
 func _cosine_wave_cost():
-	return ceili((Globals.bought_cosine**4.6) + 20)
+	return ceili((Globals.bought_cosine**4.6) + 60)
 
 func _on_cosine_wave_ability_pressed() -> void:
 	var cost: int = _cosine_wave_cost()
@@ -300,7 +308,19 @@ func _on_cosine_wave_ability_pressed() -> void:
 func _on_cosine_wave_timer_timeout() -> void:
 	var coins: Array = coin_node.get_children()
 	for coin: Coin in coins:
-		get_tree().create_timer(abs(coin.global_position.x - 2) / 3).timeout.connect(
+		get_tree().create_timer(abs((coin.global_position.x / 5) - 2) / 2).timeout.connect(
 			func():
-				coin.try_flip(Vector3(-1, 0, 0))
+				coin.try_flip(Vector3(cosine_wave_push, 0, 0))
 		)
+
+func _luck_cost():
+	return ceili(((1.6*Globals.luck)**3) + 30)
+
+func _on_add_luck_button_pressed() -> void:
+	var cost = _luck_cost()
+	if Globals.can_afford(cost, true):
+		Globals.try_buy(cost, true)
+		Globals.luck += 1
+		cost = _luck_cost()
+		add_luck_text.text = str(cost)
+		_reload_button_state()

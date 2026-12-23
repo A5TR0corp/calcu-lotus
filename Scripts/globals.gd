@@ -35,6 +35,8 @@ static func get_coins(angel: bool) -> int:
 	else:
 		return floori(_devil_coins) if _devil_coins > 0 else ceili(_devil_coins)
 
+static var luck: int = 0
+
 static var bought_coins: int = 0
 static var bought_value: int = 0
 static var bought_x: int = 0

@@ -116,12 +116,12 @@ func cash_out():
 		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 5, global_position.z / 5, [added_value_1, multiplied_value_1])
 	else:
 		v = RPNFormula.from_string(side_eq_2).compute(global_position.x / 5, global_position.z / 5, [added_value_2, multiplied_value_2])
-	streak.append(v)
+	streak.append(side1)
 	var streakMult: float = (streak_bonus ** (streak.count(streak[0]) - 1))
 	if streak.size() > 0 and streak.count(streak[0]) == streak.size():
 		v *= streakMult
 	else: 
-		streak = [v]
+		streak = [side1]
 		streakMult = (streak_bonus ** (streak.count(streak[0]) - 1))
 	_make_streak_text(streakMult)
 	if side1:
@@ -136,8 +136,8 @@ func try_flip(bias: Vector3):
 	if shop:
 		return
 	
-	var bias_x = bias.x
-	var bias_y = bias.y
+	var bias_x = bias.x + Globals.luck / 100.0
+	var bias_y = bias.y + Globals.luck / 100.0
 	var bias_z = bias.z
 	
 	if stopped:
