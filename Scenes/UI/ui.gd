@@ -1,16 +1,27 @@
 extends Control
 
-@export var coins_label: Label
+@export var angel_coins_label: Label
+@export var devil_coins_label: Label
 @export var buy_coin_button: TextureButton
 @export var add_value_button: TextureButton
 @export var add_mult_button: TextureButton
 @export var add_x_button: TextureButton
+@export var sine_wave_button: Button
+@export var cosine_wave_button: Button
 @export var buy_coin_text: Label
 @export var add_value_text: Label
 @export var mult_value_text: Label
 @export var add_x_text: Label
-@export var coin_good: Range
-@export var coin_bad: Range
+@export var sine_wave_text: Label
+@export var cosine_wave_text: Label
+@export var sine_wave_timer: Timer
+@export var cosine_wave_timer: Timer
+@export var sine_wave_progress: ProgressBar
+@export var cosine_wave_progress: ProgressBar
+@export var angel_coin_good: Range
+@export var angel_coin_bad: Range
+@export var devil_coin_good: Range
+@export var devil_coin_bad: Range
 @export var coin_node: Node3D
 @export var shop_marker_node: Node
 @export var coin_formula1_text: Label
@@ -18,6 +29,8 @@ extends Control
 var shop_markers: Array:
 	get():
 		return shop_marker_node.get_children()
+var sine_wave_wait: int = 120
+var cosine_wave_wait: int = 60
 
 var chosen_coins: Array[Coin]
 var original_pos: Array[Vector3]
@@ -34,17 +47,26 @@ func _ready():
 	Radio.money_changed.connect(_reload_money_changed)
 	Radio.on_coin_inspected.connect(_set_coin_formula_text)
 
+func _process(_delta: float) -> void:
+	sine_wave_progress.value = sine_wave_timer.time_left
+	cosine_wave_progress.value = cosine_wave_timer.time_left
+
 func _reload_money_changed() -> void:
-	coins_label.text = str(Globals.get_coins())
-	coin_good.value = Globals.progress_to_next_coin()
-	coin_bad.value = -Globals.progress_to_next_coin()
+	angel_coins_label.text = str(Globals.get_coins(true))
+	angel_coin_good.value = Globals.progress_to_next_coin(true)
+	angel_coin_bad.value = -Globals.progress_to_next_coin(true)
+	devil_coins_label.text = str(Globals.get_coins(false))
+	devil_coin_good.value = Globals.progress_to_next_coin(false)
+	devil_coin_bad.value = -Globals.progress_to_next_coin(false)
 	_reload_button_state()
 
 func _reload_button_state() -> void:
-	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost()) or in_shop
-	add_value_button.disabled = not Globals.can_afford(_add_value_cost()) or in_shop
-	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost()) or not _check_upgrade(0.5, false) or in_shop
-	add_x_button.disabled = not Globals.can_afford(_x_cost()) or not _check_upgrade(1, true) or in_shop
+	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost(), true) or in_shop
+	add_value_button.disabled = not Globals.can_afford(_add_value_cost(), true) or in_shop
+	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost(), false) or not _check_upgrade(0.5, false) or in_shop
+	add_x_button.disabled = not Globals.can_afford(_x_cost(), false) or not _check_upgrade(1, true) or in_shop
+	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), true)
+	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), false)
 
 func _set_coin_formula_text(coin: Coin):
 	coin_formula1_text.text = coin.side_eq_written_1
@@ -167,7 +189,7 @@ func _on_buy_coin_pressed() -> void:
 	if in_shop:
 		return
 	var cost: int = _new_coin_cost()
-	if Globals.try_buy(cost):
+	if Globals.try_buy(cost, true):
 		Globals.bought_coins += 1
 		cost = _new_coin_cost()
 		buy_coin_text.text = str(cost)
@@ -184,7 +206,7 @@ func _on_add_one_value_pressed() -> void:
 	if in_shop:
 		return
 	var cost: int = _add_value_cost()
-	if Globals.try_buy(cost):
+	if Globals.try_buy(cost, true):
 		Globals.bought_value += 1
 		cost = _add_value_cost()
 		add_value_text.text = str(cost)
@@ -198,8 +220,8 @@ func _on_add_multiplier_pressed() -> void:
 	if in_shop:
 		return
 	var cost: int = _mult_value_cost()
-	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 0.5, false):
-		Globals.try_buy(cost)
+	if Globals.can_afford(cost, false) and _upgrade_picked_coins(0, 0.5, false):
+		Globals.try_buy(cost, false)
 		Globals.bought_mult += 1
 		cost = _mult_value_cost()
 		mult_value_text.text = str(cost)
@@ -212,9 +234,73 @@ func _on_add_x_pressed() -> void:
 	if in_shop:
 		return
 	var cost: int = _x_cost()
-	if Globals.can_afford(cost) and _upgrade_picked_coins(0, 1, true):
-		Globals.try_buy(cost)
+	if Globals.can_afford(cost, false) and _upgrade_picked_coins(0, 1, true):
+		Globals.try_buy(cost, false)
 		Globals.bought_x += 1
 		cost = _x_cost()
 		add_x_text.text = str(cost)
 		_reload_button_state()
+
+func _sine_wave_cost():
+	return ceili((Globals.bought_sine**5.2) + 60)
+
+func _on_sine_wave_ability_pressed() -> void:
+	var cost: int = _sine_wave_cost()
+	if Globals.can_afford(cost, true):
+		Globals.try_buy(cost, true)
+		if Globals.bought_sine == 0:
+			sine_wave_timer.start(sine_wave_wait)
+			sine_wave_progress.max_value = sine_wave_wait
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")"
+			_on_sine_wave_timer_timeout()
+		else:
+			sine_wave_wait -= 5
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")"
+			sine_wave_timer.wait_time = sine_wave_wait
+			sine_wave_progress.max_value = sine_wave_wait
+			if sine_wave_timer.time_left > sine_wave_progress.max_value:
+				sine_wave_timer.start()
+		Globals.bought_sine += 1
+		cost = _sine_wave_cost()
+		sine_wave_text.text = str(cost)
+		_reload_button_state()
+
+func _on_sine_wave_timer_timeout() -> void:
+	var coins: Array = coin_node.get_children()
+	for coin: Coin in coins:
+		get_tree().create_timer((coin.global_position.x + 2) / 3).timeout.connect(
+			func():
+				coin.try_flip(Vector3(1, 0, 0))
+		)
+
+func _cosine_wave_cost():
+	return ceili((Globals.bought_cosine**4.6) + 20)
+
+func _on_cosine_wave_ability_pressed() -> void:
+	var cost: int = _cosine_wave_cost()
+	if Globals.can_afford(cost, false):
+		Globals.try_buy(cost, false)
+		if Globals.bought_cosine == 0:
+			cosine_wave_timer.start(cosine_wave_wait)
+			cosine_wave_progress.max_value = cosine_wave_wait
+			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(cosine_wave_wait) + ")"
+			_on_cosine_wave_timer_timeout()
+		else:
+			cosine_wave_wait -= 3
+			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(cosine_wave_wait) + ")"
+			cosine_wave_timer.wait_time = cosine_wave_wait
+			cosine_wave_progress.max_value = cosine_wave_wait
+			if cosine_wave_timer.time_left > cosine_wave_progress.max_value:
+				cosine_wave_timer.start()
+		Globals.bought_cosine += 1
+		cost = _cosine_wave_cost()
+		cosine_wave_text.text = str(cost)
+		_reload_button_state()
+
+func _on_cosine_wave_timer_timeout() -> void:
+	var coins: Array = coin_node.get_children()
+	for coin: Coin in coins:
+		get_tree().create_timer(abs(coin.global_position.x - 2) / 3).timeout.connect(
+			func():
+				coin.try_flip(Vector3(-1, 0, 0))
+		)

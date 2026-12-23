@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://cerxvpmbwjm1r" path="res://Assets/FrontSide.svg" id="8_3feei"]
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
-[ext_resource type="Texture2D" uid="uid://d23sttqyvuubj" path="res://Assets/Coin.svg" id="9_1n6aw"]
 [ext_resource type="Texture2D" uid="uid://dfhl51awqkd7g" path="res://Assets/BackSide.svg" id="9_elx8h"]
+[ext_resource type="Texture2D" uid="uid://dgss60jyca7rv" path="res://Assets/Abilities/SineWide.svg" id="9_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_Normal.svg" id="11_ddxnu"]
 [ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
 [ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
@@ -144,23 +144,34 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("coins_label", "buy_coin_button", "add_value_button", "add_mult_button", "add_x_button", "buy_coin_text", "add_value_text", "mult_value_text", "add_x_text", "coin_good", "coin_bad", "coin_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "add_value_button", "add_mult_button", "add_x_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "add_value_text", "mult_value_text", "add_x_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text")]
 layout_mode = 2
 split_offsets = PackedInt32Array(-20)
 drag_nested_intersections = true
 split_offset = -20
 script = ExtResource("1_46yol")
-coins_label = NodePath("LeftZone/TabContainer/CoinsZone/CoinsLabel")
+angel_coins_label = NodePath("LeftZone/TabContainer/CoinsZone/AngelCoinsLabel")
+devil_coins_label = NodePath("LeftZone/TabContainer/CoinsZone/DevilCoinsLabel")
 buy_coin_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin")
 add_value_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue")
 add_mult_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/FitContainer2/AddMultiplier")
 add_x_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2/AddX")
+sine_wave_button = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveAbilityButton")
+cosine_wave_button = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveAbilityButton")
 buy_coin_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/HBoxContainer/BuyCost")
 add_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/HBoxContainer/AddCost")
 mult_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/HBoxContainer/AddMult")
 add_x_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/HBoxContainer/AddX")
-coin_good = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/GoodProgress")
-coin_bad = NodePath("LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer/BadProgress")
+sine_wave_text = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/HBoxContainer/Label")
+cosine_wave_text = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/HBoxContainer/Label")
+sine_wave_timer = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveTimer")
+cosine_wave_timer = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveTimer")
+sine_wave_progress = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveCooldown")
+cosine_wave_progress = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveCooldown")
+angel_coin_good = NodePath("LeftZone/TabContainer/CoinsZone/AngelCoinsProgress/PanelContainer/MarginContainer/AngelGoodProgress")
+angel_coin_bad = NodePath("LeftZone/TabContainer/CoinsZone/AngelCoinsProgress/PanelContainer/MarginContainer/AngelBadProgress")
+devil_coin_good = NodePath("LeftZone/TabContainer/CoinsZone/DevilCoinsProgress/PanelContainer/MarginContainer/DevilGoodProgress")
+devil_coin_bad = NodePath("LeftZone/TabContainer/CoinsZone/DevilCoinsProgress/PanelContainer/MarginContainer/DevilBadProgress")
 coin_node = NodePath("LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins")
 shop_marker_node = NodePath("LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
 coin_formula1_text = NodePath("LeftZone/TabContainer2/HBoxContainer/VBoxContainer/Panel/VBoxContainer/Label")
@@ -170,7 +181,7 @@ coin_formula2_text = NodePath("LeftZone/TabContainer2/HBoxContainer/VBoxContaine
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.0
-split_offsets = PackedInt32Array(-296, 284)
+split_offsets = PackedInt32Array(-296, 276)
 drag_nested_intersections = true
 split_offset = -296
 
@@ -191,13 +202,13 @@ layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "Coin Counter"
 
-[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1321555998]
+[node name="AngelCoinsTexture" type="TextureRect" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1321555998]
 layout_mode = 2
-texture = ExtResource("9_1n6aw")
+texture = ExtResource("8_3feei")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="CoinsLabel" type="Label" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=447562789]
+[node name="AngelCoinsLabel" type="Label" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=447562789]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -207,7 +218,7 @@ resize_font_to_fit = true
 maximum_font_size = 1025
 metadata/_edit_use_anchors_ = true
 
-[node name="FitContainer" type="Container" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1966253888]
+[node name="AngelCoinsProgress" type="Container" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1966253888]
 custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -216,11 +227,11 @@ mode = 1
 ratio = 0.29
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
-[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/TabContainer/CoinsZone/FitContainer" unique_id=1043972929]
+[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/TabContainer/CoinsZone/AngelCoinsProgress" unique_id=1043972929]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_de23q")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer" unique_id=180925534]
+[node name="MarginContainer" type="MarginContainer" parent="UI/LeftZone/TabContainer/CoinsZone/AngelCoinsProgress/PanelContainer" unique_id=180925534]
 custom_minimum_size = Vector2(34.07, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 4
@@ -228,7 +239,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="GoodProgress" type="ProgressBar" parent="UI/LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer" unique_id=1307556962]
+[node name="AngelGoodProgress" type="ProgressBar" parent="UI/LeftZone/TabContainer/CoinsZone/AngelCoinsProgress/PanelContainer/MarginContainer" unique_id=1307556962]
 self_modulate = Color(1, 0.95686275, 0.58431375, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -239,7 +250,71 @@ value = 0.28
 fill_mode = 3
 show_percentage = false
 
-[node name="BadProgress" type="ProgressBar" parent="UI/LeftZone/TabContainer/CoinsZone/FitContainer/PanelContainer/MarginContainer" unique_id=499417175]
+[node name="AngelBadProgress" type="ProgressBar" parent="UI/LeftZone/TabContainer/CoinsZone/AngelCoinsProgress/PanelContainer/MarginContainer" unique_id=499417175]
+self_modulate = Color(0.61960787, 0, 0.21568628, 1)
+layout_mode = 2
+size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
+max_value = 1.0
+value = 0.26
+fill_mode = 2
+show_percentage = false
+
+[node name="VSeparator" type="VSeparator" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=2004151662]
+layout_mode = 2
+
+[node name="DevilCoinsTexture" type="TextureRect" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1291477613]
+layout_mode = 2
+texture = ExtResource("9_elx8h")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="DevilCoinsLabel" type="Label" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1762115667]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "0"
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1025
+metadata/_edit_use_anchors_ = true
+
+[node name="DevilCoinsProgress" type="Container" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=579222163]
+custom_minimum_size = Vector2(0, 37)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("12_6cn7b")
+mode = 1
+ratio = 0.29
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/LeftZone/TabContainer/CoinsZone/DevilCoinsProgress" unique_id=1248978065]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_de23q")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/LeftZone/TabContainer/CoinsZone/DevilCoinsProgress/PanelContainer" unique_id=449896961]
+custom_minimum_size = Vector2(34.07, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="DevilGoodProgress" type="ProgressBar" parent="UI/LeftZone/TabContainer/CoinsZone/DevilCoinsProgress/PanelContainer/MarginContainer" unique_id=1282377463]
+self_modulate = Color(1, 0.95686275, 0.58431375, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxEmpty_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7mb3")
+max_value = 1.0
+value = 0.28
+fill_mode = 3
+show_percentage = false
+
+[node name="DevilBadProgress" type="ProgressBar" parent="UI/LeftZone/TabContainer/CoinsZone/DevilCoinsProgress/PanelContainer/MarginContainer" unique_id=1727290499]
 self_modulate = Color(0.61960787, 0, 0.21568628, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -289,7 +364,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer" unique_id=1773103849]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(1348, 753)
+size = Vector2i(1296, 724)
 render_target_update_mode = 4
 
 [node name="ColorRect" type="ColorRect" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1150632956]
@@ -483,7 +558,7 @@ script = ExtResource("2_8lx3p")
 metadata/_custom_type_script = "uid://d35nyju67u432"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/LeftZone/TabContainer3" unique_id=241130338]
-custom_minimum_size = Vector2(0, 96)
+custom_minimum_size = Vector2(0, 125)
 layout_mode = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
@@ -496,13 +571,75 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer" unique_id=457608078]
-custom_minimum_size = Vector2(96, 96)
+[node name="SineWaveAbility" type="VBoxContainer" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer" unique_id=1551713591]
 layout_mode = 2
-size_flags_horizontal = 4
-texture = ExtResource("3_8lx3p")
-expand_mode = 3
+
+[node name="SineWaveAbilityButton" type="Button" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility" unique_id=1650233474]
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Unlock the sine wave flip ability"
+icon = ExtResource("9_lxqjq")
+
+[node name="SineWaveCooldown" type="ProgressBar" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility" unique_id=1794159747]
+layout_mode = 2
+show_percentage = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility" unique_id=1378009658]
+layout_mode = 2
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/HBoxContainer" unique_id=274167294]
+layout_mode = 2
+texture = ExtResource("8_3feei")
+expand_mode = 2
 stretch_mode = 4
+
+[node name="Label" type="Label" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/HBoxContainer" unique_id=2055233925]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "60"
+resize_font_to_fit = true
+minimum_font_size = 20
+maximum_font_size = 1000
+
+[node name="SineWaveTimer" type="Timer" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility" unique_id=4478475]
+wait_time = 60.0
+
+[node name="CosineWaveAbility" type="VBoxContainer" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer" unique_id=133071218]
+layout_mode = 2
+
+[node name="CosineWaveAbilityButton" type="Button" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility" unique_id=1479368132]
+layout_mode = 2
+size_flags_vertical = 3
+tooltip_text = "Unlock the cosine wave flip ability"
+icon = ExtResource("9_lxqjq")
+
+[node name="CosineWaveCooldown" type="ProgressBar" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility" unique_id=141891131]
+layout_mode = 2
+show_percentage = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility" unique_id=1803278665]
+layout_mode = 2
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/HBoxContainer" unique_id=901808251]
+layout_mode = 2
+texture = ExtResource("9_elx8h")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/HBoxContainer" unique_id=1278454217]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "20"
+resize_font_to_fit = true
+minimum_font_size = 20
+maximum_font_size = 1000
+
+[node name="CosineWaveTimer" type="Timer" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility" unique_id=450578111]
+wait_time = 60.0
 
 [node name="TextureRect2" type="TextureRect" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer" unique_id=411514601]
 custom_minimum_size = Vector2(96, 96)
@@ -617,7 +754,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/HBoxContainer" unique_id=1909108894]
 layout_mode = 2
-texture = ExtResource("9_1n6aw")
+texture = ExtResource("8_3feei")
 expand_mode = 2
 stretch_mode = 4
 
@@ -665,7 +802,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/HBoxContainer" unique_id=1019652919]
 layout_mode = 2
-texture = ExtResource("9_1n6aw")
+texture = ExtResource("8_3feei")
 expand_mode = 2
 stretch_mode = 4
 
@@ -712,7 +849,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/HBoxContainer" unique_id=926933907]
 layout_mode = 2
-texture = ExtResource("9_1n6aw")
+texture = ExtResource("9_elx8h")
 expand_mode = 2
 stretch_mode = 4
 
@@ -757,7 +894,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer4/HBoxContainer" unique_id=116674162]
 layout_mode = 2
-texture = ExtResource("9_1n6aw")
+texture = ExtResource("9_elx8h")
 expand_mode = 2
 stretch_mode = 4
 
@@ -807,6 +944,10 @@ volume_db = -15.0
 max_polyphony = 128
 bus = &"SoundFX"
 
+[connection signal="pressed" from="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveAbilityButton" to="UI" method="_on_sine_wave_ability_pressed"]
+[connection signal="timeout" from="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveTimer" to="UI" method="_on_sine_wave_timer_timeout"]
+[connection signal="pressed" from="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveAbilityButton" to="UI" method="_on_cosine_wave_ability_pressed"]
+[connection signal="timeout" from="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveTimer" to="UI" method="_on_cosine_wave_timer_timeout"]
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer/FitContainer/BuyCoin" to="UI" method="_on_buy_coin_pressed"]
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer2/FitContainer2/AddOneValue" to="UI" method="_on_add_one_value_pressed"]
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/VBoxContainer3/FitContainer2/AddX" to="UI" method="_on_add_x_pressed"]

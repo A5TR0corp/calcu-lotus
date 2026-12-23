@@ -25,6 +25,9 @@ class_name Coin
 #∙⨉πτ
 #⁻ ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ∕ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ÷
 
+var side_1_angel: bool = true
+var side_2_angel: bool = false
+
 var stopped: bool = false
 var is_flipped_by_mouse: bool = false
 var shop: bool = false
@@ -105,10 +108,11 @@ func cash_out():
 	is_flipped_by_mouse = false
 	var y1 = side1_text.global_position.y
 	var y2 = side2_text.global_position.y
+	var side1 = y1 > y2
 	
 	var v: float
 	
-	if y1 > y2:
+	if side1:
 		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 5, global_position.z / 5, [added_value_1, multiplied_value_1])
 	else:
 		v = RPNFormula.from_string(side_eq_2).compute(global_position.x / 5, global_position.z / 5, [added_value_2, multiplied_value_2])
@@ -120,18 +124,25 @@ func cash_out():
 		streak = [v]
 		streakMult = (streak_bonus ** (streak.count(streak[0]) - 1))
 	_make_streak_text(streakMult)
-	Globals.add_money(v)
+	if side1:
+		Globals.add_money(v, side_1_angel)
+	else:
+		Globals.add_money(v, side_2_angel)
 	
 	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
 	else: SFX.play_sound(SFX.ID.BAD)
 
-func try_flip():
+func try_flip(bias: Vector3):
 	if shop:
 		return
 	
+	var bias_x = bias.x
+	var bias_y = bias.y
+	var bias_z = bias.z
+	
 	if stopped:
 		SFX.play_sound(SFX.ID.COIN_FLIP)
-		var force: Vector3 = Vector3(randf_range(-1, 1), randf_range(6, 10), randf_range(-1, 1))
+		var force: Vector3 = Vector3(randf_range(-1, 1) + bias_x, randf_range(6, 10) + bias_y, randf_range(-1, 1) + bias_z)
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
 		linear_velocity = Vector3(0, 0.06, 0)
 		apply_torque_impulse(Vector3(randf_range(-0.1, 0.1), randf_range(-1, 1), randf_range(-0.1, 0.1)))
@@ -212,6 +223,6 @@ func get_mouse_world_pos():
 			refresh_text(true)
 			UI.exit_shop()
 		elif result.is_empty() == false and result.collider == self:
-			try_flip()
+			try_flip(Vector3.ZERO)
 	elif result.is_empty() == false and result.collider == self:
 		Radio.on_coin_inspected.emit(self)

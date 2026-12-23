@@ -1,28 +1,43 @@
 class_name Globals
 
-static var _coins: float = 500
+static var _angel_coins: float = 500
+static var _devil_coins: float = 500
 
-static func progress_to_next_coin() -> float:
-	return _coins - get_coins()
+static func progress_to_next_coin(angel: bool) -> float:
+	if angel:
+		return _angel_coins - get_coins(true)
+	else:
+		return _devil_coins - get_coins(false)
 
-static func try_buy(cost: int) -> bool:
-	if can_afford(cost):
-		_coins -= cost
+static func try_buy(cost: int, angel: bool) -> bool:
+	if can_afford(cost, angel):
+		if angel:
+			_angel_coins -= cost
+		else:
+			_devil_coins -= cost
 		Radio.money_changed.emit()
 		return true
 	return false
 
-static func add_money(moolah: float):
-	_coins += moolah
+static func add_money(moolah: float, angel: bool):
+	if angel:
+		_angel_coins += moolah
+	else:
+		_devil_coins += moolah
 	Radio.money_changed.emit()
 
-static func can_afford(cost: int) -> bool:
-	return cost <= get_coins()
+static func can_afford(cost: int, angel: bool) -> bool:
+	return cost <= get_coins(angel)
 
-static func get_coins() -> int:
-	return floori(_coins) if _coins > 0 else ceili(_coins)
+static func get_coins(angel: bool) -> int:
+	if angel:
+		return floori(_angel_coins) if _angel_coins > 0 else ceili(_angel_coins)
+	else:
+		return floori(_devil_coins) if _devil_coins > 0 else ceili(_devil_coins)
 
 static var bought_coins: int = 0
 static var bought_value: int = 0
 static var bought_x: int = 0
 static var bought_mult: int = 0
+static var bought_sine: int = 0
+static var bought_cosine: int = 0

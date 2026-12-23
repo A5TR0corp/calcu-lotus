@@ -7,9 +7,12 @@
 [ext_resource type="StyleBox" uid="uid://byysmofreso7s" path="res://Theme/tab/tab_container_focused.tres" id="2_rirc8"]
 [ext_resource type="StyleBox" uid="uid://c6wx1lku4ovrl" path="res://Theme/tab/tab_container_hovered.tres" id="3_py5uo"]
 [ext_resource type="StyleBox" uid="uid://by8r7thgg1x4g" path="res://Theme/splits/split_background.tres" id="4_f43ut"]
+[ext_resource type="StyleBox" uid="uid://diudifli6h8jb" path="res://Theme/button/button_hovered.tres" id="4_hkd0c"]
 [ext_resource type="StyleBox" uid="uid://dcei0y5ntjbea" path="res://Theme/tab/tab_container_selected.tres" id="4_hydbg"]
+[ext_resource type="StyleBox" uid="uid://cawvh5pf1sjd7" path="res://Theme/button/button_disabled.tres" id="4_wglgi"]
 [ext_resource type="StyleBox" uid="uid://dnnxa1q3opfn2" path="res://Theme/tab/tab_container.tres" id="5_6fe7k"]
 [ext_resource type="StyleBox" uid="uid://bpf1dopf1gy10" path="res://Theme/tab/tab_container_unselected.tres" id="5_f43ut"]
+[ext_resource type="StyleBox" uid="uid://cqsavk4ef85is" path="res://Theme/button/button_normal.tres" id="5_wglgi"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdjwd"]
 content_margin_top = 2.0
@@ -18,6 +21,10 @@ content_margin_top = 2.0
 BaseButton/sounds/hover_sound = ExtResource("1_6fe7k")
 BaseButton/sounds/pressed_disabled_sound = ExtResource("2_hydbg")
 BaseButton/sounds/pressed_sound = ExtResource("2_f43ut")
+Button/styles/disabled = ExtResource("4_wglgi")
+Button/styles/hover = ExtResource("4_hkd0c")
+Button/styles/normal = ExtResource("5_wglgi")
+Button/styles/pressed = ExtResource("5_wglgi")
 PanelContainer/styles/panel = ExtResource("1_xnwjk")
 SplitContainer/constants/separation = 8
 SplitContainer/styles/split_bar_background = ExtResource("4_f43ut")
