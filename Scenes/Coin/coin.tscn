@@ -10,7 +10,8 @@ friction = 0.1
 bounce = 0.32
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
-height = 0.025
+margin = 1.0
+height = 0.05
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0t63x"]
 albedo_color = Color(0.64, 0.53248, 0.2368, 1)
@@ -61,7 +62,7 @@ depth = 0.1
 [node name="Coin" type="RigidBody3D" unique_id=944493620 groups=["coins"]]
 physics_material_override = SubResource("PhysicsMaterial_v5i0k")
 contact_monitor = true
-max_contacts_reported = 10
+max_contacts_reported = 4
 script = ExtResource("1_peex2")
 side_eq_1 = "0.5 v0 + v1 x * +"
 side_eq_written_1 = "½"
@@ -72,23 +73,28 @@ side_eq_written_2 = "½"
 shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="Cyl" type="MeshInstance3D" parent="." unique_id=1759634731]
+cast_shadow = 0
 mesh = SubResource("CylinderMesh_g4v7s")
 
 [node name="Rim" type="MeshInstance3D" parent="." unique_id=907753293]
+cast_shadow = 0
 mesh = SubResource("TorusMesh_yf5fn")
 
 [node name="Rim2" type="MeshInstance3D" parent="." unique_id=1819710853]
 transform = Transform3D(1.0134958, 0, 0.41980374, 0, 1.225, 0, -0.41980374, 0, 1.0134958, 0, 0, 0)
+cast_shadow = 0
 mesh = SubResource("TorusMesh_peex2")
 
 [node name="Speen" type="Node3D" parent="." unique_id=144863354]
 
 [node name="Side 1" type="MeshInstance3D" parent="Speen" unique_id=1483065236]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.012225697, 0)
+cast_shadow = 0
 mesh = SubResource("TextMesh_0t63x")
 
 [node name="Side 2" type="MeshInstance3D" parent="Speen" unique_id=1316790194]
 transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106855e-15, 0, -0.012, 0)
+cast_shadow = 0
 mesh = SubResource("TextMesh_v7riw")
 
 [node name="Bottom" type="Marker3D" parent="Speen" unique_id=1123552746]

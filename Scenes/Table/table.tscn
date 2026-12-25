@@ -411,30 +411,35 @@ transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.86776
 [node name="OmniLight3D" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1541640964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.298185, 8.486675, -9.120357)
 light_energy = 4.0
+light_bake_mode = 1
 omni_range = 27.898
 omni_attenuation = 0.3
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1558229444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.207565, 4.272896, 2.7815533)
 light_energy = 4.0
+light_bake_mode = 1
 omni_range = 35.382
 omni_attenuation = 0.3
 
 [node name="OmniLight3D5" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1057568049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5315685, 21.2046, 0.12657166)
 light_energy = 4.0
+light_bake_mode = 1
 omni_range = 35.382
 omni_attenuation = 0.3
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=661683276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.691326, 13.711317, 8.194752)
 light_energy = 4.0
+light_bake_mode = 1
 omni_range = 35.382
 omni_attenuation = 0.3
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Lights" unique_id=1388799446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.083626, 12.512264, 0.17040157)
 light_energy = 4.0
+light_bake_mode = 1
 omni_range = 35.382
 omni_attenuation = 0.3
 
@@ -998,25 +1003,25 @@ bus = &"Music"
 
 [node name="Bad" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1044074827]
 stream = ExtResource("6_vq1v8")
-max_polyphony = 128
+max_polyphony = 64
 bus = &"SoundFX"
 
 [node name="CoinDrop" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1714663030]
 stream = ExtResource("7_cv3oe")
 volume_db = -9.0
-max_polyphony = 128
+max_polyphony = 64
 bus = &"SoundFX"
 
 [node name="CoinFlip" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=42951041]
 stream = ExtResource("8_bpp0a")
 volume_db = -9.0
-max_polyphony = 128
+max_polyphony = 64
 bus = &"SoundFX"
 
 [node name="Hit" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=448731322]
 stream = ExtResource("8_vq1v8")
 volume_db = -15.0
-max_polyphony = 128
+max_polyphony = 64
 bus = &"SoundFX"
 
 [connection signal="pressed" from="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveAbilityButton" to="UI" method="_on_sine_wave_ability_pressed"]

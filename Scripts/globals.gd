@@ -1,6 +1,6 @@
 class_name Globals
 
-static var _angel_coins: float = 500
+static var _angel_coins: float = 500000
 static var _devil_coins: float = 500
 
 static var luck: int = 0
