@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxtant76vsc7f"
-path="res://.godot/imported/AddACoin_Normal.svg-1d4c1239849795a8752f9b72b3bc0a3a.ctex"
+path="res://.godot/imported/AddACoin_normal.svg-a0cdce29e32965ff841d4e45d2c74373.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Purchases/AddACoin/AddACoin_Normal.svg"
-dest_files=["res://.godot/imported/AddACoin_Normal.svg-1d4c1239849795a8752f9b72b3bc0a3a.ctex"]
+source_file="res://Assets/Purchases/AddACoin/AddACoin_normal.svg"
+dest_files=["res://.godot/imported/AddACoin_normal.svg-a0cdce29e32965ff841d4e45d2c74373.ctex"]
 
 [params]
 

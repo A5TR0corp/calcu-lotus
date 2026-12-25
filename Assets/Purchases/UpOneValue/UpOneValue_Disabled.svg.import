@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vgfmjj8ibnw5"
-path="res://.godot/imported/UpOneValue_Disabled.svg-8e3ba0d94176049d049e40b45daf7176.ctex"
+path="res://.godot/imported/UpOneValue_disabled.svg-3cbfba1cbb6cb510133b73eae475e81b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Purchases/UpOneValue/UpOneValue_Disabled.svg"
-dest_files=["res://.godot/imported/UpOneValue_Disabled.svg-8e3ba0d94176049d049e40b45daf7176.ctex"]
+source_file="res://Assets/Purchases/UpOneValue/UpOneValue_disabled.svg"
+dest_files=["res://.godot/imported/UpOneValue_disabled.svg-3cbfba1cbb6cb510133b73eae475e81b.ctex"]
 
 [params]
 

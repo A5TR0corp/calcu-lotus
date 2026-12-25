@@ -5,7 +5,6 @@ class_name Coin
 @onready var side2_text: MeshInstance3D = $"Speen/Side 2"
 @onready var spinner: Node3D = $Speen
 @onready var spinner_bottom: Node3D = $Speen/Bottom
-@onready var cylinder: CylinderMesh = $Cyl.mesh
 
 @export var side_eq_1: String = "1":
 	set(v):
@@ -70,8 +69,8 @@ func refresh_text(regenerate: bool = false):
 	(side1_text.mesh as TextMesh).request_update()
 	(side2_text.mesh as TextMesh).text = side_eq_written_2
 	(side2_text.mesh as TextMesh).request_update()
-	fit_mesh.call_deferred(side1_text, cylinder.top_radius * sqrt(2))
-	fit_mesh.call_deferred(side2_text, cylinder.bottom_radius * sqrt(2))
+	fit_mesh.call_deferred(side1_text, 0.46 * sqrt(2))
+	fit_mesh.call_deferred(side2_text, 0.46 * sqrt(2))
 
 var _spin_lerp: float = 0
 var _lerp_start: float = 0

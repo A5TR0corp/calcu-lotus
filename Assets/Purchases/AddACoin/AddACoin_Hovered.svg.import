@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cp2jpjm3csr51"
-path="res://.godot/imported/AddACoin_Hovered.svg-86bfc27b50f64c271f02569c275717e1.ctex"
+path="res://.godot/imported/AddACoin_hovered.svg-7ed200e52637686ff74d21de345591c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Purchases/AddACoin/AddACoin_Hovered.svg"
-dest_files=["res://.godot/imported/AddACoin_Hovered.svg-86bfc27b50f64c271f02569c275717e1.ctex"]
+source_file="res://Assets/Purchases/AddACoin/AddACoin_hovered.svg"
+dest_files=["res://.godot/imported/AddACoin_hovered.svg-7ed200e52637686ff74d21de345591c7.ctex"]
 
 [params]
 
