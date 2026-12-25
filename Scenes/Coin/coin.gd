@@ -55,16 +55,16 @@ func fit_mesh(v: MeshInstance3D, to_width: float):
 func _ready():
 	refresh_text()
 
+func _on_sleeping_state_changed() -> void:
+	stopped = sleeping
+	if sleeping and is_flipped_by_mouse: cash_out()
+
 func refresh_text(regenerate: bool = false):
 	if not is_node_ready():
 		return
 	if regenerate:
 		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([added_value_1, multiplied_value_1])
 		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([added_value_2, multiplied_value_2])
-		#print(multiplied_value_1)
-		#print(RPNFormula.from_string(side_eq_1).to_string())
-		#print(side_eq_1)
-		#print(side_eq_written_1)
 	(side1_text.mesh as TextMesh).text = side_eq_written_1
 	(side1_text.mesh as TextMesh).request_update()
 	(side2_text.mesh as TextMesh).text = side_eq_written_2
@@ -97,9 +97,7 @@ func _process(delta: float):
 	else:
 		_spin_lerp = 0
 
-func _physics_process(_delta: float) -> void:
-	stopped = angular_velocity.length() <= 0.05 and linear_velocity.length() <= 0.05
-	if stopped and is_flipped_by_mouse: cash_out()
+func _input(_event: InputEvent) -> void:
 	mouse = get_viewport().get_mouse_position()
 	get_mouse_world_pos()
 

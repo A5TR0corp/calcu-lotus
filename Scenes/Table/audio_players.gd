@@ -1,6 +1,8 @@
 extends Node
 class_name SFX
 
+@onready var hit_player: AudioStreamPlayer = $Hit
+
 enum ID {
 	BAD,
 	COIN_DROP,
@@ -27,7 +29,6 @@ static func play_hit_sound(vel: Vector3) -> void:
 	_instance._play_hit_sound(vel)
 
 func _play_hit_sound(vel: Vector3) -> void:
-	var hit_player: AudioStreamPlayer = $Hit
 	var fall_off: float = 1 / (1 + vel.length() * 0.1)
 	hit_player.pitch_scale = randf_range(0.0, 0.05) + fall_off
 	hit_player.volume_linear = 1 - fall_off + db_to_linear(-15)

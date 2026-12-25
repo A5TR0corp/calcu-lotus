@@ -3,12 +3,12 @@
 importer="svg"
 type="DPITexture"
 uid="uid://dvx47pva0daa6"
-path="res://.godot/imported/AddACoin_disabled.svg-0bba95aeea26c8301ebb38468965173f.dpitex"
+path="res://.godot/imported/AddACoin_Disabled.svg-975d497f08cd19d58ff15e1287a97d1c.dpitex"
 
 [deps]
 
-source_file="res://Assets/Purchases/AddACoin/AddACoin_disabled.svg"
-dest_files=["res://.godot/imported/AddACoin_disabled.svg-0bba95aeea26c8301ebb38468965173f.dpitex"]
+source_file="res://Assets/Purchases/AddACoin/AddACoin_Disabled.svg"
+dest_files=["res://.godot/imported/AddACoin_Disabled.svg-975d497f08cd19d58ff15e1287a97d1c.dpitex"]
 
 [params]
 

@@ -1014,25 +1014,25 @@ bus = &"Music"
 
 [node name="Bad" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1044074827]
 stream = ExtResource("6_vq1v8")
-max_polyphony = 64
+max_polyphony = 4
 bus = &"SoundFX"
 
 [node name="CoinDrop" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=1714663030]
 stream = ExtResource("7_cv3oe")
 volume_db = -9.0
-max_polyphony = 64
+max_polyphony = 4
 bus = &"SoundFX"
 
 [node name="CoinFlip" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=42951041]
 stream = ExtResource("8_bpp0a")
 volume_db = -9.0
-max_polyphony = 64
+max_polyphony = 4
 bus = &"SoundFX"
 
 [node name="Hit" type="AudioStreamPlayer" parent="AudioPlayers" unique_id=448731322]
 stream = ExtResource("8_vq1v8")
 volume_db = -15.0
-max_polyphony = 64
+max_polyphony = 4
 bus = &"SoundFX"
 
 [connection signal="pressed" from="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveAbilityButton" to="UI" method="_on_sine_wave_ability_pressed"]

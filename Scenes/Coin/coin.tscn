@@ -18,17 +18,19 @@ resource_local_to_scene = true
 material = ExtResource("2_ld3c2")
 text = "1"
 font_size = 24
+depth = 0.1
 
 [sub_resource type="TextMesh" id="TextMesh_v7riw"]
 resource_local_to_scene = true
 material = ExtResource("2_ld3c2")
 text = "2"
 font_size = 24
+depth = 0.1
 
 [node name="Coin" type="RigidBody3D" unique_id=944493620 groups=["coins"]]
 physics_material_override = SubResource("PhysicsMaterial_v5i0k")
 contact_monitor = true
-max_contacts_reported = 4
+max_contacts_reported = 2
 script = ExtResource("1_peex2")
 side_eq_1 = "0.5 v0 + v1 x * +"
 side_eq_written_1 = "½"
@@ -72,3 +74,4 @@ alpha_cut = 1
 texture = ExtResource("4_ywtkp")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]
