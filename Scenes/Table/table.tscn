@@ -15,17 +15,17 @@
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
 [ext_resource type="Texture2D" uid="uid://dfhl51awqkd7g" path="res://Assets/BackSide.svg" id="9_elx8h"]
 [ext_resource type="Texture2D" uid="uid://dgss60jyca7rv" path="res://Assets/Abilities/SineWide.svg" id="9_lxqjq"]
-[ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_normal.svg" id="11_ddxnu"]
+[ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_Normal.svg" id="11_ddxnu"]
 [ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
 [ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
-[ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_pressed.svg" id="12_8mj1i"]
-[ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_hovered.svg" id="13_g8uv5"]
-[ext_resource type="Texture2D" uid="uid://dvx47pva0daa6" path="res://Assets/Purchases/AddACoin/AddACoin_disabled.svg" id="14_yd8v3"]
+[ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_Pressed.svg" id="12_8mj1i"]
+[ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_Hovered.svg" id="13_g8uv5"]
+[ext_resource type="Texture2D" uid="uid://dvx47pva0daa6" path="res://Assets/Purchases/AddACoin/AddACoin_Disabled.svg" id="14_yd8v3"]
 [ext_resource type="Texture2D" uid="uid://cmcn5faub0elo" path="res://Assets/Purchases/focus.svg" id="15_lxqjq"]
-[ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_normal.svg" id="15_yd8v3"]
-[ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_pressed.svg" id="16_brux8"]
+[ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_Normal.svg" id="15_yd8v3"]
+[ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_Pressed.svg" id="16_brux8"]
 [ext_resource type="Texture2D" uid="uid://cmcopyn1a3sro" path="res://Assets/Purchases/UpOneValue/UpOneValue_hover.svg" id="17_i0loa"]
-[ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_disabled.svg" id="18_5uigb"]
+[ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_Disabled.svg" id="18_5uigb"]
 [ext_resource type="Texture2D" uid="uid://buph4c54bm37m" path="res://Assets/Purchases/AddX/AddX_normal.svg" id="19_5uigb"]
 [ext_resource type="Texture2D" uid="uid://ci8pkkp6w8mqf" path="res://Assets/Purchases/AddX/AddX_pressed.svg" id="20_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://dav6ff20naei6" path="res://Assets/Purchases/AddX/AddX_hover.svg" id="21_wn6jy"]
@@ -404,7 +404,7 @@ mesh = SubResource("PlaneMesh_g4v7s")
 [node name="Coins" type="Node3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
 
 [node name="Coin" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
-transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0.833, 0)
+transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0, 0)
 
 [node name="Lights" type="Node3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1816422927]
 
@@ -445,19 +445,19 @@ transform = Transform3D(1.325, 0, 0, 0, 1.325, 0, 0, 0, 1.325, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall1" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=1258277303]
-transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -12.3)
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, -12)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall2" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=969578376]
-transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 12.3)
+transform = Transform3D(1.325, 0, 0, 0, -5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 12)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall3" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=146899484]
-transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 21.5, 0, 0)
+transform = Transform3D(-5.7917592e-08, -1.325, 0, 1.325, -5.7917592e-08, 0, 0, 0, 1.325, 20, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="Wall4" type="CollisionShape3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Bounds" unique_id=260297566]
-transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -21.5, 0, 0)
+transform = Transform3D(-5.7917592e-08, 1.325, 0, -1.325, -5.7917592e-08, 0, 0, 0, 1.325, -20, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer" unique_id=2031900335]
@@ -593,14 +593,14 @@ metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/HBoxContainer" unique_id=274167294]
 layout_mode = 2
-texture = ExtResource("8_3feei")
+texture = ExtResource("9_elx8h")
 expand_mode = 2
 stretch_mode = 4
 
 [node name="Label" type="Label" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/HBoxContainer" unique_id=2055233925]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "100"
+text = "60"
 resize_font_to_fit = true
 minimum_font_size = 20
 maximum_font_size = 1000
@@ -628,14 +628,14 @@ metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/HBoxContainer" unique_id=901808251]
 layout_mode = 2
-texture = ExtResource("9_elx8h")
+texture = ExtResource("8_3feei")
 expand_mode = 2
 stretch_mode = 4
 
 [node name="Label" type="Label" parent="UI/LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/HBoxContainer" unique_id=1278454217]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "60"
+text = "100"
 resize_font_to_fit = true
 minimum_font_size = 20
 maximum_font_size = 1000
@@ -730,12 +730,10 @@ size_flags_vertical = 3
 [node name="AddToTable" type="FoldableContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=492944301]
 layout_mode = 2
 size_flags_horizontal = 3
-folded = true
 title = "Add New Object"
 title_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/AddToTable" unique_id=1456497997]
-visible = false
 layout_mode = 2
 
 [node name="AddCoin" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer" unique_id=338306148]
@@ -788,12 +786,10 @@ layout_mode = 2
 [node name="CoinModifiers" type="FoldableContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=218090486]
 layout_mode = 2
 size_flags_horizontal = 3
-folded = true
 title = "Coin Modifiers"
 title_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers" unique_id=1707850431]
-visible = false
 layout_mode = 2
 
 [node name="AddValue" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer" unique_id=1606704211]
@@ -939,12 +935,10 @@ layout_mode = 2
 [node name="GlobalModifiers" type="FoldableContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer" unique_id=1980821419]
 layout_mode = 2
 size_flags_horizontal = 3
-folded = true
 title = "Global modifiers"
 title_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers" unique_id=1278414475]
-visible = false
 layout_mode = 2
 
 [node name="AddLuck" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer" unique_id=1324578606]

@@ -113,9 +113,9 @@ func cash_out():
 	var v: float
 	
 	if side1:
-		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 5, global_position.z / 5, [added_value_1, multiplied_value_1])
+		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 10, global_position.z / 6, [added_value_1, multiplied_value_1])
 	else:
-		v = RPNFormula.from_string(side_eq_2).compute(global_position.x / 5, global_position.z / 5, [added_value_2, multiplied_value_2])
+		v = RPNFormula.from_string(side_eq_2).compute(global_position.x / 10, global_position.z / 6, [added_value_2, multiplied_value_2])
 	streak.append(side1)
 	var streakMult: float = (streak_bonus ** (streak.count(streak[0]) - 1))
 	if streak.size() > 0 and streak.count(streak[0]) == streak.size():
@@ -224,5 +224,6 @@ func get_mouse_world_pos():
 			UI.exit_shop()
 		elif result.is_empty() == false and result.collider == self:
 			try_flip(Vector3.ZERO)
-	elif result.is_empty() == false and result.collider == self:
+	
+	if result.is_empty() == false and result.collider == self:
 		Radio.on_coin_inspected.emit(self)

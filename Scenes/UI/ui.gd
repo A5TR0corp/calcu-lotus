@@ -31,10 +31,10 @@ extends Control
 var shop_markers: Array:
 	get():
 		return shop_marker_node.get_children()
-var sine_wave_wait: int = 120
+var sine_wave_wait: int = 60
 var sine_wave_push: float = 1
-var cosine_wave_wait: int = 60
-var cosine_wave_push: float = -1
+var cosine_wave_wait: int = 120
+var cosine_wave_push: float = 1
 
 var chosen_coins: Array[Coin]
 var original_pos: Array[Vector3]
@@ -70,8 +70,8 @@ func _reload_button_state() -> void:
 	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost(), false) or not _check_upgrade(0.5, false) or in_shop
 	add_x_button.disabled = not Globals.can_afford(_x_cost(), false) or not _check_upgrade(1, true) or in_shop
 	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
-	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), true)
-	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), false)
+	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false)
+	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), true)
 
 func _set_coin_formula_text(coin: Coin):
 	coin_formula1_text.text = coin.side_eq_written_1
@@ -247,22 +247,22 @@ func _on_add_x_pressed() -> void:
 		_reload_button_state()
 
 func _sine_wave_cost():
-	return ceili((Globals.bought_sine**5.2) + 100)
+	return ceili((Globals.bought_sine**4.6) + 60)
 
 func _on_sine_wave_ability_pressed() -> void:
 	var cost: int = _sine_wave_cost()
-	if Globals.can_afford(cost, true):
-		Globals.try_buy(cost, true)
+	if Globals.can_afford(cost, false):
+		Globals.try_buy(cost, false)
 		if Globals.bought_sine == 0:
 			sine_wave_timer.start(sine_wave_wait)
 			sine_wave_progress.max_value = sine_wave_wait
-			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")\n
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(sine_wave_wait) + ")\n
 			Also increases the stength of the push by 0.1 \n(current strength: " + str(sine_wave_push) + ")"
 			_on_sine_wave_timer_timeout()
 		else:
-			sine_wave_wait -= 5
+			sine_wave_wait -= 3
 			sine_wave_push += 0.1
-			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(sine_wave_wait) + ")\n
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(sine_wave_wait) + ")\n
 			Also increases the stength of the push by 0.1 \n(current strength: " + str(sine_wave_push) + ")"
 			sine_wave_timer.wait_time = sine_wave_wait
 			sine_wave_progress.max_value = sine_wave_wait
@@ -276,26 +276,26 @@ func _on_sine_wave_ability_pressed() -> void:
 func _on_sine_wave_timer_timeout() -> void:
 	var coins: Array = coin_node.get_children()
 	for coin: Coin in coins:
-		get_tree().create_timer(((coin.global_position.x / 5) + 2) / 2).timeout.connect(
+		get_tree().create_timer((sin(coin.global_position.z / 6) * 0.75) + 0.75).timeout.connect(
 			func():
-				coin.try_flip(Vector3(sine_wave_push, 0, 0))
+				coin.try_flip(Vector3(0, 0, cos(coin.global_position.z / 6) * sine_wave_push))
 		)
 
 func _cosine_wave_cost():
-	return ceili((Globals.bought_cosine**4.6) + 60)
+	return ceili((Globals.bought_cosine**5.2) + 100)
 
 func _on_cosine_wave_ability_pressed() -> void:
 	var cost: int = _cosine_wave_cost()
-	if Globals.can_afford(cost, false):
-		Globals.try_buy(cost, false)
+	if Globals.can_afford(cost, true):
+		Globals.try_buy(cost, true)
 		if Globals.bought_cosine == 0:
 			cosine_wave_timer.start(cosine_wave_wait)
 			cosine_wave_progress.max_value = cosine_wave_wait
-			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(cosine_wave_wait) + ")"
+			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(cosine_wave_wait) + ")"
 			_on_cosine_wave_timer_timeout()
 		else:
-			cosine_wave_wait -= 3
-			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(cosine_wave_wait) + ")"
+			cosine_wave_wait -= 5
+			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(cosine_wave_wait) + ")"
 			cosine_wave_timer.wait_time = cosine_wave_wait
 			cosine_wave_progress.max_value = cosine_wave_wait
 			if cosine_wave_timer.time_left > cosine_wave_progress.max_value:
@@ -308,9 +308,9 @@ func _on_cosine_wave_ability_pressed() -> void:
 func _on_cosine_wave_timer_timeout() -> void:
 	var coins: Array = coin_node.get_children()
 	for coin: Coin in coins:
-		get_tree().create_timer(abs((coin.global_position.x / 5) - 2) / 2).timeout.connect(
+		get_tree().create_timer((cos(coin.global_position.x / 10) * 0.75) + 0.75).timeout.connect(
 			func():
-				coin.try_flip(Vector3(cosine_wave_push, 0, 0))
+				coin.try_flip(Vector3(-sin(coin.global_position.x / 10) * cosine_wave_push, 0, 0))
 		)
 
 func _luck_cost():

@@ -3,6 +3,15 @@ class_name Globals
 static var _angel_coins: float = 500
 static var _devil_coins: float = 500
 
+static var luck: int = 0
+
+static var bought_coins: int = 0
+static var bought_value: int = 0
+static var bought_x: int = 0
+static var bought_mult: int = 0
+static var bought_sine: int = 0
+static var bought_cosine: int = 0
+
 static func progress_to_next_coin(angel: bool) -> float:
 	if angel:
 		return _angel_coins - get_coins(true)
@@ -34,12 +43,3 @@ static func get_coins(angel: bool) -> int:
 		return floori(_angel_coins) if _angel_coins > 0 else ceili(_angel_coins)
 	else:
 		return floori(_devil_coins) if _devil_coins > 0 else ceili(_devil_coins)
-
-static var luck: int = 0
-
-static var bought_coins: int = 0
-static var bought_value: int = 0
-static var bought_x: int = 0
-static var bought_mult: int = 0
-static var bought_sine: int = 0
-static var bought_cosine: int = 0
