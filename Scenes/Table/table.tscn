@@ -12,20 +12,22 @@
 [ext_resource type="AudioStream" uid="uid://b7nmohs2m4b01" path="res://Sounds/Coin Drop.wav" id="7_cv3oe"]
 [ext_resource type="Texture2D" uid="uid://cerxvpmbwjm1r" path="res://Assets/FrontSide.svg" id="8_3feei"]
 [ext_resource type="AudioStream" uid="uid://ch1mlqlvky1ym" path="res://Sounds/Coin Flip.wav" id="8_bpp0a"]
+[ext_resource type="Material" uid="uid://mbrjy0jio3mh" path="res://Scenes/Coin/gold_base.tres" id="8_e2tf5"]
 [ext_resource type="AudioStream" uid="uid://cwx7rd227wedj" path="res://Sounds/Hit.wav" id="8_vq1v8"]
 [ext_resource type="Texture2D" uid="uid://dfhl51awqkd7g" path="res://Assets/BackSide.svg" id="9_elx8h"]
 [ext_resource type="Texture2D" uid="uid://dgss60jyca7rv" path="res://Assets/Abilities/SineWide.svg" id="9_lxqjq"]
-[ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_Normal.svg" id="11_ddxnu"]
+[ext_resource type="ArrayMesh" uid="uid://bdpypxsnjpq2t" path="res://Assets/Models/Coin/coin.obj" id="9_yo6j2"]
+[ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_normal.svg" id="11_ddxnu"]
 [ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
 [ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
-[ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_Pressed.svg" id="12_8mj1i"]
-[ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_Hovered.svg" id="13_g8uv5"]
-[ext_resource type="Texture2D" uid="uid://dvx47pva0daa6" path="res://Assets/Purchases/AddACoin/AddACoin_Disabled.svg" id="14_yd8v3"]
+[ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_pressed.svg" id="12_8mj1i"]
+[ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_hovered.svg" id="13_g8uv5"]
+[ext_resource type="Texture2D" uid="uid://dvx47pva0daa6" path="res://Assets/Purchases/AddACoin/AddACoin_disabled.svg" id="14_yd8v3"]
 [ext_resource type="Texture2D" uid="uid://cmcn5faub0elo" path="res://Assets/Purchases/focus.svg" id="15_lxqjq"]
-[ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_Normal.svg" id="15_yd8v3"]
-[ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_Pressed.svg" id="16_brux8"]
+[ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_normal.svg" id="15_yd8v3"]
+[ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_pressed.svg" id="16_brux8"]
 [ext_resource type="Texture2D" uid="uid://cmcopyn1a3sro" path="res://Assets/Purchases/UpOneValue/UpOneValue_hover.svg" id="17_i0loa"]
-[ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_Disabled.svg" id="18_5uigb"]
+[ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_disabled.svg" id="18_5uigb"]
 [ext_resource type="Texture2D" uid="uid://buph4c54bm37m" path="res://Assets/Purchases/AddX/AddX_normal.svg" id="19_5uigb"]
 [ext_resource type="Texture2D" uid="uid://ci8pkkp6w8mqf" path="res://Assets/Purchases/AddX/AddX_pressed.svg" id="20_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://dav6ff20naei6" path="res://Assets/Purchases/AddX/AddX_hover.svg" id="21_wn6jy"]
@@ -127,6 +129,10 @@ stencil_flags = 2
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_yf5fn")
 size = Vector2(2.75, 1.54)
+
+[sub_resource type="MultiMesh" id="MultiMesh_gkotd"]
+transform_format = 1
+mesh = ExtResource("9_yo6j2")
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
 
@@ -400,6 +406,11 @@ current = true
 [node name="MeshInstance3D" type="MeshInstance3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1491189527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="CoinDisplay" type="MultiMeshInstance3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1461466277]
+material_override = ExtResource("8_e2tf5")
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_gkotd")
 
 [node name="Coins" type="Node3D" parent="UI/LeftZone/TabContainer2/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
 
