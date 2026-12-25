@@ -1,10 +1,8 @@
 extends RigidBody3D
 class_name Coin
 
-@onready var side1_text: MeshInstance3D = $"Speen/Side 1"
-@onready var side2_text: MeshInstance3D = $"Speen/Side 2"
-@onready var spinner: Node3D = $Speen
-@onready var spinner_bottom: Node3D = $Speen/Bottom
+@onready var side1_text: Label3D = $"Side 1"
+@onready var side2_text: Label3D = $"Side 2"
 
 @export var side_eq_1: String = "1":
 	set(v):
@@ -47,7 +45,7 @@ var streak_bonus: float = 1.1
 var mouse: Vector2 = Vector2()
 const DIST: int = 1000
 
-func fit_mesh(v: MeshInstance3D, to_width: float):
+func fit_mesh(v: Label3D, to_width: float):
 	var bounds: AABB = v.get_aabb()
 	v.scale.x = to_width / bounds.get_longest_axis_size()
 	v.scale.y = to_width / bounds.get_longest_axis_size()
@@ -65,37 +63,10 @@ func refresh_text(regenerate: bool = false):
 	if regenerate:
 		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([added_value_1, multiplied_value_1])
 		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([added_value_2, multiplied_value_2])
-	(side1_text.mesh as TextMesh).text = side_eq_written_1
-	(side1_text.mesh as TextMesh).request_update()
-	(side2_text.mesh as TextMesh).text = side_eq_written_2
-	(side2_text.mesh as TextMesh).request_update()
+	side1_text.text = side_eq_written_1
+	side2_text.text = side_eq_written_2
 	fit_mesh.call_deferred(side1_text, 0.46 * sqrt(2))
 	fit_mesh.call_deferred(side2_text, 0.46 * sqrt(2))
-
-var _spin_lerp: float = 0
-var _lerp_start: float = 0
-var _lerp_target: float = 0
-
-func _process(delta: float):
-	if stopped or shop:
-		if shop:
-			_lerp_start = spinner.rotation.y
-			_lerp_target = 0
-		elif _spin_lerp == 0:
-			var dif: Vector3 = spinner_bottom.global_position - spinner.global_position
-			var dir: Vector2 = Vector2(dif.x, dif.z).normalized()
-			if dir == Vector2.ZERO:
-				dir = Vector2.RIGHT
-			_lerp_start = spinner.rotation.y
-			var side1up: bool = side1_text.global_position.y > side2_text.global_position.y
-			var s: int = -1 if side1up else 1
-			_lerp_target = spinner.rotation.y - s * (atan2(dir.y, dir.x) - PI * 0.5)
-		var d: float = clampf(_spin_lerp / 0.25, 0, 1)
-		d = (d - 1) ** 3 + 1
-		spinner.rotation.y = lerp_angle(_lerp_start, _lerp_target, d)
-		_spin_lerp += delta
-	else:
-		_spin_lerp = 0
 
 func _input(_event: InputEvent) -> void:
 	mouse = get_viewport().get_mouse_position()

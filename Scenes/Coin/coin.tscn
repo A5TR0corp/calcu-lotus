@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dl6kji5jonvvm"]
 
 [ext_resource type="Script" uid="uid://bahayuey16jje" path="res://Scenes/Coin/coin.gd" id="1_peex2"]
-[ext_resource type="Material" uid="uid://q52e4prkidyn" path="res://Scenes/Coin/gold_contrast.tres" id="2_ld3c2"]
 [ext_resource type="ArrayMesh" uid="uid://bdpypxsnjpq2t" path="res://Assets/Models/Coin/coin.obj" id="2_tqkpo"]
 [ext_resource type="Texture2D" uid="uid://copdjaxgudrw5" path="res://Assets/AngelHalo.svg" id="3_bbafa"]
 [ext_resource type="Material" uid="uid://mbrjy0jio3mh" path="res://Scenes/Coin/gold_base.tres" id="3_q106a"]
@@ -14,20 +13,6 @@ bounce = 0.32
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
 margin = 1.0
 height = 0.05
-
-[sub_resource type="TextMesh" id="TextMesh_0t63x"]
-resource_local_to_scene = true
-material = ExtResource("2_ld3c2")
-text = "1"
-font_size = 24
-depth = 0.1
-
-[sub_resource type="TextMesh" id="TextMesh_v7riw"]
-resource_local_to_scene = true
-material = ExtResource("2_ld3c2")
-text = "2"
-font_size = 24
-depth = 0.1
 
 [node name="Coin" type="RigidBody3D" unique_id=944493620 groups=["coins"]]
 physics_material_override = SubResource("PhysicsMaterial_v5i0k")
@@ -47,22 +32,25 @@ cast_shadow = 0
 mesh = ExtResource("2_tqkpo")
 surface_material_override/0 = ExtResource("3_q106a")
 
-[node name="Speen" type="Node3D" parent="." unique_id=144863354]
+[node name="Side 1" type="Label3D" parent="." unique_id=61380514]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.04, 0)
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.11548851, 0.09068278, 0.022190815, 1)
+text = "1"
+font_size = 64
+outline_size = 0
 
-[node name="Side 1" type="MeshInstance3D" parent="Speen" unique_id=1483065236]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.02, 0)
-cast_shadow = 0
-mesh = SubResource("TextMesh_0t63x")
+[node name="Side 2" type="Label3D" parent="." unique_id=2038292064]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, -0.04, 0)
+double_sided = false
+alpha_cut = 1
+modulate = Color(0.11548851, 0.09068278, 0.022190815, 1)
+text = "1"
+font_size = 64
+outline_size = 0
 
-[node name="Side 2" type="MeshInstance3D" parent="Speen" unique_id=1316790194]
-transform = Transform3D(-1, -8.742278e-08, -4.371139e-08, 4.371139e-08, 1.9106855e-15, -1, 8.742278e-08, -1, 1.9106855e-15, 0, -0.02, 0)
-cast_shadow = 0
-mesh = SubResource("TextMesh_v7riw")
-
-[node name="Bottom" type="Marker3D" parent="Speen" unique_id=1123552746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
-
-[node name="Sprite3D" type="Sprite3D" parent="Speen" unique_id=568071082]
+[node name="AngelSprite" type="Sprite3D" parent="." unique_id=568071082]
 sorting_offset = 99999.0
 cast_shadow = 0
 ignore_occlusion_culling = true
@@ -71,7 +59,7 @@ double_sided = false
 alpha_cut = 1
 texture = ExtResource("3_bbafa")
 
-[node name="Sprite3D2" type="Sprite3D" parent="Speen" unique_id=1779420829]
+[node name="DevilSprite" type="Sprite3D" parent="." unique_id=1779420829]
 transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, 0, 0)
 cast_shadow = 0
 ignore_occlusion_culling = true
