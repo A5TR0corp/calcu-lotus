@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bahayuey16jje" path="res://Scenes/Coin/coin.gd" id="1_peex2"]
 [ext_resource type="Material" uid="uid://q52e4prkidyn" path="res://Scenes/Coin/gold_contrast.tres" id="2_ld3c2"]
+[ext_resource type="ArrayMesh" uid="uid://bdpypxsnjpq2t" path="res://Assets/Models/Coin/coin.obj" id="2_tqkpo"]
 [ext_resource type="Texture2D" uid="uid://copdjaxgudrw5" path="res://Assets/AngelHalo.svg" id="3_bbafa"]
+[ext_resource type="Material" uid="uid://mbrjy0jio3mh" path="res://Scenes/Coin/gold_base.tres" id="3_q106a"]
 [ext_resource type="Texture2D" uid="uid://bj1xg5c1kg0qw" path="res://Assets/DevilHorns.svg" id="4_ywtkp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v5i0k"]
@@ -39,6 +41,11 @@ side_eq_written_2 = "½"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=72323203]
 shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="Cyl" type="MeshInstance3D" parent="." unique_id=1759634731]
+cast_shadow = 0
+mesh = ExtResource("2_tqkpo")
+surface_material_override/0 = ExtResource("3_q106a")
 
 [node name="Speen" type="Node3D" parent="." unique_id=144863354]
 
