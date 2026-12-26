@@ -13,6 +13,27 @@
 [ext_resource type="StyleBox" uid="uid://dnnxa1q3opfn2" path="res://Theme/tab/tab_container.tres" id="5_6fe7k"]
 [ext_resource type="StyleBox" uid="uid://bpf1dopf1gy10" path="res://Theme/tab/tab_container_unselected.tres" id="5_f43ut"]
 [ext_resource type="StyleBox" uid="uid://cqsavk4ef85is" path="res://Theme/button/button_normal.tres" id="5_wglgi"]
+[ext_resource type="FontFile" uid="uid://cbu2r60ws6ltw" path="res://Assets/jetbrains-mono.regular.ttf" id="7_ygwf6"]
+[ext_resource type="StyleBox" uid="uid://c5i6a21y8715w" path="res://Theme/foldable/foldable_container.tres" id="8_oainv"]
+[ext_resource type="StyleBox" uid="uid://bd70aay7hr746" path="res://Theme/foldable/foldable_container_title.tres" id="9_3bd24"]
+[ext_resource type="StyleBox" uid="uid://di78u733pbm5q" path="res://Theme/foldable/foldable_container_title_hovered.tres" id="10_oainv"]
+[ext_resource type="StyleBox" uid="uid://duundnbjachf8" path="res://Theme/panel/panel_container.tres" id="10_ouq04"]
+
+[sub_resource type="DPITexture" id="DPITexture_l3p4d"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".45\" stroke-width=\"2\" d=\"m5 7 3 3 3-3\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_glndp"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".45\" stroke-width=\"2\" d=\"m11.011063 9.9776246-3.0222094-2.9776246-2.9776247 3.02221\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_p2nsx"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".45\" stroke-width=\"2\" d=\"m6 11 3-3-3-3\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_d3if7"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".45\" stroke-width=\"2\" d=\"m9 11-3-3 3-3\"/></svg>
+"
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdjwd"]
 content_margin_top = 2.0
@@ -25,7 +46,24 @@ Button/styles/disabled = ExtResource("4_wglgi")
 Button/styles/hover = ExtResource("4_hkd0c")
 Button/styles/normal = ExtResource("5_wglgi")
 Button/styles/pressed = ExtResource("5_wglgi")
-PanelContainer/styles/panel = ExtResource("1_xnwjk")
+FoldableContainer/colors/collapsed_font_color = Color(1, 1, 1, 1)
+FoldableContainer/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+FoldableContainer/colors/font_outline_color = Color(1, 1, 1, 1)
+FoldableContainer/colors/hover_font_color = Color(0.95, 0.95, 0.95, 1)
+FoldableContainer/constants/h_separation = 2
+FoldableContainer/constants/outline_size = 0
+FoldableContainer/font_sizes/font_size = 16
+FoldableContainer/fonts/font = ExtResource("7_ygwf6")
+FoldableContainer/icons/expanded_arrow = SubResource("DPITexture_l3p4d")
+FoldableContainer/icons/expanded_arrow_mirrored = SubResource("DPITexture_glndp")
+FoldableContainer/icons/folded_arrow = SubResource("DPITexture_p2nsx")
+FoldableContainer/icons/folded_arrow_mirrored = SubResource("DPITexture_d3if7")
+FoldableContainer/styles/panel = ExtResource("8_oainv")
+FoldableContainer/styles/title_collapsed_hover_panel = ExtResource("9_3bd24")
+FoldableContainer/styles/title_collapsed_panel = ExtResource("10_oainv")
+FoldableContainer/styles/title_hover_panel = ExtResource("10_oainv")
+FoldableContainer/styles/title_panel = ExtResource("9_3bd24")
+PanelContainer/styles/panel = ExtResource("10_ouq04")
 SplitContainer/constants/separation = 8
 SplitContainer/styles/split_bar_background = ExtResource("4_f43ut")
 TabContainer/styles/panel = ExtResource("5_6fe7k")

@@ -64,11 +64,8 @@ content_margin_top = 6.0
 content_margin_right = 6.0
 content_margin_bottom = 6.0
 bg_color = Color(0, 0, 0, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
 border_width_bottom = 4
-border_color = Color(0.13948253, 0.16336465, 0.19200465, 1)
+border_color = Color(0.10980392, 0.11764706, 0.1254902, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -159,9 +156,9 @@ coin_formula2_text = NodePath("LeftZone/MiddleSection/HBoxContainer/VBoxContaine
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.0
-split_offsets = PackedInt32Array(-296, 265)
+split_offsets = PackedInt32Array(-274, 193)
 drag_nested_intersections = true
-split_offset = -296
+split_offset = -274
 
 [node name="TopBar" type="TabContainer" parent="UI/LeftZone" unique_id=1797881081]
 layout_mode = 2
@@ -182,6 +179,7 @@ metadata/_tab_name = "Coin Counter"
 
 [node name="AngelCoinsProgress" type="Container" parent="UI/LeftZone/TopBar/CoinsZone" unique_id=1966253888]
 custom_minimum_size = Vector2(0, 37)
+custom_maximum_size = Vector2(32, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("12_6cn7b")
@@ -226,10 +224,11 @@ fill_mode = 2
 show_percentage = false
 
 [node name="AngelCoinsTexture" type="TextureRect" parent="UI/LeftZone/TopBar/CoinsZone" unique_id=1321555998]
+custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
 texture = ExtResource("8_3feei")
 expand_mode = 2
-stretch_mode = 4
+stretch_mode = 5
 
 [node name="AngelCoinsLabel" type="Label" parent="UI/LeftZone/TopBar/CoinsZone" unique_id=447562789]
 layout_mode = 2
@@ -246,6 +245,7 @@ layout_mode = 2
 
 [node name="DevilCoinsProgress" type="Container" parent="UI/LeftZone/TopBar/CoinsZone" unique_id=579222163]
 custom_minimum_size = Vector2(0, 37)
+custom_maximum_size = Vector2(32, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("12_6cn7b")
@@ -290,10 +290,11 @@ fill_mode = 2
 show_percentage = false
 
 [node name="DevilCoinsTexture" type="TextureRect" parent="UI/LeftZone/TopBar/CoinsZone" unique_id=1291477613]
+custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
 texture = ExtResource("9_elx8h")
 expand_mode = 2
-stretch_mode = 4
+stretch_mode = 5
 
 [node name="DevilCoinsLabel" type="Label" parent="UI/LeftZone/TopBar/CoinsZone" unique_id=1762115667]
 layout_mode = 2

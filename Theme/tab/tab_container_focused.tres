@@ -3,12 +3,9 @@
 [resource]
 content_margin_left = 12.0
 content_margin_right = 12.0
-bg_color = Color(0.23537049, 0.23537055, 0.23537043, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
+bg_color = Color(0.26666668, 0.28235295, 0.29411766, 1)
 border_width_bottom = 4
-border_color = Color(0.49, 0.49, 0.49, 1)
+border_color = Color(0.36078432, 0.3764706, 0.3882353, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
