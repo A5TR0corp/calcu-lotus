@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://c5gin700owt52"]
 
 [ext_resource type="Script" uid="uid://cxlsqgmmr60dn" path="res://roomba.gd" id="1_feait"]
+[ext_resource type="ArrayMesh" uid="uid://dshvec6oklxhx" path="res://Assets/Models/Roomba/roomba.obj" id="2_0if1f"]
+[ext_resource type="Texture2D" uid="uid://dy7ouiwi4xqkd" path="res://Assets/Models/Roomba/roomba.png" id="3_aljrj"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_lxqjq"]
 height = 0.2
 radius = 0.3
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_8gkg3"]
-top_radius = 0.3
-bottom_radius = 0.3
-height = 0.2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t5mej"]
+albedo_texture = ExtResource("3_aljrj")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_wn6jy"]
 height = 0.4
@@ -30,7 +30,8 @@ script = ExtResource("1_feait")
 shape = SubResource("CylinderShape3D_lxqjq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=396642981]
-mesh = SubResource("CylinderMesh_8gkg3")
+mesh = ExtResource("2_0if1f")
+surface_material_override/0 = SubResource("StandardMaterial3D_t5mej")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=335042151]
 collision_layer = 0
