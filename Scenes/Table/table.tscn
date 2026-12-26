@@ -115,7 +115,7 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "buy_roomba_button", "add_value_button", "add_mult_button", "add_x_button", "add_luck_button", "add_roomba_speed_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "buy_roomba_text", "add_value_text", "mult_value_text", "add_x_text", "add_luck_text", "add_roomba_speed_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "roomba_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "buy_roomba_button", "add_value_button", "add_mult_button", "add_x_button", "add_luck_button", "add_roomba_speed_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "buy_roomba_text", "add_value_text", "mult_value_text", "add_x_text", "add_luck_text", "add_roomba_speed_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "roomba_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text", "past_coin_values_node")]
 layout_mode = 2
 split_offsets = PackedInt32Array(64)
 drag_nested_intersections = true
@@ -152,8 +152,9 @@ devil_coin_bad = NodePath("LeftZone/TopBar/CoinsZone/DevilCoinsProgress/PanelCon
 coin_node = NodePath("LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins")
 roomba_node = NodePath("LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Roombas")
 shop_marker_node = NodePath("LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/ShopMarkers")
-coin_formula1_text = NodePath("LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel/VBoxContainer/Label")
-coin_formula2_text = NodePath("LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel2/VBoxContainer/Label")
+coin_formula1_text = NodePath("LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel/VBoxContainer/Label")
+coin_formula2_text = NodePath("LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel2/VBoxContainer/Label")
+past_coin_values_node = NodePath("LeftZone/MiddleSection/HBoxContainer/ScrollContainer/PastCoinValues")
 
 [node name="LeftZone" type="VSplitContainer" parent="UI" unique_id=2119309776]
 layout_mode = 2
@@ -328,6 +329,15 @@ layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "Screen"
 
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer" unique_id=1674404480]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="PastCoinValues" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/ScrollContainer" unique_id=445035184]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer" unique_id=2088482940]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -487,20 +497,20 @@ size_flags_horizontal = 3
 text = "2"
 horizontal_alignment = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer" unique_id=165053211]
+[node name="CoinFormulas" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer" unique_id=165053211]
 custom_minimum_size = Vector2(75, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Panel" type="PanelContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer" unique_id=1225600966]
+[node name="Panel" type="PanelContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas" unique_id=1225600966]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel" unique_id=1978670729]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel" unique_id=1978670729]
 layout_mode = 2
 
-[node name="FrontTitle" type="TextureRect" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel/VBoxContainer" unique_id=176116024]
+[node name="FrontTitle" type="TextureRect" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel/VBoxContainer" unique_id=176116024]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.4
@@ -508,22 +518,22 @@ texture = ExtResource("8_3feei")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel/VBoxContainer" unique_id=1876264786]
+[node name="Label" type="Label" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel/VBoxContainer" unique_id=1876264786]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Panel2" type="PanelContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer" unique_id=2105358426]
+[node name="Panel2" type="PanelContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas" unique_id=2105358426]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel2" unique_id=960262066]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel2" unique_id=960262066]
 layout_mode = 2
 
-[node name="BackTitle" type="TextureRect" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel2/VBoxContainer" unique_id=284587930]
+[node name="BackTitle" type="TextureRect" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel2/VBoxContainer" unique_id=284587930]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.4
@@ -531,7 +541,7 @@ texture = ExtResource("9_elx8h")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/LeftZone/MiddleSection/HBoxContainer/VBoxContainer/Panel2/VBoxContainer" unique_id=63177862]
+[node name="Label" type="Label" parent="UI/LeftZone/MiddleSection/HBoxContainer/CoinFormulas/Panel2/VBoxContainer" unique_id=63177862]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 28

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cptx1hhe328e8"]
+
+[ext_resource type="Texture2D" uid="uid://dvfkrva2ms7p0" path="res://Assets/Table/positive.png" id="1_cb30y"]
+[ext_resource type="Texture2D" uid="uid://cerxvpmbwjm1r" path="res://Assets/FrontSide.svg" id="2_nqwg0"]
+
+[node name="CoinValue" type="PanelContainer" unique_id=624704965]
+clip_contents = true
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1791556779]
+layout_mode = 2
+
+[node name="SignImage" type="TextureRect" parent="HBoxContainer" unique_id=405246344]
+layout_mode = 2
+texture = ExtResource("1_cb30y")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="CoinImage" type="TextureRect" parent="HBoxContainer" unique_id=752273870]
+layout_mode = 2
+texture = ExtResource("2_nqwg0")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="CoinValue" type="Label" parent="HBoxContainer" unique_id=2067941434]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "100"
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000

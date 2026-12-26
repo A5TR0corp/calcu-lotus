@@ -14,6 +14,8 @@ static var bought_mult: int = 0
 static var bought_sine: int = 0
 static var bought_cosine: int = 0
 
+static var past_coin_values: Array = []
+
 static func progress_to_next_coin(angel: bool) -> float:
 	if angel:
 		return _angel_coins - get_coins(true)

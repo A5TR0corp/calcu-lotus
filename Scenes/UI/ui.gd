@@ -41,6 +41,8 @@ extends Control
 @export_group("Formula")
 @export var coin_formula1_text: Label
 @export var coin_formula2_text: Label
+@export_group("Past Coin Values")
+@export var past_coin_values_node: VBoxContainer
 var shop_markers: Array:
 	get():
 		return shop_marker_node.get_children()
@@ -62,11 +64,17 @@ var upgrading: int = 0
 
 const COIN = preload("uid://dl6kji5jonvvm")
 const ROOMBA = preload("uid://c5gin700owt52")
+const COIN_VALUE = preload("uid://cptx1hhe328e8")
+const NEGATIVE = preload("uid://bebwajj5r0wy6")
+const POSITIVE = preload("uid://dvfkrva2ms7p0")
+const BACK_SIDE = preload("uid://dfhl51awqkd7g")
+const FRONT_SIDE = preload("uid://cerxvpmbwjm1r")
 
 func _ready():
 	_reload_money_changed()
 	Radio.money_changed.connect(_reload_money_changed)
 	Radio.on_coin_inspected.connect(_set_coin_formula_text)
+	Radio.coin_value_added.connect(_spawn_past_coin_value)
 
 func _process(_delta: float) -> void:
 	sine_wave_progress.value = sine_wave_timer.time_left
@@ -91,6 +99,47 @@ func _reload_button_state() -> void:
 	add_roomba_speed_button.disabled = not Globals.can_afford(_roomba_speed_cost(), true) or in_shop
 	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false) or sine_wave_wait == sine_wave_min_wait
 	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), true) or cosine_wave_wait == cosine_wave_min_wait
+
+func _spawn_past_coin_value(value: Array):
+	for i: Dictionary in value:
+		var coin_value: PanelContainer = COIN_VALUE.instantiate()
+		var sign_texture: TextureRect = coin_value.get_child(0).get_child(0)
+		var coin_image: TextureRect = coin_value.get_child(0).get_child(1)
+		var coin_text: Label = coin_value.get_child(0).get_child(2)
+		var tween: Tween = create_tween()
+		past_coin_values_node.add_child(coin_value)
+		if i.get(0) > 0: sign_texture.texture = POSITIVE
+		else: sign_texture.texture = NEGATIVE
+		if i.get(1) == true: coin_image.texture = FRONT_SIDE
+		else: coin_image.texture = BACK_SIDE
+		coin_text.text = String.num(i.get(0), 3)
+		coin_value.modulate = Color(1, 1, 1, 0)
+		tween.tween_property(
+			coin_value,
+			"modulate",
+			Color(1, 1, 1, 1),
+			0.3
+		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.finished.connect(
+			func():
+				tween.kill()
+		)
+		Globals.past_coin_values.erase(i)
+		get_tree().create_timer(2.0).timeout.connect(
+			func():
+				var tween2: Tween = create_tween()
+				tween2.tween_property(
+					coin_value,
+					"modulate",
+					Color(1, 1, 1, 0),
+					0.3
+				).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+				tween2.finished.connect(
+					func():
+						tween2.kill()
+						coin_value.queue_free()
+				)
+		)
 
 func _set_coin_formula_text(coin: Coin):
 	coin_formula1_text.text = coin.side_eq_written_1

@@ -91,8 +91,11 @@ func cash_out() -> void:
 	_make_streak_text(streakMult)
 	if side1:
 		Globals.add_money(v, side_1_angel)
+		Globals.past_coin_values.append({0: v, 1: side_1_angel})
 	else:
 		Globals.add_money(v, side_2_angel)
+		Globals.past_coin_values.append({0: v, 1: side_2_angel})
+	Radio.coin_value_added.emit(Globals.past_coin_values)
 	
 	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
 	else: SFX.play_sound(SFX.ID.BAD)
