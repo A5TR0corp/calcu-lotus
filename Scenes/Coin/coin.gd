@@ -25,8 +25,7 @@ class_name Coin
 var side_1_angel: bool = true
 var side_2_angel: bool = false
 
-var stopped: bool = false
-var is_flipped_by_mouse: bool = false
+var is_flipped: bool = false
 var shop: bool = false
 var UI: Control
 var shop_side: int
@@ -42,8 +41,7 @@ var enable_x: bool = false
 var streak: Array
 var streak_bonus: float = 1.1
 
-var mouse: Vector2 = Vector2()
-const DIST: int = 1000
+const DIST: int = 50
 
 func fit_mesh(v: Label3D, to_width: float):
 	var bounds: AABB = v.get_aabb()
@@ -55,8 +53,7 @@ func _ready():
 	refresh_text()
 
 func _on_sleeping_state_changed() -> void:
-	stopped = sleeping
-	if sleeping and is_flipped_by_mouse: cash_out()
+	if sleeping and is_flipped: cash_out()
 
 func refresh_text(regenerate: bool = false):
 	if not is_node_ready():
@@ -70,11 +67,10 @@ func refresh_text(regenerate: bool = false):
 	fit_mesh.call_deferred(side2_text, 0.8)
 
 func _input(_event: InputEvent) -> void:
-	mouse = get_viewport().get_mouse_position()
 	get_mouse_world_pos()
 
-func cash_out():
-	is_flipped_by_mouse = false
+func cash_out() -> void:
+	is_flipped = false
 	var y1 = side1_text.global_position.y
 	var y2 = side2_text.global_position.y
 	var side1 = y1 > y2
@@ -101,14 +97,14 @@ func cash_out():
 	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
 	else: SFX.play_sound(SFX.ID.BAD)
 
-func try_flip(bias: Vector3 = Vector3.ZERO, forced: bool = false):
+func try_flip(bias: Vector3 = Vector3.ZERO) -> void:
 	if shop:
 		return
 	
 	var bias_x = bias.x + Globals.luck / 100.0
 	var bias_y = bias.y + Globals.luck / 100.0
 	var bias_z = bias.z
-	if stopped or (forced and linear_velocity.length() < 0.05):
+	if is_flipped == false:
 		SFX.play_sound(SFX.ID.COIN_FLIP)
 		var force: Vector3 = Vector3(randf_range(-1, 1) + bias_x, randf_range(6, 10) + bias_y, randf_range(-1, 1) + bias_z)
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))
@@ -116,7 +112,7 @@ func try_flip(bias: Vector3 = Vector3.ZERO, forced: bool = false):
 		apply_torque_impulse(Vector3(randf_range(-0.1, 0.1), randf_range(-1, 1), randf_range(-0.1, 0.1)))
 		apply_impulse(force, pos)
 		
-		is_flipped_by_mouse = true
+		is_flipped = true
 
 func _make_streak_text(streakMult: float):
 	var label: Label3D = Label3D.new()
@@ -181,7 +177,8 @@ func force_upgrade():
 	refresh_text(true)
 	return
 
-func get_mouse_world_pos():
+func get_mouse_world_pos() -> void:
+	var mouse = get_viewport().get_mouse_position()
 	var space = get_world_3d().direct_space_state
 	var start = get_viewport().get_camera_3d().project_ray_origin(mouse)
 	var end = get_viewport().get_camera_3d().project_position(mouse, DIST)
@@ -190,25 +187,25 @@ func get_mouse_world_pos():
 	params.to = end
 	
 	var result = space.intersect_ray(params)
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		if result.is_empty() == false and result.collider == self and shop and (requested_value != 0 or requested_mult != 0 or requested_x):
-			if shop_side == 0: 
-				added_value_1 += requested_value
-				if enable_x: multiplied_value_1 += requested_mult
-				if requested_x: enable_x = requested_x
-			else: 
-				added_value_2 += requested_value
-				if enable_x: multiplied_value_2 += requested_mult
-			if requested_x: 
-				enable_x = requested_x
-				multiplied_value_1 = requested_mult
-				multiplied_value_2 = requested_mult
-			requested_value = 0.0
-			requested_mult = 0.0
-			refresh_text(true)
-			UI.exit_shop()
-		elif result.is_empty() == false and result.collider == self:
-			try_flip(Vector3.ZERO)
-	
 	if result.is_empty() == false and result.collider == self:
 		Radio.on_coin_inspected.emit(self)
+		
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			if shop and (requested_value != 0 or requested_mult != 0 or requested_x):
+				if shop_side == 0: 
+					added_value_1 += requested_value
+					if enable_x: multiplied_value_1 += requested_mult
+					if requested_x: enable_x = requested_x
+				else: 
+					added_value_2 += requested_value
+					if enable_x: multiplied_value_2 += requested_mult
+				if requested_x: 
+					enable_x = requested_x
+					multiplied_value_1 = requested_mult
+					multiplied_value_2 = requested_mult
+				requested_value = 0.0
+				requested_mult = 0.0
+				refresh_text(true)
+				UI.exit_shop()
+			else:
+				try_flip()

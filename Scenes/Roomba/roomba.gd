@@ -17,8 +17,9 @@ func _physics_process(delta: float) -> void:
 	if collision:
 		direction = direction.bounce(collision.get_normal()).normalized()
 		global_rotation.y = atan2(direction.x, direction.z)
+		SFX.play_hit_sound(direction)
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("coins"):
-		body.try_flip(direction, true)
+		body.try_flip(direction)

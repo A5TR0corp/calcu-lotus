@@ -319,7 +319,7 @@ func _on_sine_wave_timer_timeout() -> void:
 	for coin: Coin in coins:
 		get_tree().create_timer((sin(coin.global_position.z / 6) * 0.75) + 0.75).timeout.connect(
 			func():
-				coin.try_flip(Vector3(0, 0, cos(coin.global_position.z / 6) * sine_wave_push), true)
+				coin.try_flip(Vector3(0, 0, cos(coin.global_position.z / 6) * sine_wave_push))
 		)
 
 func _cosine_wave_cost():
@@ -363,7 +363,7 @@ func _on_cosine_wave_timer_timeout() -> void:
 	for coin: Coin in coins:
 		get_tree().create_timer((cos(coin.global_position.x / 10) * 0.75) + 0.75).timeout.connect(
 			func():
-				coin.try_flip(Vector3(-sin(coin.global_position.x / 10) * cosine_wave_push, 0, 0), true)
+				coin.try_flip(Vector3(-sin(coin.global_position.x / 10) * cosine_wave_push, 0, 0))
 		)
 
 func _luck_cost():

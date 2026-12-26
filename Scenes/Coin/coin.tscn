@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bj1xg5c1kg0qw" path="res://Assets/DevilHorns.svg" id="4_ywtkp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v5i0k"]
-friction = 0.1
+friction = 0.15
 bounce = 0.32
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
