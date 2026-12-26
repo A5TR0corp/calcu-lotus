@@ -4,8 +4,10 @@ static var _angel_coins: float = 500000
 static var _devil_coins: float = 500
 
 static var luck: int = 0
+static var roomba_speed_multiplier: float = 1.0
 
 static var bought_coins: int = 0
+static var bought_roombas: int = 0
 static var bought_value: int = 0
 static var bought_x: int = 0
 static var bought_mult: int = 0

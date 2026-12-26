@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c5gin700owt52"]
+
+[ext_resource type="Script" uid="uid://cxlsqgmmr60dn" path="res://roomba.gd" id="1_feait"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lxqjq"]
+height = 0.2
+radius = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8gkg3"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wn6jy"]
+height = 0.4
+radius = 0.4
+
+[node name="Roomba" type="AnimatableBody3D" unique_id=1961551516]
+collision_layer = 2
+collision_mask = 2
+input_ray_pickable = false
+axis_lock_linear_y = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+sync_to_physics = false
+script = ExtResource("1_feait")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=532525028]
+shape = SubResource("CylinderShape3D_lxqjq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=396642981]
+mesh = SubResource("CylinderMesh_8gkg3")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=335042151]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=626184804]
+shape = SubResource("CylinderShape3D_wn6jy")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

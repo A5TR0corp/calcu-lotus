@@ -100,15 +100,14 @@ func cash_out():
 	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
 	else: SFX.play_sound(SFX.ID.BAD)
 
-func try_flip(bias: Vector3):
+func try_flip(bias: Vector3 = Vector3.ZERO, forced: bool = false):
 	if shop:
 		return
 	
 	var bias_x = bias.x + Globals.luck / 100.0
 	var bias_y = bias.y + Globals.luck / 100.0
 	var bias_z = bias.z
-	
-	if stopped:
+	if stopped or (forced and linear_velocity.length() < 0.05):
 		SFX.play_sound(SFX.ID.COIN_FLIP)
 		var force: Vector3 = Vector3(randf_range(-1, 1) + bias_x, randf_range(6, 10) + bias_y, randf_range(-1, 1) + bias_z)
 		var pos: Vector3 = Vector3(randf_range(-0.2, 0.2), 0, randf_range(-0.2, 0.2))

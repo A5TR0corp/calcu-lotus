@@ -1,31 +1,44 @@
 extends Control
 
+@export_group("Currency")
 @export var angel_coins_label: Label
 @export var devil_coins_label: Label
+@export_group("Buttons")
 @export var buy_coin_button: TextureButton
+@export var buy_roomba_button: TextureButton
 @export var add_value_button: TextureButton
 @export var add_mult_button: TextureButton
 @export var add_x_button: TextureButton
 @export var add_luck_button: TextureButton
+@export var add_roomba_speed_button: TextureButton
 @export var sine_wave_button: Button
 @export var cosine_wave_button: Button
+@export_group("Labels")
 @export var buy_coin_text: Label
+@export var buy_roomba_text: Label
 @export var add_value_text: Label
 @export var mult_value_text: Label
 @export var add_x_text: Label
 @export var add_luck_text: Label
+@export var add_roomba_speed_text: Label
 @export var sine_wave_text: Label
 @export var cosine_wave_text: Label
+@export_group("Timers")
 @export var sine_wave_timer: Timer
 @export var cosine_wave_timer: Timer
+@export_group("Progress Bars")
 @export var sine_wave_progress: ProgressBar
 @export var cosine_wave_progress: ProgressBar
+@export_group("Coin Progress")
 @export var angel_coin_good: Range
 @export var angel_coin_bad: Range
 @export var devil_coin_good: Range
 @export var devil_coin_bad: Range
+@export_group("Nodes")
 @export var coin_node: Node3D
+@export var roomba_node: Node3D
 @export var shop_marker_node: Node
+@export_group("Formula")
 @export var coin_formula1_text: Label
 @export var coin_formula2_text: Label
 var shop_markers: Array:
@@ -45,6 +58,7 @@ var original_ang_vel: Array[Vector3]
 var in_shop: bool = false
 
 const COIN = preload("uid://dl6kji5jonvvm")
+const ROOMBA = preload("uid://c5gin700owt52")
 
 func _ready():
 	_reload_money_changed()
@@ -66,10 +80,12 @@ func _reload_money_changed() -> void:
 
 func _reload_button_state() -> void:
 	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost(), true) or in_shop
+	buy_roomba_button.disabled = not Globals.can_afford(_roomba_cost(), true) or in_shop
 	add_value_button.disabled = not Globals.can_afford(_add_value_cost(), true) or in_shop
 	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost(), false) or not _check_upgrade(0.5, false) or in_shop
 	add_x_button.disabled = not Globals.can_afford(_x_cost(), false) or not _check_upgrade(1, true) or in_shop
 	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
+	add_roomba_speed_button.disabled = not Globals.can_afford(_roomba_speed_cost(), true) or in_shop
 	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false)
 	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), true)
 
@@ -278,7 +294,7 @@ func _on_sine_wave_timer_timeout() -> void:
 	for coin: Coin in coins:
 		get_tree().create_timer((sin(coin.global_position.z / 6) * 0.75) + 0.75).timeout.connect(
 			func():
-				coin.try_flip(Vector3(0, 0, cos(coin.global_position.z / 6) * sine_wave_push))
+				coin.try_flip(Vector3(0, 0, cos(coin.global_position.z / 6) * sine_wave_push), true)
 		)
 
 func _cosine_wave_cost():
@@ -310,7 +326,7 @@ func _on_cosine_wave_timer_timeout() -> void:
 	for coin: Coin in coins:
 		get_tree().create_timer((cos(coin.global_position.x / 10) * 0.75) + 0.75).timeout.connect(
 			func():
-				coin.try_flip(Vector3(-sin(coin.global_position.x / 10) * cosine_wave_push, 0, 0))
+				coin.try_flip(Vector3(-sin(coin.global_position.x / 10) * cosine_wave_push, 0, 0), true)
 		)
 
 func _luck_cost():
@@ -323,4 +339,32 @@ func _on_add_luck_button_pressed() -> void:
 		Globals.luck += 1
 		cost = _luck_cost()
 		add_luck_text.text = str(cost)
+		_reload_button_state()
+
+func _roomba_cost():
+	return ceili(((1.6*Globals.bought_roombas)**3) + 20)
+
+func _on_buy_roomba_button_pressed() -> void:
+	var cost = _roomba_cost()
+	if Globals.can_afford(cost, true):
+		Globals.try_buy(cost, true)
+		Globals.bought_roombas += 1
+		cost = _roomba_cost()
+		buy_roomba_text.text = str(cost)
+		
+		var roomba = ROOMBA.instantiate()
+		roomba_node.add_child(roomba)
+		roomba.global_position = Vector3(randf_range(-18, 18), 0, randf_range(-8, 8))
+		_reload_button_state()
+
+func _roomba_speed_cost():
+	return ceili(((1.6*(Globals.roomba_speed_multiplier*2))**3) + 60)
+
+func _on_add_roomba_speed_button_pressed() -> void:
+	var cost = _roomba_speed_cost()
+	if Globals.can_afford(cost, true):
+		Globals.try_buy(cost, true)
+		Globals.roomba_speed_multiplier += 0.5
+		cost = _roomba_speed_cost()
+		add_roomba_speed_text.text = str(cost)
 		_reload_button_state()
