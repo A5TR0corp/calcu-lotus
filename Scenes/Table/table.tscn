@@ -209,22 +209,6 @@ layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "Coin Counter"
 
-[node name="AngelCoinsTexture" type="TextureRect" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1321555998]
-layout_mode = 2
-texture = ExtResource("8_3feei")
-expand_mode = 2
-stretch_mode = 4
-
-[node name="AngelCoinsLabel" type="Label" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=447562789]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-text = "0"
-vertical_alignment = 1
-resize_font_to_fit = true
-maximum_font_size = 1025
-metadata/_edit_use_anchors_ = true
-
 [node name="AngelCoinsProgress" type="Container" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1966253888]
 custom_minimum_size = Vector2(0, 37)
 layout_mode = 2
@@ -269,6 +253,22 @@ max_value = 1.0
 value = 0.26
 fill_mode = 2
 show_percentage = false
+
+[node name="AngelCoinsTexture" type="TextureRect" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=1321555998]
+layout_mode = 2
+texture = ExtResource("8_3feei")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="AngelCoinsLabel" type="Label" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=447562789]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "0"
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1025
+metadata/_edit_use_anchors_ = true
 
 [node name="VSeparator" type="VSeparator" parent="UI/LeftZone/TabContainer/CoinsZone" unique_id=2004151662]
 layout_mode = 2

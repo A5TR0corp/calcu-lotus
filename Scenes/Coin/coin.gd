@@ -47,8 +47,9 @@ const DIST: int = 1000
 
 func fit_mesh(v: Label3D, to_width: float):
 	var bounds: AABB = v.get_aabb()
-	v.scale.x = to_width / bounds.get_longest_axis_size()
-	v.scale.y = to_width / bounds.get_longest_axis_size()
+	var length: float = sqrt(bounds.size.x ** 2 + (bounds.size.y * 0.6) ** 2)
+	v.scale.x = to_width / length
+	v.scale.y = to_width / length
 
 func _ready():
 	refresh_text()
@@ -65,8 +66,8 @@ func refresh_text(regenerate: bool = false):
 		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([added_value_2, multiplied_value_2])
 	side1_text.text = side_eq_written_1
 	side2_text.text = side_eq_written_2
-	fit_mesh.call_deferred(side1_text, 0.46 * sqrt(2))
-	fit_mesh.call_deferred(side2_text, 0.46 * sqrt(2))
+	fit_mesh.call_deferred(side1_text, 0.8)
+	fit_mesh.call_deferred(side2_text, 0.8)
 
 func _input(_event: InputEvent) -> void:
 	mouse = get_viewport().get_mouse_position()

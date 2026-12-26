@@ -82,9 +82,9 @@ func _reload_money_changed() -> void:
 func _reload_button_state() -> void:
 	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost(), true) or in_shop
 	buy_roomba_button.disabled = not Globals.can_afford(_roomba_cost(), true) or in_shop
-	add_value_button.disabled = not Globals.can_afford(_add_value_cost(), true) and (not in_shop and not upgrading == 1)
-	add_mult_button.disabled = (not Globals.can_afford(_mult_value_cost(), false) or not _check_upgrade(0.5, false)) and (not in_shop and not upgrading == 2)
-	add_x_button.disabled = (not Globals.can_afford(_x_cost(), false) or not _check_upgrade(1, true)) and (not in_shop and not upgrading == 3)
+	add_value_button.disabled = not (Globals.can_afford(_add_value_cost(), true) or in_shop) or (in_shop and not upgrading == 1)
+	add_mult_button.disabled = not ((Globals.can_afford(_mult_value_cost(), false) and _check_upgrade(0.5, false)) or in_shop) or (in_shop and not upgrading == 2)
+	add_x_button.disabled = not ((Globals.can_afford(_x_cost(), false) and _check_upgrade(1, true)) or in_shop) or (in_shop and not upgrading == 3)
 	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
 	add_roomba_speed_button.disabled = not Globals.can_afford(_roomba_speed_cost(), true) or in_shop
 	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false)
@@ -279,7 +279,7 @@ func _on_add_x_pressed() -> void:
 		_reload_button_state()
 
 func _sine_wave_cost():
-	return ceili((Globals.bought_sine**4.6) + 60)
+	return ceili((Globals.bought_sine**3.6) + 60)
 
 func _on_sine_wave_ability_pressed() -> void:
 	if in_shop:
@@ -290,14 +290,11 @@ func _on_sine_wave_ability_pressed() -> void:
 		if Globals.bought_sine == 0:
 			sine_wave_timer.start(sine_wave_wait)
 			sine_wave_progress.max_value = sine_wave_wait
-			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(sine_wave_wait) + ")\n
-			Also increases the stength of the push by 0.1 \n(current strength: " + str(sine_wave_push) + ")"
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(sine_wave_wait) + ")"
 			_on_sine_wave_timer_timeout()
 		else:
 			sine_wave_wait -= 3
-			sine_wave_push += 0.1
-			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(sine_wave_wait) + ")\n
-			Also increases the stength of the push by 0.1 \n(current strength: " + str(sine_wave_push) + ")"
+			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(sine_wave_wait) + ")"
 			sine_wave_timer.wait_time = sine_wave_wait
 			sine_wave_progress.max_value = sine_wave_wait
 			if sine_wave_timer.time_left > sine_wave_progress.max_value:
@@ -316,7 +313,7 @@ func _on_sine_wave_timer_timeout() -> void:
 		)
 
 func _cosine_wave_cost():
-	return ceili((Globals.bought_cosine**5.2) + 100)
+	return ceili((Globals.bought_cosine**4.2) + 100)
 
 func _on_cosine_wave_ability_pressed() -> void:
 	if in_shop:
@@ -327,11 +324,14 @@ func _on_cosine_wave_ability_pressed() -> void:
 		if Globals.bought_cosine == 0:
 			cosine_wave_timer.start(cosine_wave_wait)
 			cosine_wave_progress.max_value = cosine_wave_wait
-			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(cosine_wave_wait) + ")"
+			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(cosine_wave_wait) + ")\n
+			Also increases the stength of the push by 0.1 \n(current strength: " + str(cosine_wave_push) + ")"
 			_on_cosine_wave_timer_timeout()
 		else:
 			cosine_wave_wait -= 5
-			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(cosine_wave_wait) + ")"
+			cosine_wave_push += 0.1
+			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(cosine_wave_wait) + ")\n
+			Also increases the stength of the push by 0.1 \n(current strength: " + str(cosine_wave_push) + ")"
 			cosine_wave_timer.wait_time = cosine_wave_wait
 			cosine_wave_progress.max_value = cosine_wave_wait
 			if cosine_wave_timer.time_left > cosine_wave_progress.max_value:

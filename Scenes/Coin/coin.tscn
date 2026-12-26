@@ -33,7 +33,7 @@ mesh = ExtResource("2_tqkpo")
 surface_material_override/0 = ExtResource("3_q106a")
 
 [node name="Side 1" type="Label3D" parent="." unique_id=61380514]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.04, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.06, 0)
 double_sided = false
 alpha_cut = 1
 modulate = Color(0.11548851, 0.09068278, 0.022190815, 1)
@@ -42,7 +42,7 @@ font_size = 64
 outline_size = 0
 
 [node name="Side 2" type="Label3D" parent="." unique_id=2038292064]
-transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, -0.04, 0)
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, -0.06, 0)
 double_sided = false
 alpha_cut = 1
 modulate = Color(0.11548851, 0.09068278, 0.022190815, 1)
