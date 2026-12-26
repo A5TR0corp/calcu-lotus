@@ -158,7 +158,7 @@ add_value_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContain
 add_mult_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/FitContainer2/AddMultiplierButton")
 add_x_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddX/FitContainer2/AddXButton")
 add_luck_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck/FitContainer2/AddLuckButton")
-add_roomba_speed_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2/FitContainer2/AddRoombaSpeedButton")
+add_roomba_speed_button = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/FitContainer2/AddRoombaSpeedButton")
 sine_wave_button = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveAbilityButton")
 cosine_wave_button = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveAbilityButton")
 buy_coin_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddCoin/HBoxContainer/BuyCoinText")
@@ -167,7 +167,7 @@ add_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer
 mult_value_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/HBoxContainer/AddMultText")
 add_x_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddX/HBoxContainer/AddXText")
 add_luck_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck/HBoxContainer/AddLuckText")
-add_roomba_speed_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2/HBoxContainer/AddRoombaSpeedText")
+add_roomba_speed_text = NodePath("RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/HBoxContainer/AddRoombaSpeedText")
 sine_wave_text = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/HBoxContainer/Label")
 cosine_wave_text = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/CosineWaveAbility/HBoxContainer/Label")
 sine_wave_timer = NodePath("LeftZone/TabContainer3/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveTimer")
@@ -984,7 +984,7 @@ custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "200"
+text = "150"
 label_settings = SubResource("LabelSettings_ddxnu")
 vertical_alignment = 1
 resize_font_to_fit = true
@@ -1048,20 +1048,20 @@ maximum_font_size = 1000
 [node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck" unique_id=837833643]
 layout_mode = 2
 
-[node name="AddLuck2" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer" unique_id=148374262]
+[node name="AddRoombaSpeed" type="VBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer" unique_id=148374262]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 metadata/_edit_use_anchors_ = true
 
-[node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2" unique_id=2032142232]
+[node name="FitContainer2" type="Container" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed" unique_id=2032142232]
 layout_mode = 2
 script = ExtResource("12_6cn7b")
 ratio = 1.902
 metadata/_custom_type_script = "uid://bwxi81lr6w211"
 
-[node name="AddRoombaSpeedButton" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2/FitContainer2" unique_id=729820769]
+[node name="AddRoombaSpeedButton" type="TextureButton" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/FitContainer2" unique_id=729820769]
 layout_mode = 2
 tooltip_text = "Add 0.5 to the coin pusher
 speed multiplier"
@@ -1070,16 +1070,16 @@ texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2" unique_id=1239644627]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed" unique_id=1239644627]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2/HBoxContainer" unique_id=1317172860]
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/HBoxContainer" unique_id=1317172860]
 layout_mode = 2
 texture = ExtResource("8_3feei")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="AddRoombaSpeedText" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2/HBoxContainer" unique_id=865211393]
+[node name="AddRoombaSpeedText" type="Label" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/HBoxContainer" unique_id=865211393]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1090,7 +1090,7 @@ vertical_alignment = 1
 resize_font_to_fit = true
 maximum_font_size = 1000
 
-[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2" unique_id=276851127]
+[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed" unique_id=276851127]
 layout_mode = 2
 
 [node name="AudioPlayers" type="Node" parent="." unique_id=1045767579]
@@ -1135,4 +1135,4 @@ bus = &"SoundFX"
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddX/FitContainer2/AddXButton" to="UI" method="_on_add_x_pressed"]
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/FitContainer2/AddMultiplierButton" to="UI" method="_on_add_multiplier_pressed"]
 [connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck/FitContainer2/AddLuckButton" to="UI" method="_on_add_luck_button_pressed"]
-[connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck2/FitContainer2/AddRoombaSpeedButton" to="UI" method="_on_add_roomba_speed_button_pressed"]
+[connection signal="pressed" from="UI/RightZone/TabContainer/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/FitContainer2/AddRoombaSpeedButton" to="UI" method="_on_add_roomba_speed_button_pressed"]

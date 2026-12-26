@@ -45,8 +45,10 @@ var shop_markers: Array:
 	get():
 		return shop_marker_node.get_children()
 var sine_wave_wait: int = 60
+var sine_wave_min_wait: int = 10
 var sine_wave_push: float = 1
 var cosine_wave_wait: int = 120
+var cosine_wave_min_wait: int = 20
 var cosine_wave_push: float = 1
 
 var chosen_coins: Array[Coin]
@@ -87,8 +89,8 @@ func _reload_button_state() -> void:
 	add_x_button.disabled = not ((Globals.can_afford(_x_cost(), false) and _check_upgrade(1, true)) or in_shop) or (in_shop and not upgrading == 3)
 	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
 	add_roomba_speed_button.disabled = not Globals.can_afford(_roomba_speed_cost(), true) or in_shop
-	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false)
-	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), true)
+	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false) or sine_wave_wait == sine_wave_min_wait
+	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), true) or cosine_wave_wait == cosine_wave_min_wait
 
 func _set_coin_formula_text(coin: Coin):
 	coin_formula1_text.text = coin.side_eq_written_1
@@ -208,7 +210,7 @@ func _upgrade_picked_coins(added: int, multiplied: float, add_x: bool):
 	return true
 
 func _new_coin_cost() -> int:
-	return ceili(0.1*(Globals.bought_coins**3) + 10)
+	return ceili(0.2*(Globals.bought_coins**2) + 10)
 
 func _on_buy_coin_pressed() -> void:
 	if in_shop:
@@ -243,7 +245,7 @@ func _on_add_one_value_pressed() -> void:
 		_reload_button_state()
 
 func _mult_value_cost():
-	return ceili(3*(Globals.bought_mult**2) + 200)
+	return ceili(2.4*(Globals.bought_mult**2) + 150)
 
 func _on_add_multiplier_pressed() -> void:
 	if in_shop:
@@ -279,7 +281,7 @@ func _on_add_x_pressed() -> void:
 		_reload_button_state()
 
 func _sine_wave_cost():
-	return ceili((Globals.bought_sine**3.6) + 60)
+	return ceili(0.8*(Globals.bought_sine**3.6) + 60)
 
 func _on_sine_wave_ability_pressed() -> void:
 	if in_shop:
@@ -294,14 +296,22 @@ func _on_sine_wave_ability_pressed() -> void:
 			_on_sine_wave_timer_timeout()
 		else:
 			sine_wave_wait -= 3
+			if sine_wave_wait <= sine_wave_min_wait:
+				sine_wave_wait = sine_wave_min_wait
+				sine_wave_button.tooltip_text = "Max upgrades reached"
+				sine_wave_button.tooltip_text = "Max upgrades reached"
+				sine_wave_text.get_parent().get_child(0).hide()
+				sine_wave_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				sine_wave_text.text = "MAXED"
 			sine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 3 seconds (current wait: " + str(sine_wave_wait) + ")"
 			sine_wave_timer.wait_time = sine_wave_wait
 			sine_wave_progress.max_value = sine_wave_wait
 			if sine_wave_timer.time_left > sine_wave_progress.max_value:
 				sine_wave_timer.start()
 		Globals.bought_sine += 1
-		cost = _sine_wave_cost()
-		sine_wave_text.text = str(cost)
+		if sine_wave_wait > sine_wave_min_wait:
+			cost = _sine_wave_cost()
+			sine_wave_text.text = str(cost)
 		_reload_button_state()
 
 func _on_sine_wave_timer_timeout() -> void:
@@ -313,7 +323,7 @@ func _on_sine_wave_timer_timeout() -> void:
 		)
 
 func _cosine_wave_cost():
-	return ceili((Globals.bought_cosine**4.2) + 100)
+	return ceili(0.4*(Globals.bought_cosine**4.2) + 100)
 
 func _on_cosine_wave_ability_pressed() -> void:
 	if in_shop:
@@ -329,6 +339,12 @@ func _on_cosine_wave_ability_pressed() -> void:
 			_on_cosine_wave_timer_timeout()
 		else:
 			cosine_wave_wait -= 5
+			if cosine_wave_wait <= cosine_wave_min_wait:
+				cosine_wave_wait = cosine_wave_min_wait
+				cosine_wave_button.tooltip_text = "Max upgrades reached"
+				cosine_wave_text.get_parent().get_child(0).hide()
+				cosine_wave_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				cosine_wave_text.text = "MAXED"
 			cosine_wave_push += 0.1
 			cosine_wave_button.tooltip_text = "Reduce the cooldown of the ability \n by 5 seconds (current wait: " + str(cosine_wave_wait) + ")\n
 			Also increases the stength of the push by 0.1 \n(current strength: " + str(cosine_wave_push) + ")"
@@ -337,8 +353,9 @@ func _on_cosine_wave_ability_pressed() -> void:
 			if cosine_wave_timer.time_left > cosine_wave_progress.max_value:
 				cosine_wave_timer.start()
 		Globals.bought_cosine += 1
-		cost = _cosine_wave_cost()
-		cosine_wave_text.text = str(cost)
+		if cosine_wave_wait > cosine_wave_min_wait:
+			cost = _cosine_wave_cost()
+			cosine_wave_text.text = str(cost)
 		_reload_button_state()
 
 func _on_cosine_wave_timer_timeout() -> void:
