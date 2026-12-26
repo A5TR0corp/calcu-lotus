@@ -163,6 +163,23 @@ func handle_shop(side: int, passed_ui: Control, added: float, multiplied: float,
 func _on_body_entered(_body: Node) -> void:
 	SFX.play_hit_sound(linear_velocity)
 
+func force_upgrade():
+	if shop_side == 0: 
+		added_value_1 += requested_value
+		if enable_x: multiplied_value_1 += requested_mult
+		if requested_x: enable_x = requested_x
+	else: 
+		added_value_2 += requested_value
+		if enable_x: multiplied_value_2 += requested_mult
+	if requested_x: 
+		enable_x = requested_x
+		multiplied_value_1 = requested_mult
+		multiplied_value_2 = requested_mult
+	requested_value = 0.0
+	requested_mult = 0.0
+	refresh_text(true)
+	return
+
 func get_mouse_world_pos():
 	var space = get_world_3d().direct_space_state
 	var start = get_viewport().get_camera_3d().project_ray_origin(mouse)

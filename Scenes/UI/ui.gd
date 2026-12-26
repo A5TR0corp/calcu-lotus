@@ -56,6 +56,7 @@ var original_lin_vel: Array[Vector3]
 var original_ang_vel: Array[Vector3]
 
 var in_shop: bool = false
+var upgrading: int = 0
 
 const COIN = preload("uid://dl6kji5jonvvm")
 const ROOMBA = preload("uid://c5gin700owt52")
@@ -81,9 +82,9 @@ func _reload_money_changed() -> void:
 func _reload_button_state() -> void:
 	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost(), true) or in_shop
 	buy_roomba_button.disabled = not Globals.can_afford(_roomba_cost(), true) or in_shop
-	add_value_button.disabled = not Globals.can_afford(_add_value_cost(), true) or in_shop
-	add_mult_button.disabled = not Globals.can_afford(_mult_value_cost(), false) or not _check_upgrade(0.5, false) or in_shop
-	add_x_button.disabled = not Globals.can_afford(_x_cost(), false) or not _check_upgrade(1, true) or in_shop
+	add_value_button.disabled = not Globals.can_afford(_add_value_cost(), true) and (not in_shop and not upgrading == 1)
+	add_mult_button.disabled = (not Globals.can_afford(_mult_value_cost(), false) or not _check_upgrade(0.5, false)) and (not in_shop and not upgrading == 2)
+	add_x_button.disabled = (not Globals.can_afford(_x_cost(), false) or not _check_upgrade(1, true)) and (not in_shop and not upgrading == 3)
 	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
 	add_roomba_speed_button.disabled = not Globals.can_afford(_roomba_speed_cost(), true) or in_shop
 	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false)
@@ -140,8 +141,10 @@ func exit_shop():
 			original_ang[i],
 			0.3
 		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		await tween.finished
-		tween.kill()
+		tween.finished.connect(
+			func():
+				tween.kill()
+		)
 		
 		coin.rotation = original_ang[i]
 		coin.linear_velocity = original_lin_vel[i]
@@ -149,9 +152,10 @@ func exit_shop():
 		
 		coin.shop = false
 		coin.freeze = false
-	
+	upgrading = 0
 	in_shop = false
 	_reload_button_state()
+	return
 
 func _check_upgrade(multiplied: float, add_x: bool):
 	var temp_coins = _get_random_coins(3, multiplied > 0, add_x)
@@ -225,6 +229,9 @@ func _add_value_cost() -> int:
 
 func _on_add_one_value_pressed() -> void:
 	if in_shop:
+		var coin: Coin = chosen_coins.pick_random()
+		coin.force_upgrade()
+		exit_shop()
 		return
 	var cost: int = _add_value_cost()
 	if Globals.try_buy(cost, true):
@@ -232,6 +239,7 @@ func _on_add_one_value_pressed() -> void:
 		cost = _add_value_cost()
 		add_value_text.text = str(cost)
 		_upgrade_picked_coins(1, 0, false)
+		upgrading = 1
 		_reload_button_state()
 
 func _mult_value_cost():
@@ -239,6 +247,9 @@ func _mult_value_cost():
 
 func _on_add_multiplier_pressed() -> void:
 	if in_shop:
+		var coin: Coin = chosen_coins.pick_random()
+		coin.force_upgrade()
+		exit_shop()
 		return
 	var cost: int = _mult_value_cost()
 	if Globals.can_afford(cost, false) and _upgrade_picked_coins(0, 0.5, false):
@@ -246,6 +257,7 @@ func _on_add_multiplier_pressed() -> void:
 		Globals.bought_mult += 1
 		cost = _mult_value_cost()
 		mult_value_text.text = str(cost)
+		upgrading = 2
 		_reload_button_state()
 		
 func _x_cost():
@@ -253,6 +265,9 @@ func _x_cost():
 	
 func _on_add_x_pressed() -> void:
 	if in_shop:
+		var coin: Coin = chosen_coins.pick_random()
+		coin.force_upgrade()
+		exit_shop()
 		return
 	var cost: int = _x_cost()
 	if Globals.can_afford(cost, false) and _upgrade_picked_coins(0, 1, true):
@@ -260,12 +275,15 @@ func _on_add_x_pressed() -> void:
 		Globals.bought_x += 1
 		cost = _x_cost()
 		add_x_text.text = str(cost)
+		upgrading = 3
 		_reload_button_state()
 
 func _sine_wave_cost():
 	return ceili((Globals.bought_sine**4.6) + 60)
 
 func _on_sine_wave_ability_pressed() -> void:
+	if in_shop:
+		return
 	var cost: int = _sine_wave_cost()
 	if Globals.can_afford(cost, false):
 		Globals.try_buy(cost, false)
@@ -301,6 +319,8 @@ func _cosine_wave_cost():
 	return ceili((Globals.bought_cosine**5.2) + 100)
 
 func _on_cosine_wave_ability_pressed() -> void:
+	if in_shop:
+		return
 	var cost: int = _cosine_wave_cost()
 	if Globals.can_afford(cost, true):
 		Globals.try_buy(cost, true)
@@ -333,6 +353,8 @@ func _luck_cost():
 	return ceili(((1.6*Globals.luck)**3) + 30)
 
 func _on_add_luck_button_pressed() -> void:
+	if in_shop:
+		return
 	var cost = _luck_cost()
 	if Globals.can_afford(cost, true):
 		Globals.try_buy(cost, true)
@@ -345,6 +367,8 @@ func _roomba_cost():
 	return ceili(((1.6*Globals.bought_roombas)**3) + 20)
 
 func _on_buy_roomba_button_pressed() -> void:
+	if in_shop:
+		return
 	var cost = _roomba_cost()
 	if Globals.can_afford(cost, true):
 		Globals.try_buy(cost, true)
@@ -361,6 +385,8 @@ func _roomba_speed_cost():
 	return ceili(((1.6*(Globals.roomba_speed_multiplier*2))**3) + 60)
 
 func _on_add_roomba_speed_button_pressed() -> void:
+	if in_shop:
+		return
 	var cost = _roomba_speed_cost()
 	if Globals.can_afford(cost, true):
 		Globals.try_buy(cost, true)
