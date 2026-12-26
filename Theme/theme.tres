@@ -18,6 +18,8 @@
 [ext_resource type="StyleBox" uid="uid://bd70aay7hr746" path="res://Theme/foldable/foldable_container_title.tres" id="9_3bd24"]
 [ext_resource type="StyleBox" uid="uid://di78u733pbm5q" path="res://Theme/foldable/foldable_container_title_hovered.tres" id="10_oainv"]
 [ext_resource type="StyleBox" uid="uid://duundnbjachf8" path="res://Theme/panel/panel_container.tres" id="10_ouq04"]
+[ext_resource type="StyleBox" uid="uid://c2co6xup1jmgv" path="res://Theme/seperators/h_seperator_line.tres" id="11_ouq04"]
+[ext_resource type="StyleBox" uid="uid://cm1iarh3qv0u6" path="res://Theme/seperators/v_seperator_line.tres" id="20_l3p4d"]
 
 [sub_resource type="DPITexture" id="DPITexture_l3p4d"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".45\" stroke-width=\"2\" d=\"m5 7 3 3 3-3\"/></svg>
@@ -63,7 +65,11 @@ FoldableContainer/styles/title_collapsed_hover_panel = ExtResource("9_3bd24")
 FoldableContainer/styles/title_collapsed_panel = ExtResource("10_oainv")
 FoldableContainer/styles/title_hover_panel = ExtResource("10_oainv")
 FoldableContainer/styles/title_panel = ExtResource("9_3bd24")
+HFlowContainer/constants/h_separation = 8
+HFlowContainer/constants/v_separation = 8
+HSeparator/styles/separator = ExtResource("11_ouq04")
 PanelContainer/styles/panel = ExtResource("10_ouq04")
+ScrollContainer/constants/scrollbar_h_separation = 4
 SplitContainer/constants/separation = 8
 SplitContainer/styles/split_bar_background = ExtResource("4_f43ut")
 TabContainer/styles/panel = ExtResource("5_6fe7k")
@@ -74,3 +80,4 @@ TabContainer/styles/tab_unselected = ExtResource("5_f43ut")
 TabContainer/styles/tabbar_background = SubResource("StyleBoxEmpty_hdjwd")
 TooltipLabel/font_sizes/font_size = 20
 TooltipPanel/styles/panel = ExtResource("1_xnwjk")
+VSeparator/styles/separator = ExtResource("20_l3p4d")
