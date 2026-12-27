@@ -345,7 +345,7 @@ vertical_scroll_mode = 3
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 0
+theme_override_constants/separation = 2
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer" unique_id=2088482940]
 layout_mode = 2

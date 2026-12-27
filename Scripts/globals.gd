@@ -1,7 +1,9 @@
 class_name Globals
 
-static var _angel_coins: float = 500
-static var _devil_coins: float = 500
+static var _angel_coins: Big = Big.new(0)
+static var _angel_coins_decimals: float = 0.0
+static var _devil_coins: Big = Big.new(0)
+static var _devil_coins_decimals: float = 0.0
 
 static var luck: int = 0
 static var roomba_speed_multiplier: float = 1.0
@@ -21,32 +23,38 @@ static var past_coin_values: Array = []
 
 static func progress_to_next_coin(angel: bool) -> float:
 	if angel:
-		return _angel_coins - get_coins(true)
+		return _angel_coins_decimals
 	else:
-		return _devil_coins - get_coins(false)
+		return _devil_coins_decimals
 
 static func try_buy(cost: int, angel: bool) -> bool:
 	if can_afford(cost, angel):
 		if angel:
-			_angel_coins -= cost
+			_angel_coins.minusEquals(cost)
 		else:
-			_devil_coins -= cost
+			_devil_coins.minusEquals(cost)
 		Radio.money_changed.emit()
 		return true
 	return false
 
 static func add_money(moolah: float, angel: bool):
+	var int_money: int = floori(moolah) if moolah > 0 else ceili(moolah)
+	var float_money: float = moolah - int_money
 	if angel:
-		_angel_coins += moolah
+		_angel_coins.plusEquals(int_money)
+		_angel_coins_decimals += float_money
+		if _angel_coins_decimals >= 1:
+			var temp_int: int = floori(_angel_coins_decimals) if _angel_coins_decimals > 0 else ceili(_angel_coins_decimals)
+			_angel_coins.plusEquals(temp_int)
+			_angel_coins_decimals = _angel_coins_decimals - temp_int
 	else:
-		_devil_coins += moolah
+		_devil_coins.plusEquals(int_money)
+		_devil_coins_decimals += float_money
+		if _devil_coins_decimals >= 1:
+			var temp_int: int = floori(_devil_coins_decimals) if _devil_coins_decimals > 0 else ceili(_devil_coins_decimals)
+			_devil_coins.plusEquals(temp_int)
+			_devil_coins_decimals = _devil_coins_decimals - temp_int
 	Radio.money_changed.emit()
 
 static func can_afford(cost: int, angel: bool) -> bool:
-	return cost <= get_coins(angel)
-
-static func get_coins(angel: bool) -> int:
-	if angel:
-		return floori(_angel_coins) if _angel_coins > 0 else ceili(_angel_coins)
-	else:
-		return floori(_devil_coins) if _devil_coins > 0 else ceili(_devil_coins)
+	return _angel_coins.isGreaterThanOrEqualTo(cost) if angel else _devil_coins.isGreaterThanOrEqualTo(cost)

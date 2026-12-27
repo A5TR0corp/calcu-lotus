@@ -87,10 +87,10 @@ func _process(_delta: float) -> void:
 	cosine_wave_progress.value = cosine_wave_timer.time_left
 
 func _reload_money_changed() -> void:
-	angel_coins_label.text = str(Globals.get_coins(true))
+	angel_coins_label.text = Globals._angel_coins.toAA(true)
 	angel_coin_good.value = Globals.progress_to_next_coin(true)
 	angel_coin_bad.value = -Globals.progress_to_next_coin(true)
-	devil_coins_label.text = str(Globals.get_coins(false))
+	devil_coins_label.text = Globals._devil_coins.toAA(true)
 	devil_coin_good.value = Globals.progress_to_next_coin(false)
 	devil_coin_bad.value = -Globals.progress_to_next_coin(false)
 	_reload_button_state()
