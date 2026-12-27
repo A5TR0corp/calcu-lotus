@@ -69,16 +69,18 @@ var upgrading: int = 0
 const COIN = preload("uid://dl6kji5jonvvm")
 const ROOMBA = preload("uid://c5gin700owt52")
 const COIN_VALUE = preload("uid://cptx1hhe328e8")
-const NEGATIVE = preload("uid://bebwajj5r0wy6")
-const POSITIVE = preload("uid://dvfkrva2ms7p0")
-const BACK_SIDE = preload("uid://dfhl51awqkd7g")
-const FRONT_SIDE = preload("uid://cerxvpmbwjm1r")
+
 
 func _ready():
 	_reload_money_changed()
 	Radio.money_changed.connect(_reload_money_changed)
 	Radio.on_coin_inspected.connect(_set_coin_formula_text)
 	Radio.coin_value_added.connect(_spawn_past_coin_value)
+	
+	for i in range(20):
+		var coin_value = COIN_VALUE.instantiate()
+		past_coin_values_node.add_child(coin_value)
+		coin_value.hide()
 
 func _process(_delta: float) -> void:
 	sine_wave_progress.value = sine_wave_timer.time_left
@@ -98,7 +100,7 @@ func _reload_button_state() -> void:
 	buy_roomba_button.disabled = not Globals.can_afford(_roomba_cost(), true) or in_shop
 	add_value_button.disabled = not (Globals.can_afford(_add_value_cost(), true) or in_shop) or (in_shop and not upgrading == 1)
 	add_mult_button.disabled = not ((Globals.can_afford(_mult_value_cost(), false) and _check_upgrade(true, false)) or in_shop) or (in_shop and not upgrading == 2)
-	add_even_exp_button.disabled = not ((Globals.can_afford(_even_exp_cost(), false) and _check_upgrade(true, false)) or in_shop) or (in_shop and not upgrading == 4)
+	add_even_exp_button.disabled = not ((Globals.can_afford(_even_exp_cost(), true) and _check_upgrade(true, false)) or in_shop) or (in_shop and not upgrading == 4)
 	add_odd_exp_button.disabled = not ((Globals.can_afford(_odd_exp_cost(), false) and _check_upgrade(true, false)) or in_shop) or (in_shop and not upgrading == 5)
 	add_x_button.disabled = not ((Globals.can_afford(_x_cost(), false) and _check_upgrade(true, true)) or in_shop) or (in_shop and not upgrading == 3)
 	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
@@ -108,51 +110,9 @@ func _reload_button_state() -> void:
 
 func _spawn_past_coin_value(value: Array):
 	for i: Dictionary in value:
-		var coin_value: PanelContainer = COIN_VALUE.instantiate()
-		var sign_texture: TextureRect = coin_value.get_child(0).get_child(0)
-		var coin_image: TextureRect = coin_value.get_child(0).get_child(1)
-		var coin_text: Label = coin_value.get_child(0).get_child(2)
-		var tween: Tween = create_tween()
-		past_coin_values_node.add_child(coin_value)
-		if i.get(0) > 0: sign_texture.texture = POSITIVE
-		else: sign_texture.texture = NEGATIVE
-		if i.get(1) == true: coin_image.texture = FRONT_SIDE
-		else: coin_image.texture = BACK_SIDE
-		coin_text.text = String.num(i.get(0), 3)
-		coin_value.modulate = Color(1, 1, 1, 0)
-		tween.tween_property(
-			coin_value,
-			"modulate",
-			Color(1, 1, 1, 1),
-			0.3
-		).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.finished.connect(
-			func():
-				tween.kill()
-		)
+		var coin_value: PanelContainer = past_coin_values_node.get_child(0)
+		coin_value.handle_showing_value(i)
 		Globals.past_coin_values.erase(i)
-		get_tree().create_timer(2.0).timeout.connect(
-			func():
-				var tween2: Tween = create_tween().set_parallel(true)
-				tween2.tween_property(
-					coin_value,
-					"modulate",
-					Color(1, 1, 1, 0),
-					0.3
-				).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-				coin_value.custom_maximum_size.y = coin_value.size.y
-				tween2.tween_property(
-					coin_value,
-					"custom_maximum_size",
-					Vector2(-1, 0),
-					0.6
-				).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-				tween2.finished.connect(
-					func():
-						tween2.kill()
-						coin_value.queue_free()
-				)
-		)
 
 func _set_coin_formula_text(coin: Coin):
 	coin_formula1_text.text = coin.side_eq_written_1
@@ -494,8 +454,8 @@ func _on_add_odd_exponent_button_pressed() -> void:
 		exit_shop()
 		return
 	var cost: int = _odd_exp_cost()
-	if Globals.can_afford(cost, true) and _upgrade_picked_coins(0, 0, false, 1):
-		Globals.try_buy(cost, true)
+	if Globals.can_afford(cost, false) and _upgrade_picked_coins(0, 0, false, 1):
+		Globals.try_buy(cost, false)
 		Globals.bought_odd_exponents += 1
 		cost = _odd_exp_cost()
 		add_odd_exp_text.text = str(cost)

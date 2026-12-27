@@ -25,9 +25,12 @@
 [ext_resource type="Texture2D" uid="uid://cmcn5faub0elo" path="res://Assets/Purchases/focus.svg" id="15_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://f71na3fthy2u" path="res://Assets/Purchases/UpOneValue/UpOneValue_normal.svg" id="15_yd8v3"]
 [ext_resource type="Texture2D" uid="uid://4d5hyv3rsd0x" path="res://Assets/Purchases/UpOneValue/UpOneValue_pressed.svg" id="16_brux8"]
+[ext_resource type="Texture2D" uid="uid://ce1lmks3ph23u" path="res://Assets/temp/temp_button_normal.png" id="17_gkotd"]
 [ext_resource type="Texture2D" uid="uid://cmcopyn1a3sro" path="res://Assets/Purchases/UpOneValue/UpOneValue_hover.svg" id="17_i0loa"]
 [ext_resource type="Texture2D" uid="uid://vgfmjj8ibnw5" path="res://Assets/Purchases/UpOneValue/UpOneValue_disabled.svg" id="18_5uigb"]
+[ext_resource type="Texture2D" uid="uid://bve0v6nlcf3w8" path="res://Assets/temp/temp_button_hovered.png" id="18_d8gxq"]
 [ext_resource type="Texture2D" uid="uid://buph4c54bm37m" path="res://Assets/Purchases/AddX/AddX_normal.svg" id="19_5uigb"]
+[ext_resource type="Texture2D" uid="uid://bjuaavuoxifbv" path="res://Assets/temp/temp_button_disabled.png" id="19_of1hr"]
 [ext_resource type="Texture2D" uid="uid://ci8pkkp6w8mqf" path="res://Assets/Purchases/AddX/AddX_pressed.svg" id="20_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://dav6ff20naei6" path="res://Assets/Purchases/AddX/AddX_hover.svg" id="21_wn6jy"]
 [ext_resource type="Texture2D" uid="uid://bvgsfal10plce" path="res://Assets/Purchases/AddX/AddX_disabled.svg" id="22_e2tf5"]
@@ -342,6 +345,7 @@ vertical_scroll_mode = 3
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 0
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer" unique_id=2088482940]
 layout_mode = 2
@@ -749,11 +753,11 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 [node name="BuyRoombaButton" type="TextureButton" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddRoomba/FitContainer" unique_id=1112846224]
 layout_mode = 2
 tooltip_text = "Buy a coin pusher"
-texture_normal = ExtResource("11_ddxnu")
-texture_pressed = ExtResource("12_8mj1i")
-texture_hover = ExtResource("13_g8uv5")
-texture_disabled = ExtResource("14_yd8v3")
-texture_focused = ExtResource("15_lxqjq")
+texture_normal = ExtResource("17_gkotd")
+texture_pressed = ExtResource("17_gkotd")
+texture_hover = ExtResource("18_d8gxq")
+texture_disabled = ExtResource("19_of1hr")
+texture_focused = ExtResource("18_d8gxq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -899,6 +903,9 @@ layout_mode = 2
 tooltip_text = "Upgrade the x multipler of
 a coin's side by 0.5"
 texture_normal = ExtResource("11_riy1g")
+texture_pressed = ExtResource("17_gkotd")
+texture_hover = ExtResource("18_d8gxq")
+texture_disabled = ExtResource("19_of1hr")
 texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
@@ -942,8 +949,11 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 layout_mode = 2
 tooltip_text = "Change the x exponent to the
 next even value"
-texture_normal = ExtResource("11_riy1g")
-texture_focused = ExtResource("15_lxqjq")
+texture_normal = ExtResource("17_gkotd")
+texture_pressed = ExtResource("17_gkotd")
+texture_hover = ExtResource("18_d8gxq")
+texture_disabled = ExtResource("19_of1hr")
+texture_focused = ExtResource("18_d8gxq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -952,7 +962,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent/HBoxContainer" unique_id=1348736195]
 layout_mode = 2
-texture = ExtResource("9_elx8h")
+texture = ExtResource("8_3feei")
 expand_mode = 2
 stretch_mode = 4
 
@@ -986,8 +996,11 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 layout_mode = 2
 tooltip_text = "Change the x exponent to the
 next odd value"
-texture_normal = ExtResource("11_riy1g")
-texture_focused = ExtResource("15_lxqjq")
+texture_normal = ExtResource("17_gkotd")
+texture_pressed = ExtResource("17_gkotd")
+texture_hover = ExtResource("18_d8gxq")
+texture_disabled = ExtResource("19_of1hr")
+texture_focused = ExtResource("18_d8gxq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -1040,8 +1053,11 @@ layout_mode = 2
 tooltip_text = "Add 1 luck to coin flips
 (Luck improves chance of 
 fliping in a positive direction)"
-texture_normal = ExtResource("11_riy1g")
-texture_focused = ExtResource("15_lxqjq")
+texture_normal = ExtResource("17_gkotd")
+texture_pressed = ExtResource("17_gkotd")
+texture_hover = ExtResource("18_d8gxq")
+texture_disabled = ExtResource("19_of1hr")
+texture_focused = ExtResource("18_d8gxq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -1084,8 +1100,11 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 layout_mode = 2
 tooltip_text = "Add 0.5 to the coin pusher
 speed multiplier"
-texture_normal = ExtResource("11_riy1g")
-texture_focused = ExtResource("15_lxqjq")
+texture_normal = ExtResource("17_gkotd")
+texture_pressed = ExtResource("17_gkotd")
+texture_hover = ExtResource("18_d8gxq")
+texture_disabled = ExtResource("19_of1hr")
+texture_focused = ExtResource("18_d8gxq")
 ignore_texture_size = true
 stretch_mode = 5
 
