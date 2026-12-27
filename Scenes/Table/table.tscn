@@ -115,7 +115,7 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "buy_roomba_button", "add_value_button", "add_mult_button", "add_x_button", "add_luck_button", "add_roomba_speed_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "buy_roomba_text", "add_value_text", "mult_value_text", "add_x_text", "add_luck_text", "add_roomba_speed_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "roomba_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text", "past_coin_values_node")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "buy_roomba_button", "add_value_button", "add_mult_button", "add_even_exp_button", "add_odd_exp_button", "add_x_button", "add_luck_button", "add_roomba_speed_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "buy_roomba_text", "add_value_text", "mult_value_text", "add_even_exp_text", "add_odd_exp_text", "add_x_text", "add_luck_text", "add_roomba_speed_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "roomba_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text", "past_coin_values_node")]
 layout_mode = 2
 split_offsets = PackedInt32Array(64)
 drag_nested_intersections = true
@@ -127,6 +127,8 @@ buy_coin_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/Ad
 buy_roomba_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddRoomba/FitContainer/BuyRoombaButton")
 add_value_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddValue/FitContainer2/AddOneValueButton")
 add_mult_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/FitContainer2/AddMultiplierButton")
+add_even_exp_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent/FitContainer2/AddEvenExponentButton")
+add_odd_exp_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2/FitContainer2/AddOddExponentButton")
 add_x_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddX/FitContainer2/AddXButton")
 add_luck_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck/FitContainer2/AddLuckButton")
 add_roomba_speed_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/FitContainer2/AddRoombaSpeedButton")
@@ -136,6 +138,8 @@ buy_coin_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddT
 buy_roomba_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddRoomba/HBoxContainer/BuyRoombaText")
 add_value_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddValue/HBoxContainer/AddOneValueText")
 mult_value_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/HBoxContainer/AddMultText")
+add_even_exp_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent/HBoxContainer/AddEvenExponentText")
+add_odd_exp_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2/HBoxContainer/AddOddExponentText")
 add_x_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddX/HBoxContainer/AddXText")
 add_luck_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck/HBoxContainer/AddLuckText")
 add_roomba_speed_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/HBoxContainer/AddRoombaSpeedText")
@@ -332,6 +336,7 @@ metadata/_tab_name = "Screen"
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer" unique_id=1674404480]
 layout_mode = 2
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
 
 [node name="PastCoinValues" type="VBoxContainer" parent="UI/LeftZone/MiddleSection/HBoxContainer/ScrollContainer" unique_id=445035184]
 custom_minimum_size = Vector2(120, 0)
@@ -921,6 +926,94 @@ maximum_font_size = 1000
 [node name="HSeparator2" type="HSeparator" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult" unique_id=180963645]
 layout_mode = 2
 
+[node name="AddEvenExponent" type="VBoxContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer" unique_id=1995055101]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="FitContainer2" type="Container" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent" unique_id=53034003]
+layout_mode = 2
+script = ExtResource("12_6cn7b")
+ratio = 1.902
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
+
+[node name="AddEvenExponentButton" type="TextureButton" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent/FitContainer2" unique_id=193105538]
+layout_mode = 2
+tooltip_text = "Change the x exponent to the
+next even value"
+texture_normal = ExtResource("11_riy1g")
+texture_focused = ExtResource("15_lxqjq")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent" unique_id=91537679]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent/HBoxContainer" unique_id=1348736195]
+layout_mode = 2
+texture = ExtResource("9_elx8h")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="AddEvenExponentText" type="Label" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent/HBoxContainer" unique_id=1348517915]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "200"
+label_settings = SubResource("LabelSettings_ddxnu")
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000
+
+[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent" unique_id=891235005]
+layout_mode = 2
+
+[node name="AddOddExponent2" type="VBoxContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer" unique_id=1171760570]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="FitContainer2" type="Container" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2" unique_id=985640916]
+layout_mode = 2
+script = ExtResource("12_6cn7b")
+ratio = 1.902
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
+
+[node name="AddOddExponentButton" type="TextureButton" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2/FitContainer2" unique_id=1275915672]
+layout_mode = 2
+tooltip_text = "Change the x exponent to the
+next odd value"
+texture_normal = ExtResource("11_riy1g")
+texture_focused = ExtResource("15_lxqjq")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2" unique_id=272912973]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2/HBoxContainer" unique_id=1613335815]
+layout_mode = 2
+texture = ExtResource("9_elx8h")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="AddOddExponentText" type="Label" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2/HBoxContainer" unique_id=1866393176]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "200"
+label_settings = SubResource("LabelSettings_ddxnu")
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000
+
+[node name="HSeparator2" type="HSeparator" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2" unique_id=1302996697]
+layout_mode = 2
+
 [node name="GlobalModifiers" type="FoldableContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer" unique_id=1980821419]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1060,5 +1153,7 @@ bus = &"SoundFX"
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddValue/FitContainer2/AddOneValueButton" to="UI" method="_on_add_one_value_pressed"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddX/FitContainer2/AddXButton" to="UI" method="_on_add_x_pressed"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/FitContainer2/AddMultiplierButton" to="UI" method="_on_add_multiplier_pressed"]
+[connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddEvenExponent/FitContainer2/AddEvenExponentButton" to="UI" method="_on_add_even_exponent_button_pressed"]
+[connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddOddExponent2/FitContainer2/AddOddExponentButton" to="UI" method="_on_add_odd_exponent_button_pressed"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddLuck/FitContainer2/AddLuckButton" to="UI" method="_on_add_luck_button_pressed"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed/FitContainer2/AddRoombaSpeedButton" to="UI" method="_on_add_roomba_speed_button_pressed"]

@@ -19,10 +19,9 @@ physics_material_override = SubResource("PhysicsMaterial_v5i0k")
 contact_monitor = true
 max_contacts_reported = 2
 script = ExtResource("1_peex2")
-side_eq_1 = "0.5 v0 + v1 x * +"
+side_eq_1 = "0.5 v0 + v1 x * 1 v2 + ^ +"
 side_eq_written_1 = "½"
-side_eq_2 = "0.5 v0 + v1 x * +"
-side_eq_written_2 = "½"
+side_eq_2 = "1 v0 + v1 x * 1 v2 + ^ +"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=72323203]
 shape = SubResource("CylinderShape3D_g4v7s")

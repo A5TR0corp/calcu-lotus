@@ -1,7 +1,7 @@
 class_name Globals
 
-static var _angel_coins: float = 500
-static var _devil_coins: float = 500
+static var _angel_coins: float = 500000
+static var _devil_coins: float = 500000
 
 static var luck: int = 0
 static var roomba_speed_multiplier: float = 1.0
@@ -11,6 +11,9 @@ static var bought_roombas: int = 0
 static var bought_value: int = 0
 static var bought_x: int = 0
 static var bought_mult: int = 0
+static var bought_even_exponents: int = 0
+static var bought_odd_exponents: int = 0
+
 static var bought_sine: int = 0
 static var bought_cosine: int = 0
 

@@ -31,11 +31,14 @@ var UI: Control
 var shop_side: int
 var requested_value: float = 0.0
 var requested_mult: float = 0.0
+var requested_exp: float = 0.0
 var requested_x: bool = false
 var added_value_1: float = 0.0
 var multiplied_value_1: float = 0.0
+var exponent_value_1: float = 0.0
 var added_value_2: float = 0.0
 var multiplied_value_2: float = 0.0
+var exponent_value_2: float = 0.0
 var enable_x: bool = false
 
 var streak: Array
@@ -59,8 +62,8 @@ func refresh_text(regenerate: bool = false):
 	if not is_node_ready():
 		return
 	if regenerate:
-		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([added_value_1, multiplied_value_1])
-		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([added_value_2, multiplied_value_2])
+		side_eq_written_1 = RPNFormula.from_string(side_eq_1).to_pretty_string([added_value_1, multiplied_value_1, exponent_value_1])
+		side_eq_written_2 = RPNFormula.from_string(side_eq_2).to_pretty_string([added_value_2, multiplied_value_2, exponent_value_2])
 	side1_text.text = side_eq_written_1
 	side2_text.text = side_eq_written_2
 	fit_mesh.call_deferred(side1_text, 0.8)
@@ -78,9 +81,9 @@ func cash_out() -> void:
 	var v: float
 	
 	if side1:
-		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 10, global_position.z / 6, [added_value_1, multiplied_value_1])
+		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 10, global_position.z / 6, [added_value_1, multiplied_value_1, exponent_value_1])
 	else:
-		v = RPNFormula.from_string(side_eq_2).compute(global_position.x / 10, global_position.z / 6, [added_value_2, multiplied_value_2])
+		v = RPNFormula.from_string(side_eq_2).compute(global_position.x / 10, global_position.z / 6, [added_value_2, multiplied_value_2, exponent_value_2])
 	streak.append(side1)
 	var streakMult: float = (streak_bonus ** (streak.count(streak[0]) - 1))
 	if streak.size() > 0 and streak.count(streak[0]) == streak.size():
@@ -149,7 +152,7 @@ func _make_streak_text(streakMult: float):
 	label.queue_free()
 	return
 
-func handle_shop(side: int, passed_ui: Control, added: float, multiplied: float, add_x: bool):
+func handle_shop(side: int, passed_ui: Control, added: float, multiplied: float, add_x: bool, added_exponent: float):
 	shop = true
 	freeze = true
 	
@@ -157,6 +160,7 @@ func handle_shop(side: int, passed_ui: Control, added: float, multiplied: float,
 	shop_side = side
 	requested_value = added
 	requested_mult = multiplied
+	requested_exp = added_exponent
 	requested_x = add_x
 	return
 
@@ -166,17 +170,29 @@ func _on_body_entered(_body: Node) -> void:
 func force_upgrade():
 	if shop_side == 0: 
 		added_value_1 += requested_value
-		if enable_x: multiplied_value_1 += requested_mult
-		if requested_x: enable_x = requested_x
+		if enable_x: 
+			multiplied_value_1 += requested_mult
+			var to_even = fmod(exponent_value_1 + 1.0, 2.0)
+			if to_even == 0 and requested_exp == 2:
+				exponent_value_1 += 2
+			else:
+				exponent_value_1 += to_even if requested_exp == 2 else to_even + 1
 	else: 
 		added_value_2 += requested_value
-		if enable_x: multiplied_value_2 += requested_mult
+		if enable_x: 
+			multiplied_value_2 += requested_mult
+			var to_even = fmod(exponent_value_2 + 1.0, 2.0)
+			if to_even == 0 and requested_exp == 2:
+				exponent_value_2 += 2
+			else:
+				exponent_value_2 += to_even if requested_exp == 2 else to_even + 1
 	if requested_x: 
 		enable_x = requested_x
 		multiplied_value_1 = requested_mult
 		multiplied_value_2 = requested_mult
 	requested_value = 0.0
 	requested_mult = 0.0
+	requested_exp = 0.0
 	refresh_text(true)
 	return
 
@@ -194,20 +210,30 @@ func get_mouse_world_pos() -> void:
 		Radio.on_coin_inspected.emit(self)
 		
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			if shop and (requested_value != 0 or requested_mult != 0 or requested_x):
+			if shop and (requested_value != 0 or requested_mult != 0 or requested_x or requested_exp != 0):
 				if shop_side == 0: 
 					added_value_1 += requested_value
 					if enable_x: multiplied_value_1 += requested_mult
-					if requested_x: enable_x = requested_x
+					var to_even = fmod(exponent_value_1 + 1.0, 2.0)
+					if to_even == 0 and requested_exp == 2:
+						exponent_value_1 += 2
+					else:
+						exponent_value_1 += to_even if requested_exp == 2 else to_even + 1
 				else: 
 					added_value_2 += requested_value
 					if enable_x: multiplied_value_2 += requested_mult
+					var to_even = fmod(exponent_value_2 + 1.0, 2.0)
+					if to_even == 0 and requested_exp == 2:
+						exponent_value_2 += 2
+					else:
+						exponent_value_2 += to_even if requested_exp == 2 else to_even + 1
 				if requested_x: 
 					enable_x = requested_x
 					multiplied_value_1 = requested_mult
 					multiplied_value_2 = requested_mult
 				requested_value = 0.0
 				requested_mult = 0.0
+				requested_exp = 0.0
 				refresh_text(true)
 				UI.exit_shop()
 			else:
