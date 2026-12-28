@@ -503,7 +503,7 @@ func _to_string() -> String:
 		o.append(t.to_string())
 	return " ".join(o)
 
-func compute(x: float, y: float, arguments: Array = []) -> float:
+func compute(x: float, y: float, arguments: Array = []) -> Big:
 	var stack: PackedFloat64Array = []
 	for t: RPNTerm in items:
 		match t.type:
@@ -531,10 +531,10 @@ func compute(x: float, y: float, arguments: Array = []) -> float:
 				stack.append(x)
 			RPN.Operation.GET_Y:
 				stack.append(y)
-	var o: float = 1.0
+	var o: Big = Big.new(1.0)
 	if stack.is_empty():
-		o = 0
+		o.minusEquals(1.0)
 	else:
 		for v: float in stack:
-			o *= v
+			o.multiplyEquals(v)
 	return o

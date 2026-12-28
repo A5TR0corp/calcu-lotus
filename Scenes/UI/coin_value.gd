@@ -19,10 +19,14 @@ func handle_showing_value(info: Dictionary):
 		tween_2.stop()
 	hide()
 	
+	var num: Big = info.get(0)
+	var int_money: Big = Big.roundDown(num) if num.isGreaterThanOrEqualTo(0.0) else Big.roundDown(num.plus(0.99))
+	var float_money: Big = num.minus(int_money)
+	
 	var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween_1 = tween
 	
-	if info.get(0) > 0: sign_texture.texture = POSITIVE
+	if num.isGreaterThan(0): sign_texture.texture = POSITIVE
 	else: sign_texture.texture = NEGATIVE
 	
 	if info.get(1) == true: coin_image.texture = FRONT_SIDE
@@ -30,7 +34,7 @@ func handle_showing_value(info: Dictionary):
 	
 	modulate = Color(1, 1, 1, 0)
 	custom_maximum_size = Vector2(-1, -1)
-	coin_text.text = String.num(info.get(0), 3)
+	coin_text.text = int_money.toAmericanName(true) if int_money.isLessThanOrEqualTo(1000) else int_money.toAmericanName(true) + "." + String.num(float_money.toFloat(), 3).split(".")[1]
 	move_to_front()
 	show()
 	

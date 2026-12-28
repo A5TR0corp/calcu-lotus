@@ -78,7 +78,7 @@ func cash_out() -> void:
 	var y2 = side2_text.global_position.y
 	var side1 = y1 > y2
 	
-	var v: float
+	var v: Big
 	
 	if side1:
 		v = RPNFormula.from_string(side_eq_1).compute(global_position.x / 10, global_position.z / 6, [added_value_1, multiplied_value_1, exponent_value_1])
@@ -87,7 +87,7 @@ func cash_out() -> void:
 	streak.append(side1)
 	var streakMult: float = (streak_bonus ** (streak.count(streak[0]) - 1))
 	if streak.size() > 0 and streak.count(streak[0]) == streak.size():
-		v *= streakMult
+		v.multiplyEquals(streakMult)
 	else: 
 		streak = [side1]
 		streakMult = (streak_bonus ** (streak.count(streak[0]) - 1))
@@ -100,7 +100,7 @@ func cash_out() -> void:
 		Globals.past_coin_values.append({0: v, 1: side_2_angel})
 	Radio.coin_value_added.emit(Globals.past_coin_values)
 	
-	if v >= 0: SFX.play_sound(SFX.ID.COIN_DROP)
+	if v.isGreaterThanOrEqualTo(0): SFX.play_sound(SFX.ID.COIN_DROP)
 	else: SFX.play_sound(SFX.ID.BAD)
 
 func try_flip(bias: Vector3 = Vector3.ZERO) -> void:
@@ -175,8 +175,10 @@ func force_upgrade():
 			var to_even = fmod(exponent_value_1 + 1.0, 2.0)
 			if to_even == 0 and requested_exp == 2:
 				exponent_value_1 += 2
-			else:
-				exponent_value_1 += to_even if requested_exp == 2 else to_even + 1
+			elif requested_exp == 2:
+				exponent_value_1 += to_even 
+			elif requested_exp == 1:
+				exponent_value_1 += to_even + 1
 	else: 
 		added_value_2 += requested_value
 		if enable_x: 
@@ -184,8 +186,10 @@ func force_upgrade():
 			var to_even = fmod(exponent_value_2 + 1.0, 2.0)
 			if to_even == 0 and requested_exp == 2:
 				exponent_value_2 += 2
-			else:
-				exponent_value_2 += to_even if requested_exp == 2 else to_even + 1
+			elif requested_exp == 2:
+				exponent_value_2 += to_even 
+			elif requested_exp == 1:
+				exponent_value_2 += to_even + 1
 	if requested_x: 
 		enable_x = requested_x
 		multiplied_value_1 = requested_mult
@@ -217,16 +221,20 @@ func get_mouse_world_pos() -> void:
 					var to_even = fmod(exponent_value_1 + 1.0, 2.0)
 					if to_even == 0 and requested_exp == 2:
 						exponent_value_1 += 2
-					else:
-						exponent_value_1 += to_even if requested_exp == 2 else to_even + 1
+					elif requested_exp == 2:
+						exponent_value_1 += to_even 
+					elif requested_exp == 1:
+						exponent_value_1 += to_even + 1
 				else: 
 					added_value_2 += requested_value
 					if enable_x: multiplied_value_2 += requested_mult
 					var to_even = fmod(exponent_value_2 + 1.0, 2.0)
 					if to_even == 0 and requested_exp == 2:
 						exponent_value_2 += 2
-					else:
-						exponent_value_2 += to_even if requested_exp == 2 else to_even + 1
+					elif requested_exp == 2:
+						exponent_value_2 += to_even 
+					elif requested_exp == 1:
+						exponent_value_2 += to_even + 1
 				if requested_x: 
 					enable_x = requested_x
 					multiplied_value_1 = requested_mult

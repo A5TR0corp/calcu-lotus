@@ -37,19 +37,19 @@ static func try_buy(cost: Big, angel: bool) -> bool:
 		return true
 	return false
 
-static func add_money(moolah: float, angel: bool):
-	var int_money: int = floori(moolah) if moolah > 0 else ceili(moolah)
-	var float_money: float = moolah - int_money
+static func add_money(moolah: Big, angel: bool):
+	var int_money: Big = Big.roundDown(moolah) if moolah.isGreaterThanOrEqualTo(0.0) else Big.roundDown(moolah.plus(0.99))
+	var float_money: Big = moolah.minus(int_money)
 	if angel:
 		_angel_coins.plusEquals(int_money)
-		_angel_coins_decimals += float_money
+		_angel_coins_decimals += float_money.toFloat()
 		if _angel_coins_decimals >= 1:
 			var temp_int: int = floori(_angel_coins_decimals) if _angel_coins_decimals > 0 else ceili(_angel_coins_decimals)
 			_angel_coins.plusEquals(temp_int)
 			_angel_coins_decimals = _angel_coins_decimals - temp_int
 	else:
 		_devil_coins.plusEquals(int_money)
-		_devil_coins_decimals += float_money
+		_devil_coins_decimals += float_money.toFloat()
 		if _devil_coins_decimals >= 1:
 			var temp_int: int = floori(_devil_coins_decimals) if _devil_coins_decimals > 0 else ceili(_devil_coins_decimals)
 			_devil_coins.plusEquals(temp_int)
