@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://dfhl51awqkd7g" path="res://Assets/BackSide.svg" id="9_elx8h"]
 [ext_resource type="Texture2D" uid="uid://dgss60jyca7rv" path="res://Assets/Abilities/SineWide.svg" id="9_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_normal.svg" id="11_ddxnu"]
-[ext_resource type="Texture2D" uid="uid://b3ebmecps62ys" path="res://Assets/Purchases/UpX/UpX.svg" id="11_riy1g"]
 [ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
 [ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_pressed.svg" id="12_8mj1i"]
 [ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_hovered.svg" id="13_g8uv5"]
@@ -34,6 +33,14 @@
 [ext_resource type="Texture2D" uid="uid://ci8pkkp6w8mqf" path="res://Assets/Purchases/AddX/AddX_pressed.svg" id="20_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://dav6ff20naei6" path="res://Assets/Purchases/AddX/AddX_hover.svg" id="21_wn6jy"]
 [ext_resource type="Texture2D" uid="uid://bvgsfal10plce" path="res://Assets/Purchases/AddX/AddX_disabled.svg" id="22_e2tf5"]
+[ext_resource type="Texture2D" uid="uid://cemy6lpxojaa2" path="res://Assets/Purchases/UpX/UpX_normal.svg" id="28_s2syd"]
+[ext_resource type="Texture2D" uid="uid://b0x7yd7gk18lv" path="res://Assets/Purchases/UpX/UpX_pressed.svg" id="29_pqcf8"]
+[ext_resource type="Texture2D" uid="uid://blco818dl5pts" path="res://Assets/Purchases/UpX/UpX_hovered.svg" id="30_4adfs"]
+[ext_resource type="Texture2D" uid="uid://br6xx6p0l2atf" path="res://Assets/Purchases/UpX/UpX_disabled.svg" id="31_65w2x"]
+[ext_resource type="Texture2D" uid="uid://ci4sfis1jcnum" path="res://Assets/Purchases/Luck/Luck_normal.svg" id="32_iunoy"]
+[ext_resource type="Texture2D" uid="uid://knjekg5g7cwx" path="res://Assets/Purchases/Luck/Luck_pressed.svg" id="33_20003"]
+[ext_resource type="Texture2D" uid="uid://bfh3fedbdrwg8" path="res://Assets/Purchases/Luck/Luck_hover.svg" id="34_cibva"]
+[ext_resource type="Texture2D" uid="uid://db8ttdr8x6v7j" path="res://Assets/Purchases/Luck/Luck_disabled.svg" id="35_ncr1d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de23q"]
 content_margin_left = 0.0
@@ -757,7 +764,7 @@ texture_normal = ExtResource("17_gkotd")
 texture_pressed = ExtResource("17_gkotd")
 texture_hover = ExtResource("18_d8gxq")
 texture_disabled = ExtResource("19_of1hr")
-texture_focused = ExtResource("18_d8gxq")
+texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -902,10 +909,10 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 layout_mode = 2
 tooltip_text = "Upgrade the x multipler of
 a coin's side by 0.5"
-texture_normal = ExtResource("11_riy1g")
-texture_pressed = ExtResource("17_gkotd")
-texture_hover = ExtResource("18_d8gxq")
-texture_disabled = ExtResource("19_of1hr")
+texture_normal = ExtResource("28_s2syd")
+texture_pressed = ExtResource("29_pqcf8")
+texture_hover = ExtResource("30_4adfs")
+texture_disabled = ExtResource("31_65w2x")
 texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
@@ -953,7 +960,7 @@ texture_normal = ExtResource("17_gkotd")
 texture_pressed = ExtResource("17_gkotd")
 texture_hover = ExtResource("18_d8gxq")
 texture_disabled = ExtResource("19_of1hr")
-texture_focused = ExtResource("18_d8gxq")
+texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -1000,7 +1007,7 @@ texture_normal = ExtResource("17_gkotd")
 texture_pressed = ExtResource("17_gkotd")
 texture_hover = ExtResource("18_d8gxq")
 texture_disabled = ExtResource("19_of1hr")
-texture_focused = ExtResource("18_d8gxq")
+texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -1053,11 +1060,11 @@ layout_mode = 2
 tooltip_text = "Add 1 luck to coin flips
 (Luck improves chance of 
 fliping in a positive direction)"
-texture_normal = ExtResource("17_gkotd")
-texture_pressed = ExtResource("17_gkotd")
-texture_hover = ExtResource("18_d8gxq")
-texture_disabled = ExtResource("19_of1hr")
-texture_focused = ExtResource("18_d8gxq")
+texture_normal = ExtResource("32_iunoy")
+texture_pressed = ExtResource("33_20003")
+texture_hover = ExtResource("34_cibva")
+texture_disabled = ExtResource("35_ncr1d")
+texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -1104,7 +1111,7 @@ texture_normal = ExtResource("17_gkotd")
 texture_pressed = ExtResource("17_gkotd")
 texture_hover = ExtResource("18_d8gxq")
 texture_disabled = ExtResource("19_of1hr")
-texture_focused = ExtResource("18_d8gxq")
+texture_focused = ExtResource("15_lxqjq")
 ignore_texture_size = true
 stretch_mode = 5
 
