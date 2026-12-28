@@ -27,12 +27,12 @@ static func progress_to_next_coin(angel: bool) -> float:
 	else:
 		return _devil_coins_decimals
 
-static func try_buy(cost: int, angel: bool) -> bool:
+static func try_buy(cost: Big, angel: bool) -> bool:
 	if can_afford(cost, angel):
 		if angel:
-			_angel_coins.minusEquals(cost)
+			_angel_coins = Big.subtract(_angel_coins, cost)
 		else:
-			_devil_coins.minusEquals(cost)
+			_devil_coins = Big.subtract(_devil_coins, cost)
 		Radio.money_changed.emit()
 		return true
 	return false
@@ -56,5 +56,5 @@ static func add_money(moolah: float, angel: bool):
 			_devil_coins_decimals = _devil_coins_decimals - temp_int
 	Radio.money_changed.emit()
 
-static func can_afford(cost: int, angel: bool) -> bool:
+static func can_afford(cost: Big, angel: bool) -> bool:
 	return _angel_coins.isGreaterThanOrEqualTo(cost) if angel else _devil_coins.isGreaterThanOrEqualTo(cost)
