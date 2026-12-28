@@ -68,6 +68,7 @@ FoldableContainer/styles/title_panel = ExtResource("9_3bd24")
 HFlowContainer/constants/h_separation = 8
 HFlowContainer/constants/v_separation = 8
 HSeparator/styles/separator = ExtResource("11_ouq04")
+Panel/styles/panel = ExtResource("4_hkd0c")
 PanelContainer/styles/panel = ExtResource("10_ouq04")
 ScrollContainer/constants/scrollbar_h_separation = 4
 SplitContainer/constants/separation = 8
