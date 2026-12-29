@@ -30,6 +30,11 @@ func _on_back_button_pressed() -> void:
 	volume_settings.hide()
 	main_settings.show()
 
+func _on_quit_game_pressed() -> void:
+	Saver.save_data()
+	await  Saver.save_data()
+	get_tree().quit()
+
 func _on_master_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_linear(0, value)
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqbolj54bfp7u"]
 
-[ext_resource type="Script" uid="uid://bgywfwmyjytyb" path="res://tech_tree_node.gd" id="1_txf8w"]
+[ext_resource type="Script" uid="uid://bgywfwmyjytyb" path="res://Scenes/TechTree/tech_tree_node.gd" id="1_txf8w"]
 
 [node name="TechTreeNode" type="Button" unique_id=1873754047]
 z_index = 1

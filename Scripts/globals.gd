@@ -2,10 +2,12 @@ class_name Globals
 
 static var _angel_coins: Big = Big.new(0)
 static var _angel_coins_decimals: float = 0.0
-static var _devil_coins: Big = Big.new(20)
+static var _devil_coins: Big = Big.new(0)
 static var _devil_coins_decimals: float = 0.0
 
 static var luck: int = 0
+static var unlock_roomba: bool = false
+static var roomba_ricochet: bool = false
 static var roomba_speed_multiplier: float = 1.0
 
 static var bought_coins: int = 0

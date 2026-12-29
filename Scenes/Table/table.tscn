@@ -129,6 +129,7 @@ theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
 [node name="SettingsMenu" parent="." unique_id=1287073103 instance=ExtResource("1_65w2x")]
+visible = false
 
 [node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "buy_roomba_button", "add_value_button", "add_mult_button", "add_even_exp_button", "add_odd_exp_button", "add_x_button", "add_luck_button", "add_roomba_speed_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "buy_roomba_text", "add_value_text", "mult_value_text", "add_even_exp_text", "add_odd_exp_text", "add_x_text", "add_luck_text", "add_roomba_speed_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "roomba_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text", "past_coin_values_node")]
 layout_mode = 2

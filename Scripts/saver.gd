@@ -1,0 +1,77 @@
+extends Resource
+class_name Saver
+
+const SAVE_GAME_PATH = "user://save_data.json"
+
+
+static func save_data():
+	var file = FileAccess.open(SAVE_GAME_PATH, FileAccess.WRITE)
+	
+	var saved_data = {}
+	
+	saved_data["angel_coins_mantissa"] = Globals._angel_coins.mantissa
+	saved_data["angel_coins_exponent"] = Globals._angel_coins.exponent
+	saved_data["angel_coins_decimals"] = Globals._angel_coins_decimals
+	saved_data["devil_coins_mantissa"] = Globals._devil_coins.mantissa
+	saved_data["devil_coins_exponent"] = Globals._devil_coins.exponent
+	saved_data["devil_coins_decimals"] = Globals._devil_coins_decimals
+	
+	saved_data["luck"] = Globals.luck
+	saved_data["unlock_roomba"] = Globals.unlock_roomba
+	saved_data["roomba_ricochet"] = Globals.roomba_ricochet
+	saved_data["roomba_speed_multiplier"] = Globals.roomba_speed_multiplier
+	
+	saved_data["bought_coins"] = Globals.bought_coins
+	saved_data["bought_roombas"] = Globals.bought_roombas
+	saved_data["bought_value"] = Globals.bought_value
+	saved_data["bought_x"] = Globals.bought_x
+	saved_data["bought_mult"] = Globals.bought_mult
+	saved_data["bought_even_exponents"] = Globals.bought_even_exponents
+	
+	saved_data["bought_odd_exponents"] = Globals.bought_odd_exponents
+	saved_data["bought_sine"] = Globals.bought_sine
+	saved_data["bought_cosine"] = Globals.bought_cosine
+	
+	var json = JSON.stringify(saved_data)
+	
+	file.store_string(json)
+	file.close()
+	
+	return
+
+static func load_data():
+	if not FileAccess.file_exists(SAVE_GAME_PATH):
+		return
+	
+	var file = FileAccess.open(SAVE_GAME_PATH, FileAccess.READ)
+	
+	var json = file.get_as_text()
+	
+	var saved_data = JSON.parse_string(json)
+	
+	Globals._angel_coins.mantissa = saved_data["angel_coins_mantissa"]
+	Globals._angel_coins.exponent = saved_data["angel_coins_exponent"]
+	Globals._angel_coins_decimals = saved_data["angel_coins_decimals"]
+	Globals._devil_coins.mantissa = saved_data["devil_coins_mantissa"]
+	Globals._devil_coins.exponent = saved_data["devil_coins_exponent"]
+	Globals._devil_coins_decimals = saved_data["devil_coins_decimals"]
+	
+	Globals.luck = saved_data["luck"]
+	Globals.unlock_roomba = saved_data["unlock_roomba"]
+	Globals.roomba_ricochet = saved_data["roomba_ricochet"]
+	Globals.roomba_speed_multiplier = saved_data["roomba_speed_multiplier"]
+	
+	Globals.bought_coins = saved_data["bought_coins"]
+	Globals.bought_roombas = saved_data["bought_roombas"]
+	Globals.bought_value = saved_data["bought_value"]
+	Globals.bought_x = saved_data["bought_x"]
+	Globals.bought_mult = saved_data["bought_mult"]
+	Globals.bought_even_exponents = saved_data["bought_even_exponents"]
+	Globals.bought_odd_exponents = saved_data["bought_odd_exponents"]
+	
+	Globals.bought_sine = saved_data["bought_sine"]
+	Globals.bought_cosine = saved_data["bought_cosine"]
+	
+	file.close()
+	
+	return
