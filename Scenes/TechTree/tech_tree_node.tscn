@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://bgywfwmyjytyb" path="res://tech_tree_node.gd" id="1_txf8w"]
 
 [node name="TechTreeNode" type="Button" unique_id=1873754047]
-offset_right = 79.0
-offset_bottom = 44.0
+z_index = 1
+offset_right = 100.0
+offset_bottom = 50.0
 text = "SS"
 script = ExtResource("1_txf8w")
 

@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://eymdpmvxytst" path="res://tech_tree.gd" id="1_cs58i"]
 [ext_resource type="PackedScene" uid="uid://bqbolj54bfp7u" path="res://Scenes/TechTree/tech_tree_node.tscn" id="2_ym283"]
 
-[node name="TechTree" type="Control" unique_id=815400888]
+[node name="TechTree" type="Control" unique_id=1574585261]
+custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,297 +13,105 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cs58i")
 
-[node name="TechTreeNode" parent="." unique_id=1873754047 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = 865.0
-offset_top = 463.0
-offset_right = 944.0
-offset_bottom = 507.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=159204135]
 
-[node name="TechTreeNode2" parent="TechTreeNode" unique_id=609336384 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode" parent="CanvasLayer" unique_id=1873754047 instance=ExtResource("2_ym283")]
+anchors_preset = -1
+anchor_left = 0.052083332
+anchor_top = 0.10185185
+anchor_right = 0.104166664
+anchor_bottom = 0.14814815
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TechTreeNode2" parent="CanvasLayer/TechTreeNode" unique_id=527494260 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -85.0
-offset_top = -119.0
-offset_right = -6.0
-offset_bottom = -75.0
+offset_left = 150.0
+offset_top = -40.0
+offset_right = 250.0
+offset_bottom = 10.0
 disabled = true
 
-[node name="TechTreeNode6" parent="TechTreeNode/TechTreeNode2" unique_id=102778452 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode4" parent="CanvasLayer/TechTreeNode/TechTreeNode2" unique_id=885272139 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -141.0
-offset_top = -90.0
-offset_right = -62.0
-offset_bottom = -46.0
+offset_left = 150.0
+offset_right = 250.0
 disabled = true
 
-[node name="TechTreeNode7" parent="TechTreeNode/TechTreeNode2/TechTreeNode6" unique_id=1793423361 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode5" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4" unique_id=357713451 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -143.0
-offset_top = -97.0
-offset_right = -64.0
-offset_bottom = -53.0
+offset_left = 150.0
+offset_right = 250.0
 disabled = true
 
-[node name="TechTreeNode8" parent="TechTreeNode/TechTreeNode2/TechTreeNode6/TechTreeNode7" unique_id=1381098354 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode8" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5" unique_id=78305491 node_paths=PackedStringArray("extra_node_connection") instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -164.0
+offset_left = 150.0
+offset_top = 40.0
+offset_right = 250.0
+offset_bottom = 90.0
+disabled = true
+extra_node_connection = NodePath("../../../../TechTreeNode3/TechTreeNode4/TechTreeNode5")
+
+[node name="TechTreeNode8" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8" unique_id=2083718467 instance=ExtResource("2_ym283")]
+layout_mode = 0
+offset_left = 150.0
 offset_top = -80.0
-offset_right = -85.0
-offset_bottom = -36.0
+offset_right = 250.0
+offset_bottom = -30.0
 disabled = true
 
-[node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode2/TechTreeNode6/TechTreeNode7/TechTreeNode8" unique_id=2031740403 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode10" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8/TechTreeNode8" unique_id=909816778 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -142.0
-offset_top = -32.0
-offset_right = -63.0
-offset_bottom = 12.0
+offset_left = 150.0
+offset_right = 250.0
 disabled = true
 
-[node name="TechTreeNode11" parent="TechTreeNode/TechTreeNode2/TechTreeNode6/TechTreeNode7/TechTreeNode8/TechTreeNode10" unique_id=4207704 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode7" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8" unique_id=1821900868 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -146.0
-offset_top = 25.0
-offset_right = -67.0
-offset_bottom = 69.0
+offset_left = 200.0
+offset_right = 300.0
 disabled = true
 
-[node name="TechTreeNode12" parent="TechTreeNode/TechTreeNode2/TechTreeNode6/TechTreeNode7/TechTreeNode8" unique_id=119039107 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode10" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8/TechTreeNode7" unique_id=1767955476 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -128.0
-offset_top = 71.0
-offset_right = -49.0
-offset_bottom = 115.0
+offset_left = 150.0
+offset_right = 250.0
 disabled = true
 
-[node name="TechTreeNode9" parent="TechTreeNode/TechTreeNode2/TechTreeNode6/TechTreeNode7" unique_id=103119293 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode11" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8/TechTreeNode7/TechTreeNode10" unique_id=1954369407 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -157.0
-offset_top = 52.0
-offset_right = -78.0
-offset_bottom = 96.0
+offset_left = 150.0
+offset_right = 250.0
 disabled = true
 
-[node name="TechTreeNode3" parent="TechTreeNode" unique_id=1506399166 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode9" parent="CanvasLayer/TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8" unique_id=1721433904 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -178.0
-offset_top = 14.0
-offset_right = -99.0
-offset_bottom = 58.0
+offset_left = 150.0
+offset_top = 80.0
+offset_right = 250.0
+offset_bottom = 130.0
 disabled = true
 
-[node name="TechTreeNode6" parent="TechTreeNode/TechTreeNode3" unique_id=879051059 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode3" parent="CanvasLayer/TechTreeNode" unique_id=1537333261 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -146.0
-offset_top = -82.0
-offset_right = -67.0
-offset_bottom = -38.0
+offset_left = 150.0
+offset_top = 40.0
+offset_right = 250.0
+offset_bottom = 90.0
 disabled = true
 
-[node name="TechTreeNode8" parent="TechTreeNode/TechTreeNode3/TechTreeNode6" unique_id=1023747986 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode4" parent="CanvasLayer/TechTreeNode/TechTreeNode3" unique_id=300757192 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -167.0
-offset_top = -64.0
-offset_right = -88.0
-offset_bottom = -20.0
+offset_left = 150.0
+offset_right = 250.0
 disabled = true
 
-[node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode3/TechTreeNode6/TechTreeNode8" unique_id=948903871 instance=ExtResource("2_ym283")]
+[node name="TechTreeNode5" parent="CanvasLayer/TechTreeNode/TechTreeNode3/TechTreeNode4" unique_id=2011815513 instance=ExtResource("2_ym283")]
 layout_mode = 0
-offset_left = -144.0
-offset_top = 11.0
-offset_right = -65.0
-offset_bottom = 55.0
-disabled = true
-
-[node name="TechTreeNode11" parent="TechTreeNode/TechTreeNode3/TechTreeNode6/TechTreeNode8/TechTreeNode10" unique_id=1846652413 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -160.0
-offset_top = -71.0
-offset_right = -81.0
-offset_bottom = -27.0
-disabled = true
-
-[node name="TechTreeNode9" parent="TechTreeNode/TechTreeNode3/TechTreeNode6" unique_id=1022699811 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -167.0
-offset_top = 25.0
-offset_right = -88.0
-offset_bottom = 69.0
-disabled = true
-
-[node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode3/TechTreeNode6/TechTreeNode9" unique_id=31987544 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -139.0
-offset_top = 89.0
-offset_right = -60.0
-offset_bottom = 133.0
-disabled = true
-
-[node name="TechTreeNode11" parent="TechTreeNode/TechTreeNode3/TechTreeNode6/TechTreeNode9/TechTreeNode10" unique_id=281527311 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -155.0
-offset_top = -64.0
-offset_right = -76.0
-offset_bottom = -20.0
-disabled = true
-
-[node name="TechTreeNode12" parent="TechTreeNode/TechTreeNode3/TechTreeNode6/TechTreeNode9/TechTreeNode10" unique_id=1199841679 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -160.0
-offset_top = 57.0
-offset_right = -81.0
-offset_bottom = 101.0
-disabled = true
-
-[node name="TechTreeNode7" parent="TechTreeNode/TechTreeNode3" unique_id=1530276194 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -141.0
-offset_top = 57.0
-offset_right = -62.0
-offset_bottom = 101.0
-disabled = true
-
-[node name="TechTreeNode4" parent="TechTreeNode" unique_id=1182701690 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -52.0
-offset_top = 139.0
-offset_right = 27.0
-offset_bottom = 183.0
-disabled = true
-
-[node name="TechTreeNode6" parent="TechTreeNode/TechTreeNode4" unique_id=1360076049 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -146.0
-offset_top = 59.0
-offset_right = -67.0
-offset_bottom = 103.0
-disabled = true
-
-[node name="TechTreeNode8" parent="TechTreeNode/TechTreeNode4/TechTreeNode6" unique_id=1475871683 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -233.0
-offset_top = -16.0
-offset_right = -154.0
-offset_bottom = 28.0
-disabled = true
-
-[node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode4/TechTreeNode6/TechTreeNode8" unique_id=1423362950 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -176.0
-offset_top = 68.0
-offset_right = -97.0
-offset_bottom = 112.0
-disabled = true
-
-[node name="TechTreeNode9" parent="TechTreeNode/TechTreeNode4/TechTreeNode6" unique_id=1259322753 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -181.0
-offset_top = 94.0
-offset_right = -102.0
-offset_bottom = 138.0
-disabled = true
-
-[node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode4/TechTreeNode6/TechTreeNode9" unique_id=244020782 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -324.0
-offset_top = 59.0
-offset_right = -245.0
-offset_bottom = 103.0
-disabled = true
-
-[node name="TechTreeNode11" parent="TechTreeNode/TechTreeNode4/TechTreeNode6/TechTreeNode9" unique_id=1142229284 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -198.0
-offset_top = 166.0
-offset_right = -119.0
-offset_bottom = 210.0
-disabled = true
-
-[node name="TechTreeNode7" parent="TechTreeNode/TechTreeNode4" unique_id=233285311 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = 125.0
-offset_top = 73.0
-offset_right = 204.0
-offset_bottom = 117.0
-disabled = true
-
-[node name="TechTreeNode8" parent="TechTreeNode/TechTreeNode4/TechTreeNode7" unique_id=1687000674 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -169.0
-offset_top = 94.0
-offset_right = -90.0
-offset_bottom = 138.0
-disabled = true
-
-[node name="TechTreeNode9" parent="TechTreeNode/TechTreeNode4/TechTreeNode7" unique_id=467627047 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = 153.0
-offset_top = 96.0
-offset_right = 232.0
-offset_bottom = 140.0
-disabled = true
-
-[node name="TechTreeNode11" parent="TechTreeNode/TechTreeNode4/TechTreeNode7/TechTreeNode9" unique_id=860881596 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -141.0
-offset_top = 133.0
-offset_right = -62.0
-offset_bottom = 177.0
-disabled = true
-
-[node name="TechTreeNode12" parent="TechTreeNode/TechTreeNode4/TechTreeNode7/TechTreeNode9" unique_id=800205544 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = 113.0
-offset_top = 94.0
-offset_right = 192.0
-offset_bottom = 138.0
-disabled = true
-
-[node name="TechTreeNode13" parent="TechTreeNode/TechTreeNode4/TechTreeNode7/TechTreeNode9/TechTreeNode12" unique_id=957038415 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = 131.0
-offset_top = 95.0
-offset_right = 210.0
-offset_bottom = 139.0
-disabled = true
-
-[node name="TechTreeNode14" parent="TechTreeNode/TechTreeNode4/TechTreeNode7/TechTreeNode9/TechTreeNode12" unique_id=58642254 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -150.0
-offset_top = 124.0
-offset_right = -71.0
-offset_bottom = 168.0
-disabled = true
-
-[node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode4/TechTreeNode7/TechTreeNode9" unique_id=337471200 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -282.0
-offset_top = 95.0
-offset_right = -203.0
-offset_bottom = 139.0
-disabled = true
-
-[node name="TechTreeNode12" parent="TechTreeNode/TechTreeNode4/TechTreeNode7/TechTreeNode9/TechTreeNode10" unique_id=693059557 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = -174.0
-offset_top = 27.0
-offset_right = -95.0
-offset_bottom = 71.0
-disabled = true
-
-[node name="TechTreeNode5" parent="TechTreeNode" unique_id=1589795811 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = 135.0
-offset_top = 81.0
-offset_right = 214.0
-offset_bottom = 125.0
-disabled = true
-
-[node name="TechTreeNode7" parent="TechTreeNode" unique_id=1589062598 instance=ExtResource("2_ym283")]
-layout_mode = 0
-offset_left = 105.0
-offset_top = -96.0
-offset_right = 184.0
-offset_bottom = -52.0
+offset_left = 150.0
+offset_right = 250.0
 disabled = true

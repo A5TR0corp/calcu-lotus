@@ -1,8 +1,8 @@
 class_name Globals
 
-static var _angel_coins: Big = Big.new(9000)
+static var _angel_coins: Big = Big.new(0)
 static var _angel_coins_decimals: float = 0.0
-static var _devil_coins: Big = Big.new(6000)
+static var _devil_coins: Big = Big.new(20)
 static var _devil_coins_decimals: float = 0.0
 
 static var luck: int = 0
@@ -47,6 +47,10 @@ static func add_money(moolah: Big, angel: bool):
 			var temp_int: int = floori(_angel_coins_decimals) if _angel_coins_decimals > 0 else ceili(_angel_coins_decimals)
 			_angel_coins.plusEquals(temp_int)
 			_angel_coins_decimals = _angel_coins_decimals - temp_int
+		if _angel_coins.isLessThan(0):
+			_angel_coins.plusEquals(_angel_coins.negate())
+		if _angel_coins_decimals < 0: 
+			_angel_coins_decimals = 0
 	else:
 		_devil_coins.plusEquals(int_money)
 		_devil_coins_decimals += float_money.toFloat()
@@ -54,6 +58,10 @@ static func add_money(moolah: Big, angel: bool):
 			var temp_int: int = floori(_devil_coins_decimals) if _devil_coins_decimals > 0 else ceili(_devil_coins_decimals)
 			_devil_coins.plusEquals(temp_int)
 			_devil_coins_decimals = _devil_coins_decimals - temp_int
+		if _devil_coins.isLessThan(0): 
+			_devil_coins.plusEquals(_devil_coins.negate())
+		if _devil_coins_decimals < 0: 
+			_devil_coins_decimals = 0
 	Radio.money_changed.emit()
 
 static func can_afford(cost: Big, angel: bool) -> bool:

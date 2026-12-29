@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://knjekg5g7cwx" path="res://Assets/Purchases/Luck/Luck_pressed.svg" id="33_20003"]
 [ext_resource type="Texture2D" uid="uid://bfh3fedbdrwg8" path="res://Assets/Purchases/Luck/Luck_hover.svg" id="34_cibva"]
 [ext_resource type="Texture2D" uid="uid://db8ttdr8x6v7j" path="res://Assets/Purchases/Luck/Luck_disabled.svg" id="35_ncr1d"]
+[ext_resource type="PackedScene" uid="uid://5bodgcgmb27k" path="res://Scenes/TechTree/tech_tree.tscn" id="37_4adfs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de23q"]
 content_margin_left = 0.0
@@ -413,7 +414,7 @@ mesh = SubResource("PlaneMesh_g4v7s")
 [node name="Coins" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
 
 [node name="Coin" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
-transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0, 0)
+transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, -13.492964, 0, 0)
 
 [node name="Roombas" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1112368219]
 
@@ -676,6 +677,7 @@ drag_to_rearrange_enabled = true
 tabs_rearrange_group = 0
 deselect_enabled = true
 tab_0/title = "Shop"
+tab_1/title = "Tech Tree"
 script = ExtResource("2_8lx3p")
 metadata/_custom_type_script = "uid://d35nyju67u432"
 
@@ -1060,7 +1062,7 @@ metadata/_custom_type_script = "uid://bwxi81lr6w211"
 layout_mode = 2
 tooltip_text = "Add 1 luck to coin flips
 (Luck improves chance of 
-fliping in a positive direction)"
+flipping in a positive direction)"
 texture_normal = ExtResource("32_iunoy")
 texture_pressed = ExtResource("33_20003")
 texture_hover = ExtResource("34_cibva")
@@ -1137,6 +1139,15 @@ resize_font_to_fit = true
 maximum_font_size = 1000
 
 [node name="HSeparator2" type="HSeparator" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/GlobalModifiers/VBoxContainer/AddRoombaSpeed" unique_id=276851127]
+layout_mode = 2
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="UI/RightZone/RightBar" unique_id=1988181119]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "Tech Tree"
+
+[node name="TechTree" parent="UI/RightZone/RightBar/ScrollContainer2" unique_id=815400888 instance=ExtResource("37_4adfs")]
 layout_mode = 2
 
 [node name="AudioPlayers" type="Node" parent="." unique_id=1045767579]
