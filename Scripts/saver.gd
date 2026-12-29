@@ -3,6 +3,7 @@ class_name Saver
 
 const SAVE_GAME_PATH = "user://save_data.json"
 
+static var coin_save_data: Array
 
 static func save_data():
 	var file = FileAccess.open(SAVE_GAME_PATH, FileAccess.WRITE)
@@ -31,6 +32,8 @@ static func save_data():
 	saved_data["bought_odd_exponents"] = Globals.bought_odd_exponents
 	saved_data["bought_sine"] = Globals.bought_sine
 	saved_data["bought_cosine"] = Globals.bought_cosine
+	
+	saved_data["coin_save_data"] = coin_save_data
 	
 	var json = JSON.stringify(saved_data)
 	
@@ -71,6 +74,8 @@ static func load_data():
 	
 	Globals.bought_sine = saved_data["bought_sine"]
 	Globals.bought_cosine = saved_data["bought_cosine"]
+	
+	coin_save_data = saved_data["coin_save_data"]
 	
 	file.close()
 	

@@ -128,10 +128,11 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="SettingsMenu" parent="." unique_id=1287073103 instance=ExtResource("1_65w2x")]
+[node name="SettingsMenu" parent="." unique_id=1287073103 node_paths=PackedStringArray("UI_node") instance=ExtResource("1_65w2x")]
 visible = false
+UI_node = NodePath("../UI")
 
-[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "buy_roomba_button", "add_value_button", "add_mult_button", "add_even_exp_button", "add_odd_exp_button", "add_x_button", "add_luck_button", "add_roomba_speed_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "buy_roomba_text", "add_value_text", "mult_value_text", "add_even_exp_text", "add_odd_exp_text", "add_x_text", "add_luck_text", "add_roomba_speed_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "roomba_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text", "past_coin_values_node")]
+[node name="UI" type="HSplitContainer" parent="." unique_id=555894735 node_paths=PackedStringArray("angel_coins_label", "devil_coins_label", "buy_coin_button", "sell_coin_button", "buy_roomba_button", "add_value_button", "add_mult_button", "add_even_exp_button", "add_odd_exp_button", "add_x_button", "add_luck_button", "add_roomba_speed_button", "sine_wave_button", "cosine_wave_button", "buy_coin_text", "sell_coin_text", "buy_roomba_text", "add_value_text", "mult_value_text", "add_even_exp_text", "add_odd_exp_text", "add_x_text", "add_luck_text", "add_roomba_speed_text", "sine_wave_text", "cosine_wave_text", "sine_wave_timer", "cosine_wave_timer", "sine_wave_progress", "cosine_wave_progress", "angel_coin_good", "angel_coin_bad", "devil_coin_good", "devil_coin_bad", "coin_node", "roomba_node", "shop_marker_node", "coin_formula1_text", "coin_formula2_text", "past_coin_values_node")]
 layout_mode = 2
 split_offsets = PackedInt32Array(64)
 drag_nested_intersections = true
@@ -140,6 +141,7 @@ script = ExtResource("1_46yol")
 angel_coins_label = NodePath("LeftZone/TopBar/CoinsZone/AngelCoinsLabel")
 devil_coins_label = NodePath("LeftZone/TopBar/CoinsZone/DevilCoinsLabel")
 buy_coin_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddCoin/FitContainer/BuyCoinButton")
+sell_coin_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin/FitContainer/SellCoinButton")
 buy_roomba_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddRoomba/FitContainer/BuyRoombaButton")
 add_value_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddValue/FitContainer2/AddOneValueButton")
 add_mult_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/FitContainer2/AddMultiplierButton")
@@ -151,6 +153,7 @@ add_roomba_speed_button = NodePath("RightZone/RightBar/ScrollContainer/HFlowCont
 sine_wave_button = NodePath("LeftZone/BottomBar/ScrollContainer/HBoxContainer/SineWaveAbility/SineWaveAbilityButton")
 cosine_wave_button = NodePath("LeftZone/BottomBar/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveAbilityButton")
 buy_coin_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddCoin/HBoxContainer/BuyCoinText")
+sell_coin_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin/HBoxContainer/SellCoinText")
 buy_roomba_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddRoomba/HBoxContainer/BuyRoombaText")
 add_value_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddValue/HBoxContainer/AddOneValueText")
 mult_value_text = NodePath("RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddMult/HBoxContainer/AddMultText")
@@ -393,8 +396,9 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Table" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1721187221]
+[node name="Table" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1721187221 node_paths=PackedStringArray("coin_node")]
 script = ExtResource("1_kl0hw")
+coin_node = NodePath("Coins")
 
 [node name="ShopMarkers" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=950292719]
 
@@ -418,7 +422,7 @@ mesh = SubResource("PlaneMesh_g4v7s")
 [node name="Coins" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=791931203]
 
 [node name="Coin" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table/Coins" unique_id=944493620 instance=ExtResource("2_v5i0k")]
-transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, -13.492964, 0, 0)
+transform = Transform3D(0.96810323, 0.2245828, -0.11107963, -0.25055167, 0.8677627, -0.4291992, 0, 0.44334033, 0.8963535, 0, 0, 0)
 
 [node name="Roombas" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=1112368219]
 
@@ -752,6 +756,52 @@ resize_font_to_fit = true
 maximum_font_size = 1000
 
 [node name="HSeparator" type="HSeparator" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddCoin" unique_id=709685467]
+layout_mode = 2
+
+[node name="SellCoin" type="VBoxContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer" unique_id=1614399871]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="FitContainer" type="Container" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin" unique_id=1751122529]
+layout_mode = 2
+script = ExtResource("12_6cn7b")
+ratio = 1.902
+metadata/_custom_type_script = "uid://bwxi81lr6w211"
+
+[node name="SellCoinButton" type="TextureButton" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin/FitContainer" unique_id=712445064]
+layout_mode = 2
+tooltip_text = "Buy a coin"
+texture_normal = ExtResource("11_ddxnu")
+texture_pressed = ExtResource("12_8mj1i")
+texture_hover = ExtResource("13_g8uv5")
+texture_disabled = ExtResource("14_yd8v3")
+texture_focused = ExtResource("15_lxqjq")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin" unique_id=1442310017]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin/HBoxContainer" unique_id=1603886343]
+layout_mode = 2
+texture = ExtResource("8_3feei")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="SellCoinText" type="Label" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin/HBoxContainer" unique_id=1004975887]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Free ;)"
+label_settings = SubResource("LabelSettings_ddxnu")
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 1000
+
+[node name="HSeparator" type="HSeparator" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin" unique_id=309630681]
 layout_mode = 2
 
 [node name="AddRoomba" type="VBoxContainer" parent="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer" unique_id=621421101]
@@ -1193,6 +1243,7 @@ bus = &"SoundFX"
 [connection signal="pressed" from="UI/LeftZone/BottomBar/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveAbilityButton" to="UI" method="_on_cosine_wave_ability_pressed"]
 [connection signal="timeout" from="UI/LeftZone/BottomBar/ScrollContainer/HBoxContainer/CosineWaveAbility/CosineWaveTimer" to="UI" method="_on_cosine_wave_timer_timeout"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddCoin/FitContainer/BuyCoinButton" to="UI" method="_on_buy_coin_pressed"]
+[connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/SellCoin/FitContainer/SellCoinButton" to="UI" method="_on_sell_coin_button_pressed"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/AddToTable/VBoxContainer/AddRoomba/FitContainer/BuyRoombaButton" to="UI" method="_on_buy_roomba_button_pressed"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddValue/FitContainer2/AddOneValueButton" to="UI" method="_on_add_one_value_pressed"]
 [connection signal="pressed" from="UI/RightZone/RightBar/ScrollContainer/HFlowContainer/CoinModifiers/VBoxContainer/AddX/FitContainer2/AddXButton" to="UI" method="_on_add_x_pressed"]

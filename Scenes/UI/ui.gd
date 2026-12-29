@@ -1,10 +1,12 @@
 extends Control
+class_name UI
 
 @export_group("Currency")
 @export var angel_coins_label: Label
 @export var devil_coins_label: Label
 @export_group("Buttons")
 @export var buy_coin_button: TextureButton
+@export var sell_coin_button: TextureButton
 @export var buy_roomba_button: TextureButton
 @export var add_value_button: TextureButton
 @export var add_mult_button: TextureButton
@@ -17,6 +19,7 @@ extends Control
 @export var cosine_wave_button: Button
 @export_group("Labels")
 @export var buy_coin_text: Label
+@export var sell_coin_text: Label
 @export var buy_roomba_text: Label
 @export var add_value_text: Label
 @export var mult_value_text: Label
@@ -64,7 +67,7 @@ var original_lin_vel: Array[Vector3]
 var original_ang_vel: Array[Vector3]
 
 var in_shop: bool = false
-var upgrading: int = 0
+var upgrading: int = -1
 
 const COIN = preload("uid://dl6kji5jonvvm")
 const ROOMBA = preload("uid://c5gin700owt52")
@@ -76,6 +79,9 @@ func _ready():
 	Radio.money_changed.connect(_reload_money_changed)
 	Radio.on_coin_inspected.connect(_set_coin_formula_text)
 	Radio.coin_value_added.connect(_spawn_past_coin_value)
+	
+	if Globals.bought_coins == -1:
+		buy_coin_text.text = "Free!"
 	
 	for i in range(20):
 		var coin_value = COIN_VALUE.instantiate()
@@ -97,7 +103,8 @@ func _reload_money_changed() -> void:
 	_reload_button_state()
 
 func _reload_button_state() -> void:
-	buy_coin_button.disabled = not Globals.can_afford(_new_coin_cost(), true) or in_shop
+	buy_coin_button.disabled = not (Globals.can_afford(_new_coin_cost(), true) if Globals.bought_coins >= 0 else Globals.can_afford(_get_cost(0, 0, 0, 0), true)) or in_shop
+	sell_coin_button.disabled = in_shop and not upgrading == 0
 	buy_roomba_button.disabled = not Globals.can_afford(_roomba_cost(), true) or in_shop
 	add_value_button.disabled = not (Globals.can_afford(_add_value_cost(), true) or in_shop) or (in_shop and not upgrading == 1)
 	add_mult_button.disabled = not ((Globals.can_afford(_mult_value_cost(), false) and _check_upgrade(true, false)) or in_shop) or (in_shop and not upgrading == 2)
@@ -118,6 +125,33 @@ func _spawn_past_coin_value(value: Array):
 func _set_coin_formula_text(coin: Coin):
 	coin_formula1_text.text = coin.side_eq_written_1
 	coin_formula2_text.text = coin.side_eq_written_2
+
+func get_coin_save_data() -> Array[Dictionary]:
+	var coins: Array = coin_node.get_children()
+	var coin_save_data: Array[Dictionary]
+	for coin: Coin in coins:
+		coin_save_data.append(
+			{
+				"transform": var_to_str(coin.transform),
+				"linear_velocity": var_to_str(coin.linear_velocity),
+				"angular_velocity": var_to_str(coin.angular_velocity),
+				"side_eq_1": coin.side_eq_1,
+				"side_eq_written_1": coin.side_eq_written_1,
+				"side_eq_2": coin.side_eq_2,
+				"side_eq_written_2": coin.side_eq_written_2,
+				"is_flipped": coin.is_flipped,
+				"added_value_1": coin.added_value_1,
+				"multiplied_value_1": coin.multiplied_value_1,
+				"exponent_value_1": coin.exponent_value_1,
+				"added_value_2": coin.added_value_2,
+				"multiplied_value_2": coin.multiplied_value_2,
+				"exponent_value_2": coin.exponent_value_2,
+				"enable_x": coin.enable_x,
+				"streak": coin.streak,
+				"streak_bonus": coin.streak_bonus
+			}
+		)
+	return coin_save_data
 
 func _get_random_coins(num: int, check_x: bool, exclude_x: bool) -> Array[Coin]:
 	var coins: Array = coin_node.get_children()
@@ -177,7 +211,7 @@ func exit_shop():
 		
 		coin.shop = false
 		coin.freeze = false
-	upgrading = 0
+	upgrading = -1
 	in_shop = false
 	_reload_button_state()
 	return
@@ -266,6 +300,8 @@ func _on_buy_coin_pressed() -> void:
 	if in_shop:
 		return
 	var cost: Big = _new_coin_cost()
+	if Globals.bought_coins == -1:
+		cost = _get_cost(0, 0, 0, 0)
 	if Globals.try_buy(cost, true):
 		Globals.bought_coins += 1
 		cost = _new_coin_cost()
@@ -275,6 +311,20 @@ func _on_buy_coin_pressed() -> void:
 		coin.global_position = Vector3(randf_range(-4, 4), randf_range(3, 6), randf_range(-4, 4))
 		coin.rotation_degrees = Vector3(randf_range(-90, 90), randf_range(-90, 90), randf_range(-90, 90))
 		_reload_button_state()
+
+func _on_sell_coin_button_pressed() -> void:
+	if in_shop:
+		var coin: Coin = chosen_coins.pick_random()
+		coin.sell()
+		exit_shop()
+		return
+	Globals.bought_coins -= 1
+	if Globals.bought_coins <= -1:
+		Globals.bought_coins = -1
+		buy_coin_text.text = "Free!"
+	_upgrade_picked_coins(0, 0, false, 0)
+	upgrading = 0
+	_reload_button_state()
 
 func _on_add_one_value_pressed() -> void:
 	if in_shop:

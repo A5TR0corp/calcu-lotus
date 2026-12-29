@@ -27,7 +27,7 @@ var side_2_angel: bool = false
 
 var is_flipped: bool = false
 var shop: bool = false
-var UI: Control
+var UI_node: Control
 var shop_side: int
 var requested_value: float = 0.0
 var requested_mult: float = 0.0
@@ -166,7 +166,7 @@ func handle_shop(side: int, passed_ui: Control, added: float, multiplied: float,
 	shop = true
 	freeze = true
 	
-	UI = passed_ui
+	UI_node = passed_ui
 	shop_side = side
 	requested_value = added
 	requested_mult = multiplied
@@ -210,6 +210,27 @@ func force_upgrade():
 	refresh_text(true)
 	return
 
+func sell():
+	var value_angel: Big
+	var value_devil: Big
+	if added_value_1 + multiplied_value_1 + exponent_value_1 == 0:
+		value_angel = Big.new(0)
+	else:
+		value_angel = RPNFormula.from_string(side_eq_1).compute(1, 1, [added_value_1, multiplied_value_1, exponent_value_1])
+	if added_value_2 + multiplied_value_2 + exponent_value_2 == 0:
+		value_devil = Big.new(0)
+	else:
+		value_devil = RPNFormula.from_string(side_eq_2).compute(1, 1, [added_value_1, multiplied_value_1, exponent_value_1])
+	Globals.add_money(value_angel, true)
+	Globals.add_money(value_devil, false)
+	Globals.past_coin_values.append({0: value_angel, 1: true})
+	Globals.past_coin_values.append({0: value_devil, 1: false})
+	Radio.coin_value_added.emit(Globals.past_coin_values)
+	SFX.play_sound(SFX.ID.COIN_DROP)
+	UI_node.exit_shop()
+	queue_free()
+	
+
 func get_mouse_world_pos() -> void:
 	var mouse = get_viewport().get_mouse_position()
 	var space = get_world_3d().direct_space_state
@@ -224,6 +245,8 @@ func get_mouse_world_pos() -> void:
 		Radio.on_coin_inspected.emit(self)
 		
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			if shop and requested_value == 0 and requested_mult == 0 and not requested_x and requested_exp == 0:
+				sell()
 			if shop and (requested_value != 0 or requested_mult != 0 or requested_x or requested_exp != 0):
 				if shop_side == 0: 
 					added_value_1 += requested_value
@@ -253,6 +276,6 @@ func get_mouse_world_pos() -> void:
 				requested_mult = 0.0
 				requested_exp = 0.0
 				refresh_text(true)
-				UI.exit_shop()
+				UI_node.exit_shop()
 			else:
 				try_flip()

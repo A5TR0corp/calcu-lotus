@@ -15,19 +15,18 @@ script = ExtResource("1_cs58i")
 
 [node name="TechTreeNode" parent="." unique_id=1873754047 instance=ExtResource("2_ym283")]
 layout_mode = 1
-anchors_preset = -1
 anchor_left = 0.052083332
 anchor_top = 0.10185185
 anchor_right = 0.104166664
 anchor_bottom = 0.14814815
-offset_right = 0.0
-offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/_edit_use_anchors_ = true
 
 [node name="TechTreeNode2" parent="TechTreeNode" unique_id=527494260 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_top = -40.0
 offset_right = 250.0
@@ -36,18 +35,29 @@ disabled = true
 
 [node name="TechTreeNode4" parent="TechTreeNode/TechTreeNode2" unique_id=885272139 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
+offset_bottom = 50.0
 disabled = true
 
 [node name="TechTreeNode5" parent="TechTreeNode/TechTreeNode2/TechTreeNode4" unique_id=357713451 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
+offset_bottom = 50.0
 disabled = true
 
 [node name="TechTreeNode8" parent="TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5" unique_id=78305491 node_paths=PackedStringArray("extra_node_connection") instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_top = 40.0
 offset_right = 250.0
@@ -57,6 +67,9 @@ extra_node_connection = NodePath("../../../../TechTreeNode3/TechTreeNode4/TechTr
 
 [node name="TechTreeNode8" parent="TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8" unique_id=2083718467 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_top = -80.0
 offset_right = 250.0
@@ -65,30 +78,49 @@ disabled = true
 
 [node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8/TechTreeNode8" unique_id=909816778 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
+offset_bottom = 50.0
 disabled = true
 
 [node name="TechTreeNode7" parent="TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8" unique_id=1821900868 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 200.0
 offset_right = 300.0
+offset_bottom = 50.0
 disabled = true
 
 [node name="TechTreeNode10" parent="TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8/TechTreeNode7" unique_id=1767955476 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
+offset_bottom = 50.0
 disabled = true
 
 [node name="TechTreeNode11" parent="TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8/TechTreeNode7/TechTreeNode10" unique_id=1954369407 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
+offset_bottom = 50.0
 disabled = true
 
 [node name="TechTreeNode9" parent="TechTreeNode/TechTreeNode2/TechTreeNode4/TechTreeNode5/TechTreeNode8" unique_id=1721433904 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_top = 80.0
 offset_right = 250.0
@@ -97,6 +129,9 @@ disabled = true
 
 [node name="TechTreeNode3" parent="TechTreeNode" unique_id=1537333261 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_top = 40.0
 offset_right = 250.0
@@ -105,12 +140,20 @@ disabled = true
 
 [node name="TechTreeNode4" parent="TechTreeNode/TechTreeNode3" unique_id=300757192 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
+offset_bottom = 50.0
 disabled = true
 
 [node name="TechTreeNode5" parent="TechTreeNode/TechTreeNode3/TechTreeNode4" unique_id=2011815513 instance=ExtResource("2_ym283")]
 layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
+offset_bottom = 50.0
 disabled = true

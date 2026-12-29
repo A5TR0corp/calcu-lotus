@@ -4,9 +4,10 @@
 
 [node name="TechTreeNode" type="Button" unique_id=1873754047]
 z_index = 1
-offset_right = 100.0
-offset_bottom = 50.0
-text = "SS"
+anchors_preset = -1
+anchor_right = 0.052083332
+anchor_bottom = 0.046296295
 script = ExtResource("1_txf8w")
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

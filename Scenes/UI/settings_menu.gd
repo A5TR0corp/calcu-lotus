@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @export var main_settings: VBoxContainer
 @export var volume_settings: VBoxContainer
+@export var UI_node: UI
 
 func _ready() -> void:
 	hide()
@@ -31,8 +32,8 @@ func _on_back_button_pressed() -> void:
 	main_settings.show()
 
 func _on_quit_game_pressed() -> void:
-	Saver.save_data()
-	await  Saver.save_data()
+	Saver.coin_save_data = UI_node.get_coin_save_data()
+	await Saver.save_data()
 	get_tree().quit()
 
 func _on_master_volume_slider_value_changed(value: float) -> void:
