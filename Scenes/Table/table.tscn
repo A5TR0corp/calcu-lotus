@@ -682,6 +682,8 @@ tabs_rearrange_group = 0
 deselect_enabled = true
 tab_0/title = "Shop"
 tab_1/title = "Tech Tree"
+tab_1/disabled = true
+tab_1/hidden = true
 script = ExtResource("2_8lx3p")
 metadata/_custom_type_script = "uid://d35nyju67u432"
 
