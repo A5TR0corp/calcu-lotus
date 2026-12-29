@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://bqbolj54bfp7u"]
 
 [ext_resource type="Script" uid="uid://bgywfwmyjytyb" path="res://Scenes/TechTree/tech_tree_node.gd" id="1_txf8w"]
+[ext_resource type="Texture2D" uid="uid://cerxvpmbwjm1r" path="res://Assets/FrontSide.svg" id="2_4fegc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kfgcq"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 6.0
+bg_color = Color(0.28235295, 0.2901961, 0.43137255, 1)
+border_width_bottom = 4
+border_color = Color(0.18430102, 0.18982089, 0.2934175, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="TechTreeNode" type="Button" unique_id=1873754047]
 z_index = 1
@@ -9,5 +23,48 @@ anchor_right = 0.052083332
 anchor_bottom = 0.046296295
 script = ExtResource("1_txf8w")
 metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=956237731]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6399999
+anchor_top = 0.76
+anchor_right = 1.09
+anchor_bottom = 1.24
+theme_override_styles/panel = SubResource("StyleBoxFlat_kfgcq")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=582615862]
+layout_mode = 2
+text = "0/10"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=897206162]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.09000004
+anchor_top = 0.76
+anchor_right = 0.58
+anchor_bottom = 1.24
+theme_override_styles/panel = SubResource("StyleBoxFlat_kfgcq")
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2" unique_id=1928289013]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/HBoxContainer" unique_id=1426637014]
+layout_mode = 2
+texture = ExtResource("2_4fegc")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="PanelContainer2/HBoxContainer" unique_id=1277906785]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "100000"
+vertical_alignment = 1
+resize_font_to_fit = true
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

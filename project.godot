@@ -23,6 +23,7 @@ buses/gui_theme_bus=&"SoundFX"
 [autoload]
 
 Radio="*uid://k7gyepf5ld3q"
+Globals="*uid://bwl78acifbr1x"
 
 [display]
 

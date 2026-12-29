@@ -20,8 +20,8 @@ func _ready() -> void:
 		var temp_connections: Array[Dictionary]
 		if node.get_child_count() != 0:
 			children = node.get_children()
-		if children:
-			for child in children:
+		if children.filter(_is_graph_element):
+			for child in children.filter(_is_graph_element):
 				temp_connections.append(
 					{
 						"from_node": node,

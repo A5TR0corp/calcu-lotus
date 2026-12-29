@@ -1,35 +1,41 @@
-class_name Globals
+extends Node
 
-static var _angel_coins: Big = Big.new(0)
-static var _angel_coins_decimals: float = 0.0
-static var _devil_coins: Big = Big.new(0)
-static var _devil_coins_decimals: float = 0.0
+var _angel_coins: Big = Big.new(0)
+var _angel_coins_decimals: float = 0.0
+var _devil_coins: Big = Big.new(0)
+var _devil_coins_decimals: float = 0.0
 
-static var luck: int = 0
-static var unlock_roomba: bool = false
-static var roomba_ricochet: bool = false
-static var roomba_speed_multiplier: float = 1.0
+var luck: int = 0
+var unlock_roomba: bool = false:
+	set(value):
+		unlock_roomba = value
+		Radio.unlocks.emit()
+var roomba_ricochet: bool = false:
+	set(value):
+		roomba_ricochet = value
+		Radio.unlocks.emit()
+var roomba_speed_multiplier: float = 1.0
 
-static var bought_coins: int = 0
-static var bought_roombas: int = 0
-static var bought_value: int = 0
-static var bought_x: int = 0
-static var bought_mult: int = 0
-static var bought_even_exponents: int = 0
-static var bought_odd_exponents: int = 0
+var bought_coins: int = 0
+var bought_roombas: int = 0
+var bought_value: int = 0
+var bought_x: int = 0
+var bought_mult: int = 0
+var bought_even_exponents: int = 0
+var bought_odd_exponents: int = 0
 
-static var bought_sine: int = 0
-static var bought_cosine: int = 0
+var bought_sine: int = 0
+var bought_cosine: int = 0
 
-static var past_coin_values: Array = []
+var past_coin_values: Array = []
 
-static func progress_to_next_coin(angel: bool) -> float:
+func progress_to_next_coin(angel: bool) -> float:
 	if angel:
 		return _angel_coins_decimals
 	else:
 		return _devil_coins_decimals
 
-static func try_buy(cost: Big, angel: bool) -> bool:
+func try_buy(cost: Big, angel: bool) -> bool:
 	if can_afford(cost, angel):
 		if angel:
 			_angel_coins = Big.subtract(_angel_coins, cost)
@@ -39,7 +45,7 @@ static func try_buy(cost: Big, angel: bool) -> bool:
 		return true
 	return false
 
-static func add_money(moolah: Big, angel: bool):
+func add_money(moolah: Big, angel: bool):
 	var int_money: Big = Big.roundDown(moolah) if moolah.isGreaterThanOrEqualTo(0.0) else Big.roundDown(moolah.plus(0.99))
 	var float_money: Big = moolah.minus(int_money)
 	if angel:
@@ -66,5 +72,5 @@ static func add_money(moolah: Big, angel: bool):
 			_devil_coins_decimals = 0
 	Radio.money_changed.emit()
 
-static func can_afford(cost: Big, angel: bool) -> bool:
+func can_afford(cost: Big, angel: bool) -> bool:
 	return _angel_coins.isGreaterThanOrEqualTo(cost) if angel else _devil_coins.isGreaterThanOrEqualTo(cost)

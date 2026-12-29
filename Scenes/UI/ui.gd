@@ -14,7 +14,6 @@ class_name UI
 @export var add_odd_exp_button: TextureButton
 @export var add_x_button: TextureButton
 @export var add_luck_button: TextureButton
-@export var add_roomba_speed_button: TextureButton
 @export var sine_wave_button: Button
 @export var cosine_wave_button: Button
 @export_group("Labels")
@@ -27,7 +26,6 @@ class_name UI
 @export var add_odd_exp_text: Label
 @export var add_x_text: Label
 @export var add_luck_text: Label
-@export var add_roomba_speed_text: Label
 @export var sine_wave_text: Label
 @export var cosine_wave_text: Label
 @export_group("Timers")
@@ -76,12 +74,11 @@ const COIN_VALUE = preload("uid://cptx1hhe328e8")
 
 func _ready():
 	_reload_money_changed()
+	_reload_button_cost()
 	Radio.money_changed.connect(_reload_money_changed)
 	Radio.on_coin_inspected.connect(_set_coin_formula_text)
 	Radio.coin_value_added.connect(_spawn_past_coin_value)
-	
-	if Globals.bought_coins == -1:
-		buy_coin_text.text = "Free!"
+	Radio.unlocks.connect(_unlock)
 	
 	for i in range(20):
 		var coin_value = COIN_VALUE.instantiate()
@@ -101,6 +98,23 @@ func _reload_money_changed() -> void:
 	devil_coin_good.value = Globals.progress_to_next_coin(false)
 	devil_coin_bad.value = -Globals.progress_to_next_coin(false)
 	_reload_button_state()
+	_unlock()
+
+func _reload_button_cost() -> void:
+	if Globals.bought_coins == -1:
+		buy_coin_text.text = "Free"
+	else:
+		buy_coin_text.text = _new_coin_cost().toAmericanName(true)
+	sell_coin_text.text = "Free"
+	buy_roomba_text.text = _roomba_cost().toAmericanName(true)
+	add_value_text.text = _add_value_cost().toAmericanName(true)
+	mult_value_text.text = _mult_value_cost().toAmericanName(true)
+	add_even_exp_text.text = _even_exp_cost().toAmericanName(true)
+	add_odd_exp_text.text = _odd_exp_cost().toAmericanName(true)
+	add_x_text.text = _x_cost().toAmericanName(true)
+	add_luck_text.text = _luck_cost().toAmericanName(true)
+	sine_wave_text.text = _sine_wave_cost().toAmericanName(true)
+	cosine_wave_text.text = _cosine_wave_cost().toAmericanName(true)
 
 func _reload_button_state() -> void:
 	buy_coin_button.disabled = not (Globals.can_afford(_new_coin_cost(), true) if Globals.bought_coins >= 0 else Globals.can_afford(_get_cost(0, 0, 0, 0), true)) or in_shop
@@ -112,9 +126,11 @@ func _reload_button_state() -> void:
 	add_odd_exp_button.disabled = not ((Globals.can_afford(_odd_exp_cost(), false) and _check_upgrade(true, false)) or in_shop) or (in_shop and not upgrading == 5)
 	add_x_button.disabled = not ((Globals.can_afford(_x_cost(), false) and _check_upgrade(true, true)) or in_shop) or (in_shop and not upgrading == 3)
 	add_luck_button.disabled = not Globals.can_afford(_luck_cost(), true) or in_shop
-	add_roomba_speed_button.disabled = not Globals.can_afford(_roomba_speed_cost(), true) or in_shop
 	sine_wave_button.disabled = not Globals.can_afford(_sine_wave_cost(), false) or sine_wave_wait == sine_wave_min_wait
 	cosine_wave_button.disabled = not Globals.can_afford(_cosine_wave_cost(), true) or cosine_wave_wait == cosine_wave_min_wait
+
+func _unlock():
+	buy_roomba_button.get_parent().get_parent().visible = Globals.unlock_roomba
 
 func _spawn_past_coin_value(value: Array):
 	for i: Dictionary in value:
@@ -288,8 +304,6 @@ func _luck_cost():
 	return _get_cost(1.6, 3.0, 30, Globals.luck)
 func _roomba_cost():
 	return _get_cost(1.6, 3.0, 20, Globals.bought_roombas)
-func _roomba_speed_cost():
-	return _get_cost(1.6, 3.0, 60, Globals.roomba_speed_multiplier * 2)
 func _even_exp_cost():
 	return _get_cost(2.0, 3.0, 200, Globals.bought_even_exponents)
 func _odd_exp_cost():
@@ -321,7 +335,7 @@ func _on_sell_coin_button_pressed() -> void:
 	Globals.bought_coins -= 1
 	if Globals.bought_coins <= -1:
 		Globals.bought_coins = -1
-		buy_coin_text.text = "Free!"
+		buy_coin_text.text = "Free"
 	_upgrade_picked_coins(0, 0, false, 0)
 	upgrading = 0
 	_reload_button_state()
@@ -475,17 +489,6 @@ func _on_buy_roomba_button_pressed() -> void:
 		var roomba = ROOMBA.instantiate()
 		roomba_node.add_child(roomba)
 		roomba.global_position = Vector3(randf_range(-18, 18), 0, randf_range(-8, 8))
-		_reload_button_state()
-
-func _on_add_roomba_speed_button_pressed() -> void:
-	if in_shop:
-		return
-	var cost: Big = _roomba_speed_cost()
-	if Globals.can_afford(cost, true):
-		Globals.try_buy(cost, true)
-		Globals.roomba_speed_multiplier += 0.5
-		cost = _roomba_speed_cost()
-		add_roomba_speed_text.text = cost.toAmericanName(true)
 		_reload_button_state()
 
 func _on_add_even_exponent_button_pressed() -> void:

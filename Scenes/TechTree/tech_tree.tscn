@@ -21,6 +21,12 @@ anchor_right = 0.104166664
 anchor_bottom = 0.14814815
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Unlock the coin pusher"
+price = 10
+angel = true
+max_upgrades = 1
+upgrade_threshold = 1.0
+changed_stats_name = "unlock_roomba: true"
 
 [node name="TechTreeNode2" parent="TechTreeNode" unique_id=527494260 instance=ExtResource("2_ym283")]
 layout_mode = 0
@@ -31,7 +37,12 @@ offset_left = 150.0
 offset_top = -40.0
 offset_right = 250.0
 offset_bottom = 10.0
+tooltip_text = "Increase the speed of the coin pusher"
 disabled = true
+price = 40
+price_multiplier = 1.5
+angel = true
+changed_stats_name = "roomba_speed_multiplier: 0.5"
 
 [node name="TechTreeNode4" parent="TechTreeNode/TechTreeNode2" unique_id=885272139 instance=ExtResource("2_ym283")]
 layout_mode = 0

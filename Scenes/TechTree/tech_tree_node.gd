@@ -6,7 +6,15 @@ var from_node: Array[TechTreeNode]
 var to_node: Array[TechTreeNode]
 var line: Line2D
 
+@onready var progress_label: Label = $PanelContainer/Label
+@onready var price_label: Label = $PanelContainer2/HBoxContainer/Label
+@onready var coin_texture: TextureRect = $PanelContainer2/HBoxContainer/TextureRect
+
+const BACK_SIDE = preload("uid://dfhl51awqkd7g")
+const FRONT_SIDE = preload("uid://cerxvpmbwjm1r")
+
 @export var price: int = 0
+@export var price_multiplier: float = 1.0
 @export var angel: bool = false
 @export var max_upgrades: int = 10
 @export var bought_upgrades: int = 0
@@ -22,9 +30,15 @@ var line: Line2D
 		for global: String in globals:
 			var split_global: PackedStringArray = global.split(":")
 			if split_global.size() == 2:
-				stats.merge({split_global[0].strip_edges(): split_global[1].strip_edges()})
-## example {"Globals Name": luck, "Added Value": 1}
+				stats.merge({split_global[0].strip_edges(): str_to_var(split_global[1].strip_edges())})
+## example {luck: 1}
 @export var stats: Dictionary
+
+func _ready() -> void:
+	_refresh_button_states()
+	Radio.coin_value_added.connect(_refresh_button_states)
+	if angel: coin_texture.texture = FRONT_SIDE
+	else: coin_texture.texture = BACK_SIDE
 
 func _check_threshold_reached(parent: TechTreeNode):
 	return parent.bought_upgrades >= float(parent.max_upgrades * parent.upgrade_threshold)
@@ -43,8 +57,26 @@ func refresh_button() -> void:
 	for node: TechTreeNode in to_node:
 		node.try_enable()
 
+func _match_variables():
+	for stat in stats:
+		if stats.get(stat) is bool:
+			Globals.set(stat, stats.get(stat))
+		else:
+			var temp_stat = Globals.get(stat)
+			Globals.set(stat, stats.get(stat) + temp_stat)
+
+func _refresh_button_states() -> void:
+	price_label.text = str(price)
+	progress_label.text = str(bought_upgrades) + "/" + str(max_upgrades)
+	disabled = not Globals.can_afford(Big.new(price), angel)
+	if bought_upgrades == max_upgrades:
+		disabled = true
+		
 
 func _on_pressed() -> void:
-	if Globals.try_buy(Big.new(price), angel):
+	if Globals.try_buy(Big.new(price), angel) and bought_upgrades != max_upgrades:
+		price = ceili(price * price_multiplier)
 		bought_upgrades += 1
+		_refresh_button_states()
+		_match_variables()
 		refresh_button()
