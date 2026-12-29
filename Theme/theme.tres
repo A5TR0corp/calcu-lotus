@@ -19,6 +19,7 @@
 [ext_resource type="StyleBox" uid="uid://di78u733pbm5q" path="res://Theme/foldable/foldable_container_title_hovered.tres" id="10_oainv"]
 [ext_resource type="StyleBox" uid="uid://duundnbjachf8" path="res://Theme/panel/panel_container.tres" id="10_ouq04"]
 [ext_resource type="StyleBox" uid="uid://c2co6xup1jmgv" path="res://Theme/seperators/h_seperator_line.tres" id="11_ouq04"]
+[ext_resource type="AudioStream" uid="uid://fdod154h1qgb" path="res://Sounds/Press.wav" id="12_l3p4d"]
 [ext_resource type="StyleBox" uid="uid://cm1iarh3qv0u6" path="res://Theme/seperators/v_seperator_line.tres" id="20_l3p4d"]
 
 [sub_resource type="DPITexture" id="DPITexture_l3p4d"]
@@ -44,6 +45,7 @@ content_margin_top = 2.0
 BaseButton/sounds/hover_sound = ExtResource("1_6fe7k")
 BaseButton/sounds/pressed_disabled_sound = ExtResource("2_hydbg")
 BaseButton/sounds/pressed_sound = ExtResource("2_f43ut")
+Button/font_sizes/font_size = 48
 Button/styles/disabled = ExtResource("4_wglgi")
 Button/styles/hover = ExtResource("4_hkd0c")
 Button/styles/normal = ExtResource("5_wglgi")
@@ -68,6 +70,8 @@ FoldableContainer/styles/title_panel = ExtResource("9_3bd24")
 HFlowContainer/constants/h_separation = 8
 HFlowContainer/constants/v_separation = 8
 HSeparator/styles/separator = ExtResource("11_ouq04")
+HSlider/sounds/drag_ended_sound = ExtResource("12_l3p4d")
+HSlider/sounds/drag_started_sound = ExtResource("1_6fe7k")
 Panel/styles/panel = ExtResource("10_ouq04")
 PanelContainer/styles/panel = ExtResource("10_ouq04")
 ScrollContainer/constants/scrollbar_h_separation = 4

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://g8jdaqpd2s1h"]
+
+[ext_resource type="Script" uid="uid://bg8c4fptupayy" path="res://Scenes/UI/settings_menu.gd" id="1_kfh4b"]
+[ext_resource type="AudioStream" uid="uid://fdod154h1qgb" path="res://Sounds/Press.wav" id="2_gus5t"]
+
+[node name="SettingsMenu" type="CanvasLayer" unique_id=1287073103 node_paths=PackedStringArray("main_settings", "volume_settings")]
+process_mode = 3
+script = ExtResource("1_kfh4b")
+main_settings = NodePath("MainSettings")
+volume_settings = NodePath("VolumeSettings")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1455103428]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12298494, 0.122984864, 0.12298488, 0.41960785)
+
+[node name="MainSettings" type="VBoxContainer" parent="." unique_id=220519300]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="CloseButton" type="Button" parent="MainSettings" unique_id=1886745116]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_sounds/pressed_sound = ExtResource("2_gus5t")
+text = "Back"
+
+[node name="VolumeSettings" type="Button" parent="MainSettings" unique_id=1402227136]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_sounds/pressed_sound = ExtResource("2_gus5t")
+text = "Volume Settings"
+
+[node name="QuitGame" type="Button" parent="MainSettings" unique_id=599300578]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_sounds/pressed_sound = ExtResource("2_gus5t")
+text = "Quit and Save"
+
+[node name="VolumeSettings" type="VBoxContainer" parent="." unique_id=31358003]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="BackButton" type="Button" parent="VolumeSettings" unique_id=983238924]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_sounds/pressed_sound = ExtResource("2_gus5t")
+text = "Back"
+
+[node name="MasterVolume" type="AspectRatioContainer" parent="VolumeSettings" unique_id=1273057826]
+layout_mode = 2
+ratio = 10.0
+stretch_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VolumeSettings/MasterVolume" unique_id=432381871]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VolumeSettings/MasterVolume/VBoxContainer" unique_id=1961249123]
+layout_mode = 2
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MasterVolumeSlider" type="HSlider" parent="VolumeSettings/MasterVolume/VBoxContainer" unique_id=858502486]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicVolume" type="AspectRatioContainer" parent="VolumeSettings" unique_id=310841805]
+layout_mode = 2
+ratio = 10.0
+stretch_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VolumeSettings/MusicVolume" unique_id=1122109504]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VolumeSettings/MusicVolume/VBoxContainer" unique_id=2113891605]
+layout_mode = 2
+text = "Music Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicVolumeSlider" type="HSlider" parent="VolumeSettings/MusicVolume/VBoxContainer" unique_id=898823814]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxVolume" type="AspectRatioContainer" parent="VolumeSettings" unique_id=1837311464]
+layout_mode = 2
+ratio = 10.0
+stretch_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VolumeSettings/SfxVolume" unique_id=1990231107]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VolumeSettings/SfxVolume/VBoxContainer" unique_id=1246287787]
+layout_mode = 2
+text = "Sound Effects Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SfxVolumeSlider" type="HSlider" parent="VolumeSettings/SfxVolume/VBoxContainer" unique_id=127907171]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[connection signal="pressed" from="MainSettings/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="MainSettings/VolumeSettings" to="." method="_on_volume_settings_pressed"]
+[connection signal="pressed" from="VolumeSettings/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="value_changed" from="VolumeSettings/MasterVolume/VBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="VolumeSettings/MusicVolume/VBoxContainer/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="value_changed" from="VolumeSettings/SfxVolume/VBoxContainer/SfxVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
