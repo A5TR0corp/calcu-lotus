@@ -107,9 +107,19 @@ func try_flip(bias: Vector3 = Vector3.ZERO) -> void:
 	if shop:
 		return
 	
-	var bias_x = bias.x + Globals.luck / 100.0
-	var bias_y = bias.y + Globals.luck / 100.0
-	var bias_z = bias.z
+	var luck_power_fast: float = 1 - (0.95 ** Globals.luck)
+	var luck_power_slow: float = 1 - (0.975 ** Globals.luck)
+	var bias_x := bias.x
+	if randf() < luck_power_fast:
+		bias_x += luck_power_fast
+		if randf() < luck_power_slow:
+			bias_x += luck_power_fast
+	var bias_y := bias.y
+	var bias_z := bias.z
+	if randf() < luck_power_fast:
+		bias_z -= luck_power_fast
+		if randf() < luck_power_slow:
+			bias_z -= luck_power_fast
 	if is_flipped == false:
 		SFX.play_sound(SFX.ID.COIN_FLIP)
 		var force: Vector3 = Vector3(randf_range(-1, 1) + bias_x, randf_range(6, 10) + bias_y, randf_range(-1, 1) + bias_z)

@@ -22,4 +22,4 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("coins"):
-		body.try_flip(direction)
+		body.try_flip(Vector3(direction.x * 3, -3, direction.y * 3))

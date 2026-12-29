@@ -15,8 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://drfsv5k1n748w" path="res://Assets/Table/albedo.png" id="8_wn6jy"]
 [ext_resource type="Texture2D" uid="uid://dspf1ynfm6rxn" path="res://Assets/Table/normal.png" id="9_e2tf5"]
 [ext_resource type="Texture2D" uid="uid://dfhl51awqkd7g" path="res://Assets/BackSide.svg" id="9_elx8h"]
-[ext_resource type="Texture2D" uid="uid://dgss60jyca7rv" path="res://Assets/Abilities/SineWide.svg" id="9_lxqjq"]
 [ext_resource type="Texture2D" uid="uid://bxtant76vsc7f" path="res://Assets/Purchases/AddACoin/AddACoin_normal.svg" id="11_ddxnu"]
+[ext_resource type="Texture2D" uid="uid://drf0n65ddu4q5" path="res://Assets/Abilities/Sine.svg" id="11_pqcf8"]
+[ext_resource type="Texture2D" uid="uid://bp26aw6b1ns52" path="res://Assets/Abilities/Cosine.svg" id="12_4adfs"]
 [ext_resource type="Script" uid="uid://bwxi81lr6w211" path="res://Scripts/Nodes/fit_container.gd" id="12_6cn7b"]
 [ext_resource type="Texture2D" uid="uid://d3sn1o8ruunpq" path="res://Assets/Purchases/AddACoin/AddACoin_pressed.svg" id="12_8mj1i"]
 [ext_resource type="Texture2D" uid="uid://cp2jpjm3csr51" path="res://Assets/Purchases/AddACoin/AddACoin_hovered.svg" id="13_g8uv5"]
@@ -598,7 +599,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 tooltip_text = "Unlock the sine wave flip ability"
-icon = ExtResource("9_lxqjq")
+icon = ExtResource("11_pqcf8")
 
 [node name="SineWaveCooldown" type="ProgressBar" parent="UI/LeftZone/BottomBar/ScrollContainer/HBoxContainer/SineWaveAbility" unique_id=1794159747]
 layout_mode = 2
@@ -633,7 +634,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 tooltip_text = "Unlock the cosine wave flip ability"
-icon = ExtResource("9_lxqjq")
+icon = ExtResource("12_4adfs")
 
 [node name="CosineWaveCooldown" type="ProgressBar" parent="UI/LeftZone/BottomBar/ScrollContainer/HBoxContainer/CosineWaveAbility" unique_id=141891131]
 layout_mode = 2

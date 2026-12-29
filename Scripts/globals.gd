@@ -1,8 +1,8 @@
 class_name Globals
 
-static var _angel_coins: Big = Big.new(0)
+static var _angel_coins: Big = Big.new(9000)
 static var _angel_coins_decimals: float = 0.0
-static var _devil_coins: Big = Big.new(0)
+static var _devil_coins: Big = Big.new(6000)
 static var _devil_coins_decimals: float = 0.0
 
 static var luck: int = 0
