@@ -34,7 +34,7 @@ func handle_showing_value(info: Dictionary):
 	
 	modulate = Color(1, 1, 1, 0)
 	custom_maximum_size = Vector2(-1, -1)
-	coin_text.text = int_money.toAmericanName(true) if int_money.isLessThanOrEqualTo(1000) else int_money.toAmericanName(true) + "." + String.num(float_money.toFloat(), 3).split(".")[1]
+	coin_text.text = int_money.toAmericanName(true) if int_money.isGreaterThanOrEqualTo(1000) else int_money.toAmericanName(true) + "." + String.num(float_money.toFloat(), 3).split(".")[1]
 	move_to_front()
 	show()
 	
