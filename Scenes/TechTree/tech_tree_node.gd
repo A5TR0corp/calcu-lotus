@@ -46,7 +46,7 @@ func _ready() -> void:
 
 func _save() -> void:
 	Saver.tech_tree_save_data.set(
-		name,
+		ResourceUID.path_to_uid(get_path()),
 		{
 			"price": price,
 			"bought_upgrades": bought_upgrades
@@ -54,7 +54,7 @@ func _save() -> void:
 	)
 
 func _load() -> void:
-	if Saver.tech_tree_save_data.get(name):
+	if Saver.tech_tree_save_data.get(ResourceUID.path_to_uid(get_path())):
 		var save_data: Dictionary = Saver.tech_tree_save_data.get(name)
 		price = save_data.get("price")
 		bought_upgrades = save_data.get("bought_upgrades")
