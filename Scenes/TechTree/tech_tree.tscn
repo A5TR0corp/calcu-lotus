@@ -27,6 +27,9 @@ angel = true
 max_upgrades = 1
 upgrade_threshold = 1.0
 changed_stats_name = "unlock_roomba: true"
+stats = {
+"unlock_roomba": true
+}
 
 [node name="TechTreeNode2" parent="TechTreeNode" unique_id=527494260 instance=ExtResource("2_ym283")]
 layout_mode = 0
@@ -43,6 +46,9 @@ price = 40
 price_multiplier = 1.5
 angel = true
 changed_stats_name = "roomba_speed_multiplier: 0.5"
+stats = {
+"roomba_speed_multiplier": 0.5
+}
 
 [node name="TechTreeNode4" parent="TechTreeNode/TechTreeNode2" unique_id=885272139 instance=ExtResource("2_ym283")]
 layout_mode = 0
@@ -147,7 +153,18 @@ offset_left = 150.0
 offset_top = 40.0
 offset_right = 250.0
 offset_bottom = 90.0
+tooltip_text = "Unlock ricocheting to a random 
+coin every 3rd bounce for the 
+coin pusher"
 disabled = true
+price = 40
+angel = true
+max_upgrades = 1
+upgrade_threshold = 1.0
+changed_stats_name = "roomba_ricochet: true"
+stats = {
+"roomba_ricochet": true
+}
 
 [node name="TechTreeNode4" parent="TechTreeNode/TechTreeNode3" unique_id=300757192 instance=ExtResource("2_ym283")]
 layout_mode = 0
@@ -157,7 +174,17 @@ anchor_bottom = 0.0
 offset_left = 150.0
 offset_right = 250.0
 offset_bottom = 50.0
+tooltip_text = "Decrease the bounces required 
+for ricochet to activate by 1"
 disabled = true
+price = 100
+price_multiplier = 10.0
+angel = true
+max_upgrades = 2
+changed_stats_name = "roomba_ricochet_bounces: -1"
+stats = {
+"roomba_ricochet_bounces": -1
+}
 
 [node name="TechTreeNode5" parent="TechTreeNode/TechTreeNode3/TechTreeNode4" unique_id=2011815513 instance=ExtResource("2_ym283")]
 layout_mode = 0

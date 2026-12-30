@@ -21,6 +21,7 @@ z_index = 1
 anchors_preset = -1
 anchor_right = 0.052083332
 anchor_bottom = 0.046296295
+tooltip_text = "Does Nothing"
 script = ExtResource("1_txf8w")
 metadata/_edit_use_anchors_ = true
 
@@ -63,7 +64,7 @@ stretch_mode = 5
 [node name="Label" type="Label" parent="PanelContainer2/HBoxContainer" unique_id=1277906785]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "100000"
+text = "0"
 vertical_alignment = 1
 resize_font_to_fit = true
 

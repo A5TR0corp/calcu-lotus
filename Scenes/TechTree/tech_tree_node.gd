@@ -35,10 +35,30 @@ const FRONT_SIDE = preload("uid://cerxvpmbwjm1r")
 @export var stats: Dictionary
 
 func _ready() -> void:
-	_refresh_button_states()
-	Radio.coin_value_added.connect(_refresh_button_states)
 	if angel: coin_texture.texture = FRONT_SIDE
 	else: coin_texture.texture = BACK_SIDE
+	_refresh_button_states()
+	_load()
+	
+	Radio.money_changed.connect(_refresh_button_states)
+	Radio.save.connect(_save)
+
+
+func _save() -> void:
+	Saver.tech_tree_save_data.set(
+		name,
+		{
+			"price": price,
+			"bought_upgrades": bought_upgrades
+		}
+	)
+
+func _load() -> void:
+	if Saver.tech_tree_save_data.get(name):
+		var save_data: Dictionary = Saver.tech_tree_save_data.get(name)
+		price = save_data.get("price")
+		bought_upgrades = save_data.get("bought_upgrades")
+	_refresh_button_states()
 
 func _check_threshold_reached(parent: TechTreeNode):
 	return parent.bought_upgrades >= float(parent.max_upgrades * parent.upgrade_threshold)
@@ -46,7 +66,7 @@ func _check_threshold_reached(parent: TechTreeNode):
 func try_enable():
 	var all_reached_threshold: bool = from_node.all(_check_threshold_reached)
 
-	if all_reached_threshold:
+	if all_reached_threshold and Globals.can_afford(Big.new(price), angel):
 		line.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		disabled = false
 	else:
@@ -66,9 +86,14 @@ func _match_variables():
 			Globals.set(stat, stats.get(stat) + temp_stat)
 
 func _refresh_button_states() -> void:
-	price_label.text = str(price)
+	if bought_upgrades == max_upgrades:
+		price_label.text = "MAXED"
+		price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		coin_texture.hide()
+	else:
+		price_label.text = str(price)
 	progress_label.text = str(bought_upgrades) + "/" + str(max_upgrades)
-	disabled = not Globals.can_afford(Big.new(price), angel)
+	disabled = not Globals.can_afford(Big.new(price), angel) and not from_node.all(_check_threshold_reached)
 	if bought_upgrades == max_upgrades:
 		disabled = true
 		

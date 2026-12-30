@@ -32,6 +32,7 @@ func _on_back_button_pressed() -> void:
 	main_settings.show()
 
 func _on_quit_game_pressed() -> void:
+	Radio.save.emit()
 	Saver.coin_save_data = UI_node.get_coin_save_data()
 	await Saver.save_data()
 	get_tree().quit()

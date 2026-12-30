@@ -14,6 +14,10 @@ var roomba_ricochet: bool = false:
 	set(value):
 		roomba_ricochet = value
 		Radio.unlocks.emit()
+var roomba_ricochet_bounces: int = 3:
+	set(value):
+		roomba_ricochet_bounces = value
+		Radio.unlocks.emit()
 var roomba_speed_multiplier: float = 1.0
 
 var bought_coins: int = 0
