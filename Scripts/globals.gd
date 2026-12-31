@@ -1,8 +1,8 @@
 extends Node
 
-var _angel_coins: Big = Big.new(50000)
+var _angel_coins: Big = Big.new(0)
 var _angel_coins_decimals: float = 0.0
-var _devil_coins: Big = Big.new(50000)
+var _devil_coins: Big = Big.new(0)
 var _devil_coins_decimals: float = 0.0
 
 var luck: int = 0
