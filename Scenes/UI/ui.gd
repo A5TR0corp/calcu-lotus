@@ -60,7 +60,7 @@ var cosine_wave_push: float = 1
 
 var max_pushers: int = 10
 
-var chosen_coins: Array[Dictionary]
+var chosen_coins: Array[Array]
 var original_pos: Array[Vector3]
 var original_ang: Array[Vector3]
 var original_lin_vel: Array[Vector3]
@@ -173,63 +173,49 @@ func get_coin_save_data() -> Array[Dictionary]:
 		)
 	return coin_save_data
 
-func _get_random_coins(num: int, check_x: bool, exclude_x: bool, check_exp: bool) -> Array[Dictionary]:
+func _get_random_coins(num: int, check_x: bool, exclude_x: bool, check_exp: bool) -> Array[Array]:
 	var coins: Array = coin_node.get_children()
+	var coin_check_1: Array
 	var side: Array[int]
-	for i in range(num):
-		side.append(randi_range(0, 1))
 	if check_x or exclude_x or check_exp:
 		var temp_num = 0
-		for i: Coin in coins: 
-			if not check_exp:
-				if i.enable_x and not exclude_x: 
-					temp_num += 1
-				elif not i.enable_x and exclude_x:
-					temp_num += 1
-			else:
-				if i.exponent_value_1 == 0:
-					temp_num += 1
-					side[coins.find(i)] = 0
-				elif i.exponent_value_2 == 0:
-					temp_num += 1
-					side[coins.find(i)] = 1
+		for i: int in range(coins.size()):
+			var coin: Coin = coins[i]
+			var coin_x: bool = coin.enable_x
+			var coin_exp_1: bool = coin.exponent_value_1 == 0
+			var coin_exp_2: bool = coin.exponent_value_2 == 0
+			if coin_x and not exclude_x and not check_exp:
+				temp_num += 1
+				side.append(randi_range(0, 1))
+				coin_check_1.append(coin)
+			elif not coin_x and exclude_x and not check_exp:
+				temp_num += 1
+				side.append(randi_range(0, 1))
+				coin_check_1.append(coin)
+			elif coin_x and coin_exp_1 and not exclude_x and check_exp:
+				temp_num += 1
+				side.append(0)
+				coin_check_1.append(coin)
+			elif coin_x and coin_exp_2 and not exclude_x and check_exp:
+				temp_num += 1
+				side.append(1)
+				coin_check_1.append(coin)
 		if temp_num < num: num = temp_num
-	else: if coins.size() < num: num = coins.size()
-	var final_coins: Array[Dictionary] = []
-	for i in range(num):
-		var coin: Coin = coins.pick_random()
-		if not check_exp:
-			if check_x and not exclude_x:
-				while not coin.enable_x: 
-					coin = coins.pick_random()
-					coins.erase(coin)
-				if coins.find(coin) != -1: coins.erase(coin)
-				final_coins.append({0: coin, 1: side[i]})
-			elif check_x and exclude_x:
-				while coin.enable_x: 
-					coin = coins.pick_random()
-					coins.erase(coin)
-				if coins.find(coin) != -1: coins.erase(coin)
-				final_coins.append({0: coin, 1: side[i]})
-			else:
-				final_coins.append({0: coin, 1: side[i]})
-				coins.erase(coin)
-		else:
-			if side[i] == 0:
-				while coin.exponent_value_1 != 0:
-					coin = coins.pick_random()
-					coins.erase(coin)
-			else:
-				while coin.exponent_value_2 != 0:
-					coin = coins.pick_random()
-					coins.erase(coin)
-			if coins.find(coin) != -1: coins.erase(coin)
-			final_coins.append({0: coin, 1: side[i]})
+	else : 
+		if coins.size() < num: num = coins.size()
+		for i: int in coins.size():
+			side.append(randi_range(0, 1))
+		coin_check_1 = coins
+	var final_coins: Array[Array]
+	for i: int in range(num):
+		var random_num: int = randi_range(0, coin_check_1.size() - 1)
+		final_coins.append([coin_check_1[random_num], side[random_num]])
+		coin_check_1.remove_at(random_num)
 	return final_coins
 
 func exit_shop():
 	for i: int in range(chosen_coins.size()):
-		var coin: Coin = chosen_coins[i].get(0)
+		var coin: Coin = chosen_coins[i][0]
 		var tween: Tween = create_tween().set_parallel(true)
 		tween.tween_property(
 			coin,
@@ -267,7 +253,7 @@ func _check_upgrade(check_x: bool, exclude_x: bool, check_exp: bool):
 		return true
 
 func _upgrade_picked_coins(added: int, multiplied: float, add_x: bool, added_exponent: float):
-	chosen_coins = _get_random_coins(3, multiplied > 0 or added_exponent > 0, add_x, added_exponent > 0)
+	chosen_coins = _get_random_coins(3, multiplied > 0 or added_exponent > 0 or added_exponent > 0, add_x, added_exponent > 0)
 	if chosen_coins.size() == 0:
 		return false
 	original_pos.clear()
@@ -279,9 +265,8 @@ func _upgrade_picked_coins(added: int, multiplied: float, add_x: bool, added_exp
 	in_shop = true
 	
 	for i: int in range(chosen_coins.size()):
-		var coin: Coin = chosen_coins[i].get(0)
-		var side: int = chosen_coins[i].get(1)
-		
+		var coin: Coin = chosen_coins[i][0]
+		var side: int = chosen_coins[i][1]
 		original_pos.append(coin.global_position)
 		original_ang.append(coin.rotation)
 		original_lin_vel.append(coin.linear_velocity)
@@ -355,7 +340,7 @@ func _on_buy_coin_pressed() -> void:
 
 func _on_sell_coin_button_pressed() -> void:
 	if in_shop:
-		var coin: Coin = chosen_coins.pick_random().get(0)
+		var coin: Coin = chosen_coins.pick_random()[0]
 		coin.sell()
 		exit_shop()
 		return
@@ -369,7 +354,7 @@ func _on_sell_coin_button_pressed() -> void:
 
 func _on_add_one_value_pressed() -> void:
 	if in_shop:
-		var coin: Coin = chosen_coins.pick_random().get(0)
+		var coin: Coin = chosen_coins.pick_random()[0]
 		coin.force_upgrade()
 		exit_shop()
 		return
@@ -384,7 +369,7 @@ func _on_add_one_value_pressed() -> void:
 
 func _on_add_multiplier_pressed() -> void:
 	if in_shop:
-		var coin: Coin = chosen_coins.pick_random().get(0)
+		var coin: Coin = chosen_coins.pick_random()[0]
 		coin.force_upgrade()
 		exit_shop()
 		return
@@ -399,7 +384,7 @@ func _on_add_multiplier_pressed() -> void:
 
 func _on_add_x_pressed() -> void:
 	if in_shop:
-		var coin: Coin = chosen_coins.pick_random().get(0)
+		var coin: Coin = chosen_coins.pick_random()[0]
 		coin.force_upgrade()
 		exit_shop()
 		return
@@ -531,7 +516,7 @@ func _on_buy_roomba_button_pressed() -> void:
 
 func _on_add_even_exponent_button_pressed() -> void:
 	if in_shop:
-		var coin: Coin = chosen_coins.pick_random().get(0)
+		var coin: Coin = chosen_coins.pick_random()[0]
 		coin.force_upgrade()
 		exit_shop()
 		return
@@ -546,7 +531,7 @@ func _on_add_even_exponent_button_pressed() -> void:
 
 func _on_add_odd_exponent_button_pressed() -> void:
 	if in_shop:
-		var coin: Coin = chosen_coins.pick_random().get(0)
+		var coin: Coin = chosen_coins.pick_random()[0]
 		coin.force_upgrade()
 		exit_shop()
 		return
