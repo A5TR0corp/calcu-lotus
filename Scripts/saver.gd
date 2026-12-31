@@ -11,6 +11,41 @@ static var MASTER_VOLUME: float = 1.0
 static var MUSIC_VOLUME: float = 1.0
 static var SFX_VOLUME: float = 1.0
 
+static func reset_save():
+	DirAccess.remove_absolute(SAVE_GAME_PATH)
+	
+	Globals._angel_coins.mantissa = 0
+	Globals._angel_coins.exponent = 0
+	Globals._angel_coins_decimals = 0
+	Globals._devil_coins.mantissa = 0
+	Globals._devil_coins.exponent = 0
+	Globals._devil_coins_decimals = 0
+	
+	Globals.luck = 0
+	Globals.unlock_roomba = false
+	Globals.roomba_ricochet = false
+	Globals.roomba_ricochet_bounces = 3
+	Globals.roomba_speed_multiplier = 1
+	
+	Globals.bought_coins = 0
+	Globals.bought_roombas = 0
+	Globals.bought_value = 0
+	Globals.bought_x = 0
+	Globals.bought_mult = 0
+	Globals.bought_even_exponents = 0
+	Globals.bought_odd_exponents = 0
+	
+	Globals.bought_sine = 0
+	Globals.bought_cosine = 0
+	
+	coin_save_data = []
+	pusher_save_data = {}
+	tech_tree_save_data = {}
+	
+	MASTER_VOLUME = 1
+	MUSIC_VOLUME = 1
+	SFX_VOLUME = 1
+
 static func save_data():
 	var file = FileAccess.open(SAVE_GAME_PATH, FileAccess.WRITE)
 	
@@ -26,6 +61,7 @@ static func save_data():
 	saved_data["luck"] = Globals.luck
 	saved_data["unlock_roomba"] = Globals.unlock_roomba
 	saved_data["roomba_ricochet"] = Globals.roomba_ricochet
+	saved_data["roomba_ricochet_bounces"] = Globals.roomba_ricochet_bounces
 	saved_data["roomba_speed_multiplier"] = Globals.roomba_speed_multiplier
 	
 	saved_data["bought_coins"] = Globals.bought_coins
@@ -74,6 +110,7 @@ static func load_data():
 	Globals.luck = saved_data["luck"]
 	Globals.unlock_roomba = saved_data["unlock_roomba"]
 	Globals.roomba_ricochet = saved_data["roomba_ricochet"]
+	Globals.roomba_ricochet_bounces = saved_data["roomba_ricochet_bounces"]
 	Globals.roomba_speed_multiplier = saved_data["roomba_speed_multiplier"]
 	
 	Globals.bought_coins = saved_data["bought_coins"]

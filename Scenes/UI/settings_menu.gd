@@ -6,6 +6,7 @@ extends CanvasLayer
 
 func _ready() -> void:
 	hide()
+	get_tree().paused = false
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
@@ -48,3 +49,8 @@ func _on_music_volume_slider_value_changed(value: float) -> void:
 func _on_sfx_volume_slider_value_changed(value: float) -> void:
 	Saver.SFX_VOLUME = value
 	AudioServer.set_bus_volume_linear(2, Saver.SFX_VOLUME)
+
+func _on_reset_save_pressed() -> void:
+	Saver.reset_save()
+	Radio.load.emit()
+	get_tree().reload_current_scene()

@@ -1,3 +1,4 @@
+@tool
 extends Node
 
 var _angel_coins: Big = Big.new(50000)

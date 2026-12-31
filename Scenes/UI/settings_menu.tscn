@@ -38,6 +38,12 @@ size_flags_horizontal = 4
 theme_override_sounds/pressed_sound = ExtResource("2_gus5t")
 text = "Volume Settings"
 
+[node name="ResetSave" type="Button" parent="MainSettings" unique_id=1254056991]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_sounds/pressed_sound = ExtResource("2_gus5t")
+text = "Reset Save"
+
 [node name="QuitGame" type="Button" parent="MainSettings" unique_id=599300578]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -122,6 +128,7 @@ value = 1.0
 
 [connection signal="pressed" from="MainSettings/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="pressed" from="MainSettings/VolumeSettings" to="." method="_on_volume_settings_pressed"]
+[connection signal="pressed" from="MainSettings/ResetSave" to="." method="_on_reset_save_pressed"]
 [connection signal="pressed" from="MainSettings/QuitGame" to="." method="_on_quit_game_pressed"]
 [connection signal="pressed" from="VolumeSettings/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="value_changed" from="VolumeSettings/MasterVolume/VBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]

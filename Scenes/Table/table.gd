@@ -37,6 +37,9 @@ func _spawn_coins() -> void:
 		coin.streak_bonus = coin_data.get("streak_bonus")
 
 func _spawn_pushers():
+	if pusher_node.get_children().size() != 0:
+		for i: int in range(pusher_node.get_children().size(), 0, -1):
+			pusher_node.get_child(i).queue_free()
 	for pusher_data in Saver.pusher_save_data:
 		var pusher: Roomba = ROOMBA.instantiate()
 		pusher_node.add_child(pusher)

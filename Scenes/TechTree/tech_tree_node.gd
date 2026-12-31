@@ -55,7 +55,7 @@ func _save() -> void:
 
 func _load() -> void:
 	if Saver.tech_tree_save_data.get(ResourceUID.path_to_uid(get_path())):
-		var save_data: Dictionary = Saver.tech_tree_save_data.get(name)
+		var save_data: Dictionary = Saver.tech_tree_save_data.get(ResourceUID.path_to_uid(get_path()))
 		price = save_data.get("price")
 		bought_upgrades = save_data.get("bought_upgrades")
 	_refresh_button_states()

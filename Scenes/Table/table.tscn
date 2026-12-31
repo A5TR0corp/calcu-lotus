@@ -394,9 +394,10 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Table" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1721187221 node_paths=PackedStringArray("coin_node")]
+[node name="Table" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=1721187221 node_paths=PackedStringArray("coin_node", "pusher_node")]
 script = ExtResource("1_kl0hw")
 coin_node = NodePath("Coins")
+pusher_node = NodePath("Roombas")
 
 [node name="ShopMarkers" type="Node3D" parent="UI/LeftZone/MiddleSection/HBoxContainer/AspectRatioContainer/PanelContainer/SubViewportContainer/SubViewport/Table" unique_id=950292719]
 
