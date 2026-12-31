@@ -1,12 +1,16 @@
 extends Node3D
 
 @export var coin_node: Node3D
+@export var pusher_node: Node3D
 
 const COIN = preload("uid://dl6kji5jonvvm")
+const ROOMBA = preload("uid://c5gin700owt52")
+
 
 func _ready() -> void:
 	Saver.load_data()
 	_spawn_coins()
+	_spawn_pushers()
 
 func _spawn_coins() -> void:
 	if Saver.coin_save_data.size() != 0 or Globals.bought_coins == -1:
@@ -31,3 +35,8 @@ func _spawn_coins() -> void:
 		coin.enable_x = coin_data.get("enable_x")
 		coin.streak = coin_data.get("streak")
 		coin.streak_bonus = coin_data.get("streak_bonus")
+
+func _spawn_pushers():
+	for pusher_data in Saver.pusher_save_data:
+		var pusher: Roomba = ROOMBA.instantiate()
+		pusher_node.add_child(pusher)

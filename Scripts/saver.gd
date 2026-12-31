@@ -4,7 +4,12 @@ class_name Saver
 const SAVE_GAME_PATH = "user://save_data.json"
 
 static var coin_save_data: Array
+static var pusher_save_data: Dictionary
 static var tech_tree_save_data: Dictionary
+
+static var MASTER_VOLUME: float = 1.0
+static var MUSIC_VOLUME: float = 1.0
+static var SFX_VOLUME: float = 1.0
 
 static func save_data():
 	var file = FileAccess.open(SAVE_GAME_PATH, FileAccess.WRITE)
@@ -35,7 +40,12 @@ static func save_data():
 	saved_data["bought_cosine"] = Globals.bought_cosine
 	
 	saved_data["coin_save_data"] = coin_save_data
+	saved_data["pusher_save_data"] = pusher_save_data
 	saved_data["tech_tree_save_data"] = tech_tree_save_data
+	
+	saved_data["master_volume"] = MASTER_VOLUME
+	saved_data["music_volume"] = MUSIC_VOLUME
+	saved_data["sfx_volume"] = SFX_VOLUME
 	
 	var json = JSON.stringify(saved_data)
 	
@@ -78,7 +88,12 @@ static func load_data():
 	Globals.bought_cosine = saved_data["bought_cosine"]
 	
 	coin_save_data = saved_data["coin_save_data"]
+	pusher_save_data = saved_data["pusher_save_data"]
 	tech_tree_save_data = saved_data["tech_tree_save_data"]
+	
+	MASTER_VOLUME = saved_data["master_volume"]
+	MUSIC_VOLUME = saved_data["music_volume"]
+	SFX_VOLUME = saved_data["sfx_volume"]
 	
 	file.close()
 	

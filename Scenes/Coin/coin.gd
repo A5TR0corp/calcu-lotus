@@ -224,6 +224,7 @@ func sell():
 	Globals.add_money(value_angel, true)
 	Globals.add_money(value_devil, false)
 	Globals.past_coin_values.append({0: value_angel, 1: true})
+	Radio.coin_value_added.emit(Globals.past_coin_values)
 	Globals.past_coin_values.append({0: value_devil, 1: false})
 	Radio.coin_value_added.emit(Globals.past_coin_values)
 	SFX.play_sound(SFX.ID.COIN_DROP)

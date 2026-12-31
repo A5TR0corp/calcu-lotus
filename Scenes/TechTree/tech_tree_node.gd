@@ -61,11 +61,11 @@ func _load() -> void:
 	_refresh_button_states()
 
 func _check_threshold_reached(parent: TechTreeNode):
-	return parent.bought_upgrades >= float(parent.max_upgrades * parent.upgrade_threshold)
+	return parent.bought_upgrades >= roundi(parent.max_upgrades * parent.upgrade_threshold)
 
 func try_enable():
 	var all_reached_threshold: bool = from_node.all(_check_threshold_reached)
-
+	
 	if all_reached_threshold and Globals.can_afford(Big.new(price), angel):
 		line.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		disabled = false
@@ -93,7 +93,7 @@ func _refresh_button_states() -> void:
 	else:
 		price_label.text = str(price)
 	progress_label.text = str(bought_upgrades) + "/" + str(max_upgrades)
-	disabled = not Globals.can_afford(Big.new(price), angel) and not from_node.all(_check_threshold_reached)
+	disabled = not Globals.can_afford(Big.new(price), angel) or not from_node.all(_check_threshold_reached)
 	if bought_upgrades == max_upgrades:
 		disabled = true
 		

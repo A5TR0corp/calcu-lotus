@@ -9,7 +9,9 @@ func _ready() -> void:
 	direction = Vector3(randf_range(-1, 1), 0, randf_range(-1, 1))
 	direction = direction.normalized()
 	global_rotation.y = atan2(direction.x, direction.z)
-
+	
+	Radio.save.connect(_save)
+	_load()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -28,6 +30,21 @@ func _physics_process(delta: float) -> void:
 		global_rotation.y = atan2(direction.x, direction.z)
 		SFX.play_hit_sound(direction)
 
+
+func _save() -> void:
+	Saver.pusher_save_data.set(
+		ResourceUID.path_to_uid(get_path()),
+		{
+			"global_position": global_position,
+			"rotation": rotation
+		}
+	)
+
+func _load() -> void:
+	if Saver.pusher_save_data.get(ResourceUID.path_to_uid(get_path())):
+		var save_data: Dictionary = Saver.pusher_save_data.get(name)
+		global_position = save_data.get("global_position")
+		rotation = save_data.get("rotation")
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("coins"):

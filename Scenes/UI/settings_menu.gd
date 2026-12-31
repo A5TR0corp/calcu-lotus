@@ -38,12 +38,13 @@ func _on_quit_game_pressed() -> void:
 	get_tree().quit()
 
 func _on_master_volume_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_linear(0, value)
-
+	Saver.MASTER_VOLUME = value
+	AudioServer.set_bus_volume_linear(0, Saver.MASTER_VOLUME)
 
 func _on_music_volume_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_linear(1, value)
-
+	Saver.MUSIC_VOLUME = value
+	AudioServer.set_bus_volume_linear(1, Saver.MUSIC_VOLUME)
 
 func _on_sfx_volume_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_linear(2, value)
+	Saver.SFX_VOLUME = value
+	AudioServer.set_bus_volume_linear(2, Saver.SFX_VOLUME)
